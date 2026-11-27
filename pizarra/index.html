@@ -98,6 +98,8 @@ header { display: flex; align-items: center; gap: 10px; height: 60px; padding: 0
 .ac-links { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; flex-wrap: wrap; }
 .ac-links button { min-height: 44px; border: 0; background: transparent; color: #02ff8d; font-weight: 800; font-size: 14px; padding: 0 4px; }
 .ac-links button.muted { color: #b7bddf; }
+.ac-demo { margin: -6px 0 14px; padding: 9px 12px; border-radius: 12px; background: rgba(2,255,141,.1); border: 1px dashed rgba(2,255,141,.5); font-size: 13.5px; color: #dfffee; }
+.ac-demo b { color: #02ff8d; }
 .ac-note { margin: 10px 0 0; font-size: 12px; color: #7c82ad; text-align: center; }
 .ac-me { display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 16px; background: rgba(255,255,255,.05); margin-bottom: 14px; }
 .ac-me .pav { width: 60px; height: 60px; font-size: 22px; }
@@ -2439,6 +2441,8 @@ function renderAccess(mode) {
     <button type="submit" class="btn prim full">Entrar</button>
     <div class="ac-links"><button type="button" id="ac-new">Crear cuenta</button><button type="button" class="muted" id="ac-guest">Entrar como invitado</button></div>
     <p class="ac-note">Las cuentas se guardan en este dispositivo.</p>`;
+  const demo = l.find(p => p.demo && userOf(p) === DEMO.user);
+  if (demo) { $('ac-user').value = DEMO.user; const n = document.createElement('p'); n.className = 'ac-demo'; n.innerHTML = 'Cuenta de prueba: usuario <b>javi</b> · contraseña <b>goal2026</b>'; card.querySelector('.sub').after(n); }
   const rc = $('ac-recent');
   if (rc) l.slice(-4).forEach(p => { const b = document.createElement('button'); b.type = 'button'; const av = document.createElement('span'); av.className = 'pav'; setAv(av, p); b.append(av, document.createTextNode(p.name.split(' ')[0])); b.onclick = () => { $('ac-user').value = userOf(p); $('ac-pass').focus(); }; rc.append(b); });
   $('ac-eye').onclick = () => { const i = $('ac-pass'), show = i.type === 'password'; i.type = show ? 'text' : 'password'; $('ac-eye').textContent = show ? 'Ocultar' : 'Ver'; };
@@ -2510,7 +2514,7 @@ function editProfile(p) {
     if (pw && pw.length < 4) { $('pf-err').textContent = 'La contraseña necesita al menos 4 caracteres.'; return; }
     if (pw !== pw2) { $('pf-err').textContent = 'Las dos contraseñas no coinciden.'; $('pf-pass2').focus(); return; }
     P.user = u;
-    if (pw) { const h = await passHash(pw); P.pass = h.hash; P.salt = h.salt; delete P.pin; }
+    if (pw) { const h = await passHash(pw); P.pass = h.hash; P.salt = h.salt; delete P.pin; delete P.demo; }
     const l = loadProfiles(), i = l.findIndex(x => x.id === P.id);
     // El primer perfil se queda con lo que ya había en el dispositivo
     if (isNew && !l.length) ['current', 'plays', 'teams'].forEach(n => { try { const v = localStorage.getItem('gpz:' + n); if (v && !localStorage.getItem('gpz:' + P.id + ':' + n)) localStorage.setItem('gpz:' + P.id + ':' + n, v); } catch (e) {} });
@@ -2625,7 +2629,20 @@ document.addEventListener('keydown', e => {
 applyTheme(); applyCursor();
 buildTools(); $('title').value = S.name; curStep = Math.max(1, maxStep()); renderSteps(); syncUndo(); syncPlay();
 renderProfBtn();
-showAccess(true);
+// Cuenta de prueba de Javi (usuario javi, contraseña goal2026) en el primer arranque del dispositivo
+const DEMO = { user: 'javi', pass: 'goal2026' };
+(async () => {
+  try {
+    const l = loadProfiles();
+    if (!localStorage.getItem('gpz:demo-seeded') && !l.some(p => userOf(p) === DEMO.user)) {
+      const h = await passHash(DEMO.pass);
+      l.push({ id: 'u' + uid(), name: 'Javi Meléndez', user: DEMO.user, club: 'GoalProject', role: 'Primer entrenador', color: '#02ff8d', photo: '', pass: h.hash, salt: h.salt, demo: true });
+      saveProfiles(l);
+    }
+    localStorage.setItem('gpz:demo-seeded', '1');
+  } catch (e) {}
+  showAccess(true);
+})();
 document.fonts && document.fonts.ready.then(dirty);
 addEventListener('pagehide', persist);
 if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
