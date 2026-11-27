@@ -2444,7 +2444,7 @@ function renderAccess(mode) {
     <button type="submit" class="btn prim full">Entrar</button>
     <button type="button" class="ac-forgot" id="ac-forgot">¿Has olvidado la contraseña?</button>
     <div class="ac-links"><button type="button" id="ac-new">Crear cuenta</button><button type="button" class="muted" id="ac-guest">Entrar como invitado</button></div>
-    <p class="ac-note">Las cuentas se guardan en este dispositivo.</p>`;
+    <p class="ac-note">Las cuentas se guardan en este dispositivo · Versión ${VERSION}</p>`;
   // Siempre listo para probar con Javi
   const javi = l.find(p => userOf(p) === DEMO.user);
   if (javi) {
@@ -2461,13 +2461,14 @@ function renderAccess(mode) {
   $('ac-guest').onclick = () => enterProfile(null);
   card.onsubmit = async e => {
     e.preventDefault();
-    const u = normU($('ac-user').value), pw = $('ac-pass').value, err = $('ac-err');
+    const u = normU($('ac-user').value), raw = $('ac-pass').value, pw = raw.replace(/\s+$/, ''), err = $('ac-err');
     if (!u || !pw) { err.textContent = 'Escribe tu usuario y tu contraseña.'; return; }
     const acc = loadProfiles().find(p => userOf(p) === u);
     if (!acc) { err.textContent = `No existe el usuario «${u}» en este dispositivo. Pulsa «Crear cuenta» o entra con javi / goal2026.`; return; }
     let ok = false;
-    if (acc && acc.pass) ok = (await passHash(pw, acc.salt)).hash === acc.pass;
+    if (acc && acc.pass) ok = (await passHash(pw, acc.salt)).hash === acc.pass || (raw !== pw && (await passHash(raw, acc.salt)).hash === acc.pass);
     else if (acc && acc.pin) ok = (await pinHash(pw)) === acc.pin;   // cuentas antiguas con PIN
+    if (!ok && acc && acc.demo && userOf(acc) === DEMO.user && pw === DEMO.pass) ok = true;
     else if (acc && !acc.pin && !acc.pass) ok = true;
     if (!ok) { err.textContent = 'Contraseña incorrecta. Si no la recuerdas, pulsa «¿Has olvidado la contraseña?».'; $('ac-pass').value = ''; $('ac-pass').focus(); card.animate && card.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(0)' }], { duration: 260 }); return; }
     try { if ($('ac-rem').checked) localStorage.setItem('gpz:session', JSON.stringify({ id: acc.id, exp: Date.now() + 30 * 864e5 })); else localStorage.removeItem('gpz:session'); } catch (e) {}
@@ -2670,6 +2671,7 @@ buildTools(); $('title').value = S.name; curStep = Math.max(1, maxStep()); rende
 renderProfBtn();
 // Cuenta de prueba de Javi (usuario javi, contraseña goal2026) en el primer arranque del dispositivo
 const DEMO = { user: 'javi', pass: 'goal2026' };
+const VERSION = '10';
 (async () => {
   try {
     const l = loadProfiles();
@@ -2686,7 +2688,13 @@ const DEMO = { user: 'javi', pass: 'goal2026' };
 })();
 document.fonts && document.fonts.ready.then(dirty);
 addEventListener('pagehide', persist);
-if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+// Si hay una versión nueva de la app, se instala y la página se recarga una vez sola
+if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => {
+  const had = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update()).catch(() => {});
+  let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !reloaded && !$('access').hidden) { reloaded = true; location.reload(); } });
+});
 window.__pz = { set3D, setCam: k => setCam(k, true), get S() { return S; }, positionsAt, total, record, exportPNG, dirty, relocate, setT: t => { T = t; dirty(); } };
 })();
 </script>
