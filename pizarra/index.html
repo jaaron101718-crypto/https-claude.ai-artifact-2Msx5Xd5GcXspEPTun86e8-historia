@@ -69,6 +69,19 @@ header { display: flex; align-items: center; gap: 10px; height: 60px; padding: 0
 #stagewrap { position: relative; min-height: 0; overflow: hidden; background: var(--stage); }
 #cv { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
 #hint { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); max-width: calc(100% - 24px); padding: 9px 14px; border-radius: 999px; background: var(--hint); border: 1px solid var(--line); font-size: 13.5px; font-weight: 600; color: var(--dim); text-align: center; pointer-events: none; transition: opacity 200ms ease; }
+#selbar { position: absolute; z-index: 4; display: flex; gap: 4px; padding: 5px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 14px 34px -12px rgba(0,0,0,.6); transform: translate(-50%, -100%); animation: sel-in 160ms var(--ease-out); }
+#selbar[hidden] { display: none; }
+#selbar button { display: grid; justify-items: center; gap: 2px; min-width: 54px; min-height: 50px; padding: 4px 6px; border-radius: 12px; border: 0; background: transparent; color: var(--ink); font-size: 11px; font-weight: 700; }
+#selbar button svg { width: 20px; height: 20px; }
+#selbar button.del { color: var(--danger); }
+@keyframes sel-in { from { opacity: 0; transform: translate(-50%, calc(-100% + 6px)); } }
+@media (hover: hover) and (pointer: fine) { #selbar button:hover { background: var(--panel-2); } }
+#modechip { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; padding: 6px 6px 6px 16px; border-radius: 999px; background: var(--hint); border: 1px solid rgba(2,255,141,.5); box-shadow: 0 10px 30px -12px rgba(0,0,0,.5); font-size: 14px; font-weight: 700; z-index: 4; max-width: calc(100% - 24px); animation: chip-in 220ms var(--ease-out); }
+#modechip[hidden] { display: none; }
+#modechip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#modechip button { flex: none; min-height: 40px; padding: 0 16px; border-radius: 999px; border: 0; background: var(--mint); color: var(--navy); font-weight: 800; }
+@keyframes chip-in { from { opacity: 0; transform: translate(-50%, -8px); } }
+@media (max-width: 600px) { #hint { font-size: 12.5px; padding: 7px 12px; border-radius: 14px; bottom: 8px; } }
 #toast { position: absolute; left: 50%; top: 14px; transform: translate(-50%, -8px); padding: 10px 16px; border-radius: 12px; background: var(--mint); color: var(--navy); font-weight: 800; font-size: 14px; opacity: 0; pointer-events: none; transition: opacity 180ms ease, transform 220ms var(--ease-out); z-index: 5; max-width: calc(100% - 24px); text-align: center; }
 #toast.show { opacity: 1; transform: translate(-50%, 0); }
 #toast.err { background: var(--danger); color: #fff; }
@@ -145,10 +158,13 @@ dialog[open] .sheet { animation: up 240ms var(--ease-out); }
 .matgrid canvas { width: 72px; height: 56px; }
 .kitgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
 .kitgrid canvas { width: 64px; height: 60px; }
+.fieldgrid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.fieldgrid canvas { width: 120px; height: 78px; border-radius: 8px; }
 .kitgrid button span { text-align: center; line-height: 1.2; }
 .kit-now { display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 8px 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel-2); width: 100%; text-align: left; font-weight: 700; }
 .kit-now canvas { width: 48px; height: 46px; flex: none; }
 .kit-now small { display: block; color: var(--faint); font-weight: 600; }
+.ph-big { width: 96px; height: 96px; border-radius: 50%; flex: none; background: var(--panel-2) center/cover; border: 3px solid var(--mint); display: grid; place-items: center; font: 800 30px Archivo, sans-serif; color: var(--faint); }
 .roster { display: grid; gap: 8px; margin-top: 10px; }
 .rp { display: grid; grid-template-columns: 52px 64px minmax(0, 1fr) auto auto; gap: 8px; align-items: center; }
 .rp .ph { width: 52px; height: 52px; border-radius: 50%; border: 2px dashed var(--line); background: var(--panel-2) center/cover; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: var(--faint); padding: 0; }
@@ -160,6 +176,22 @@ dialog[open] .sheet { animation: up 240ms var(--ease-out); }
 .kbd kbd { font: 700 12px ui-monospace, monospace; background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 3px 7px; color: var(--ink); justify-self: start; }
 .help li { margin: 6px 0; color: var(--dim); line-height: 1.45; }
 .help b { color: var(--ink); }
+#tour { position: fixed; inset: 0; z-index: 90; }
+#tour[hidden] { display: none; }
+#tour-hole { position: absolute; border-radius: 14px; box-shadow: 0 0 0 4px var(--mint), 0 0 0 9999px rgba(0,0,20,.72); transition: left 320ms var(--ease-out), top 320ms var(--ease-out), width 320ms var(--ease-out), height 320ms var(--ease-out); pointer-events: none; }
+#tour-card { position: absolute; width: min(380px, calc(100vw - 24px)); background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: 0 30px 60px -20px rgba(0,0,0,.6); transition: left 320ms var(--ease-out), top 320ms var(--ease-out); }
+#tour-n { font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--acc); }
+#tour-card h3 { margin: 6px 0 6px; font-size: 20px; }
+#tour-card p { margin: 0; color: var(--dim); line-height: 1.5; font-size: 15px; }
+.guide { display: grid; gap: 10px; }
+.guide details { border: 1px solid var(--line); border-radius: 14px; background: var(--panel-2); padding: 0 14px; }
+.guide summary { min-height: 52px; display: flex; align-items: center; gap: 10px; font-weight: 800; cursor: pointer; list-style: none; }
+.guide summary::-webkit-details-marker { display: none; }
+.guide summary::after { content: "+"; margin-left: auto; font-size: 22px; color: var(--acc); }
+.guide details[open] summary::after { content: "–"; }
+.guide ol, .guide ul { margin: 0 0 14px; padding-left: 20px; color: var(--dim); line-height: 1.55; }
+.guide li { margin: 4px 0; }
+.guide b { color: var(--ink); }
 video { width: 100%; border-radius: 12px; background: #000; }
 .recbar { height: 8px; border-radius: 4px; background: var(--panel-2); overflow: hidden; margin: 14px 0; }
 .recbar i { display: block; height: 100%; width: 0; background: #ff3b58; }
@@ -226,6 +258,8 @@ video { width: 100%; border-radius: 12px; background: #000; }
     <button class="hbtn" id="b-redo" aria-label="Rehacer" title="Rehacer (⇧⌘Z)"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
     <button class="hbtn" id="b-lib" title="Mis jugadas"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="lbl-wide">Jugadas</span></button>
     <button class="hbtn rec" id="b-rec" title="Grabar vídeo"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="currentColor"/></svg><span class="lbl-wide">Grabar</span></button>
+    <button class="hbtn" id="b-field" title="Tipo y color del campo"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="M12 5v14"/><circle cx="12" cy="12" r="2.6"/><path d="M2.5 9.5h3v5h-3M21.5 9.5h-3v5h3"/></svg><span class="lbl-wide">Campo</span></button>
+    <button class="hbtn" id="b-help" aria-label="Ayuda" title="Ayuda y visita guiada"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.4-2.7 4"/><path d="M12 17.6v.1"/></svg></button>
     <button class="hbtn" id="b-fs" aria-label="Pantalla completa" title="Pantalla completa (F)"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
     <button class="hbtn" id="b-set" aria-label="Ajustes del campo y equipos" title="Campo y equipos"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
   </header>
@@ -233,6 +267,8 @@ video { width: 100%; border-radius: 12px; background: #000; }
   <div id="stagewrap">
     <canvas id="cv" aria-label="Pizarra táctica" role="img"></canvas>
     <div id="hint"></div>
+    <div id="selbar" hidden role="toolbar" aria-label="Acciones de la pieza seleccionada"></div>
+    <div id="modechip" hidden><span id="mc-txt"></span><button type="button" id="mc-done">✓ Terminar</button></div>
     <div id="toast" role="status" aria-live="polite"></div>
     <canvas id="cv3d" hidden aria-label="Vista 3D de la jugada"></canvas>
     <div id="cam" hidden><button type="button" data-cam="stand">Tribuna</button><button type="button" data-cam="goal">Portería</button><button type="button" data-cam="top">Arriba</button><button type="button" data-cam="spin" aria-pressed="false">Giro</button></div>
@@ -255,14 +291,8 @@ video { width: 100%; border-radius: 12px; background: #000; }
 
 <!-- Ajustes -->
 <dialog id="d-set" class="bottom"><div class="sheet">
-  <div class="sh-head"><h2>Campo y equipos</h2><button class="x" data-close aria-label="Cerrar">✕</button></div>
-  <div class="sec">Campo</div>
-  <div class="seg" id="s-view"></div>
-  <div class="seg" id="s-orient" style="margin-top:8px"></div>
-  <div class="sec">Capa de trabajo</div>
-  <div class="seg" id="s-over"></div>
-  <div class="sec">Color del campo</div>
-  <div class="seg" id="s-style"></div>
+  <div class="sh-head"><h2>Equipos y opciones</h2><button class="x" data-close aria-label="Cerrar">✕</button></div>
+  <button class="btn full" id="s-field">Campo: tipo, color y capas…</button>
   <div class="sec">Fichas</div>
   <div class="seg" id="s-token"></div>
   <div class="sec">Modalidad</div>
@@ -309,6 +339,19 @@ video { width: 100%; border-radius: 12px; background: #000; }
   <div id="e-body"></div>
 </div></dialog>
 
+<!-- Campo -->
+<dialog id="d-field" class="bottom"><div class="sheet" style="width:min(720px,100vw)">
+  <div class="sh-head"><h2>Campo</h2><button class="x" data-close aria-label="Cerrar">✕</button></div>
+  <div class="sec" style="margin-top:0">Tipo de campo</div>
+  <div class="kitgrid fieldgrid" id="f-views"></div>
+  <div class="sec">Color del césped</div>
+  <div class="kitgrid fieldgrid" id="f-styles"></div>
+  <div class="sec">Capa de trabajo</div>
+  <div class="seg" id="f-over"></div>
+  <div class="sec">Orientación</div>
+  <div class="seg" id="f-orient"></div>
+</div></dialog>
+
 <!-- Material -->
 <dialog id="d-mat" class="bottom"><div class="sheet">
   <div class="sh-head"><h2>Material</h2><button class="x" data-close aria-label="Cerrar">✕</button></div>
@@ -332,6 +375,9 @@ video { width: 100%; border-radius: 12px; background: #000; }
   <div class="sh-head"><h2>Grabar jugada</h2><button class="x" data-close aria-label="Cerrar">✕</button></div>
   <div id="r-body"></div>
 </div></dialog>
+
+<!-- Visita guiada -->
+<div id="tour" hidden><div id="tour-hole"></div><div id="tour-card" role="dialog" aria-live="polite"><div id="tour-n"></div><h3 id="tour-h"></h3><p id="tour-p"></p><div class="row" style="justify-content:space-between;margin-top:14px"><button class="btn" id="tour-skip">Saltar</button><div class="row" style="gap:8px"><button class="btn" id="tour-prev">Atrás</button><button class="btn prim" id="tour-next">Siguiente</button></div></div></div></div>
 
 <!-- Ayuda -->
 <dialog id="d-help"><div class="sheet" style="width:min(560px,94vw)">
@@ -441,7 +487,8 @@ function placeTeam(team, mode, form, prev = []) {
   return out.map((p, i) => {
     const old = prev[i] || {};
     let q = team === 'away' ? { x: 105 - p.x, y: 68 - p.y } : { ...p };
-    if (S && S.pitch && S.pitch.view === 'sala') q.y = SALA.y0 + q.y / 68 * (68 - 2 * SALA.y0);
+    const reg = S && S.pitch && REGION[S.pitch.view];
+    if (reg) { q.x = reg.x0 + q.x / 105 * reg.w; q.y = reg.y0 + q.y / 68 * reg.h; }
     return { id: (team === 'home' ? 'h' : 'a') + uid(), type: 'player', team, gk: i === 0, n: old.n || i + 1, name: old.name || '', x: +q.x.toFixed(1), y: +q.y.toFixed(1) };
   });
 }
@@ -568,12 +615,15 @@ const STYLES = {
   black: { name: 'Pizarra negra', a: '#17191f', b: '#15171c', line: 'rgba(240,240,240,.8)', out: '#0e0f13', logo: .3 },
   paper: { name: 'Blanco', a: '#f3f4ef', b: '#eceee7', line: 'rgba(30,34,60,.75)', out: '#dcdfd6', logo: .28, light: true }
 };
-const VIEWS = [['full', 'Completo'], ['half', 'Medio campo'], ['third', 'Último tercio'], ['sala', 'Fútbol sala'], ['blank', 'Sin líneas']];
+const VIEWS = [['full', 'Fútbol 11'], ['half', 'Medio campo'], ['third', 'Último tercio'], ['area', 'Área grande'], ['f7', 'Fútbol 7 / 8'], ['sala', 'Fútbol sala'], ['blank', 'Sin líneas']];
+// Zona de juego de cada campo dentro del lienzo de 105 x 68 (los sistemas se colocan dentro de ella)
+const F7 = { x0: 3.4, k: 68 / 45 };
+const REGION = { sala: { x0: 0, y0: 7.75, w: 105, h: 52.5 }, f7: { x0: F7.x0, y0: 0, w: 105 - 2 * F7.x0, h: 68 } };
 const OVERLAYS = [['none', 'Sin capa'], ['lanes', 'Carriles y zonas'], ['grid', 'Cuadrícula']];
 const TOKENS = [['circle', 'Círculo'], ['shirt', 'Camiseta'], ['flat', 'Plana']];
 const SALA = { y0: 7.75, k: 2.625 };  // pista de 40 x 20 m dibujada a escala dentro del lienzo de 105 x 68
 function makeView(w, h, pitch) {
-  const R = { half: { x0: 47, x1: 109, y0: -4, y1: 72 }, third: { x0: 64, x1: 109, y0: -4, y1: 72 }, sala: { x0: -5, x1: 110, y0: 3, y1: 65 } }[pitch.view] || { x0: -5, x1: 110, y0: -5, y1: 73 };
+  const R = { area: { x0: 79, x1: 109, y0: 7, y1: 61 }, half: { x0: 47, x1: 109, y0: -4, y1: 72 }, third: { x0: 64, x1: 109, y0: -4, y1: 72 }, sala: { x0: -5, x1: 110, y0: 3, y1: 65 } }[pitch.view] || { x0: -5, x1: 110, y0: -5, y1: 73 };
   const ex = R.x1 - R.x0, ey = R.y1 - R.y0;
   // En automático se elige la orientación en la que el campo se ve más grande
   const vert = pitch.orient === 'v' || (pitch.orient === 'auto' && Math.min(w / ey, h / ex) > Math.min(w / ex, h / ey) * 1.03);
@@ -595,14 +645,26 @@ function drawPitch(c, V, dpr) {
   const st = STYLES[S.pitch.style] || STYLES.grass, type = S.pitch.view;
   screenTx(c, dpr); c.fillStyle = st.out; c.fillRect(0, 0, V.w, V.h);
   worldTx(c, V, dpr);
-  const sala = type === 'sala', top = sala ? SALA.y0 : 0, hgt = sala ? 68 - 2 * SALA.y0 : 68;
-  const n = sala ? 10 : 14, sw = 105 / n;
-  for (let i = 0; i < n; i++) { c.fillStyle = i % 2 ? st.a : st.b; c.fillRect(i * sw, top, sw, hgt); }
+  const sala = type === 'sala', f7 = type === 'f7', top = sala ? SALA.y0 : 0, hgt = sala ? 68 - 2 * SALA.y0 : 68;
+  const left = f7 ? F7.x0 : 0, wid = f7 ? 105 - 2 * F7.x0 : 105, n = sala ? 10 : f7 ? 12 : 14, sw = wid / n;
+  for (let i = 0; i < n; i++) { c.fillStyle = i % 2 ? st.a : st.b; c.fillRect(left + i * sw, top, sw, hgt); }
   c.strokeStyle = st.line; c.fillStyle = st.line; c.lineWidth = .22; c.lineJoin = 'round';
   const R = (x, y, w, h) => c.strokeRect(x, y, w, h);
   const dot = (x, y) => { c.beginPath(); c.arc(x, y, .35, 0, 7); c.fill(); };
   if (type === 'blank') {
     c.setLineDash([1.2, 1]); c.globalAlpha = .5; R(0, 0, 105, 68); c.setLineDash([]); c.globalAlpha = 1;
+  } else if (f7) {
+    // Fútbol 7 / 8 (medidas habituales: 65 x 45 m, área 12 x 26, portería de 6 m)
+    const k = F7.k, x0 = F7.x0, x1 = 105 - F7.x0;
+    R(x0, 0, x1 - x0, 68);
+    c.beginPath(); c.moveTo(52.5, 0); c.lineTo(52.5, 68); c.stroke();
+    c.beginPath(); c.arc(52.5, 34, 6 * k, 0, 7); c.stroke(); dot(52.5, 34);
+    [[x0, 1], [x1, -1]].forEach(([gx, d]) => {
+      const aw = 26 * k, ad = 12 * k, sw2 = 12 * k, sd = 5 * k;
+      R(d > 0 ? gx : gx - ad, 34 - aw / 2, ad, aw); R(d > 0 ? gx : gx - sd, 34 - sw2 / 2, sd, sw2);
+      dot(gx + d * 9 * k, 34);
+      c.lineWidth = .35; R(d > 0 ? gx - 2 : gx, 34 - 3 * k, 2, 6 * k); c.lineWidth = .22;
+    });
   } else if (sala) {
     const k = SALA.k, cy = 34;
     R(0, top, 105, hgt);
@@ -629,12 +691,12 @@ function drawPitch(c, V, dpr) {
   // Capas de trabajo: carriles y zonas, o cuadrícula
   const ov = S.pitch.overlay || 'none';
   if (ov !== 'none') {
-    c.save(); c.beginPath(); c.rect(0, top, 105, hgt); c.clip();
+    c.save(); c.beginPath(); c.rect(left, top, wid, hgt); c.clip();
     c.lineWidth = .16; c.setLineDash([.9, .7]); c.globalAlpha = .55;
     const ln = (x1, y1, x2, y2) => { c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); };
     if (ov === 'lanes') {
       const ys = sala ? [top + hgt * .2, top + hgt * .4, top + hgt * .6, top + hgt * .8] : [13.84, 24.84, 43.16, 54.16];
-      ys.forEach(y => ln(0, y, 105, y)); [35, 70].forEach(x => ln(x, top, x, top + hgt));
+      ys.forEach(y => ln(0, y, 105, y)); [left + wid / 3, left + wid * 2 / 3].forEach(x => ln(x, top, x, top + hgt));
       c.globalAlpha = .07; c.fillStyle = st.line; c.fillRect(0, ys[1], 105, ys[2] - ys[1]);
     } else {
       for (let x = 15; x < 105; x += 15) ln(x, top, x, top + hgt);
@@ -645,7 +707,7 @@ function drawPitch(c, V, dpr) {
   // Logo en el círculo central, siempre derecho en pantalla
   if (LOGO.complete && LOGO.naturalWidth && type !== 'blank') {
     screenTx(c, dpr);
-    const [cx, cy] = w2s(V, 52.5, 34), sz = (sala ? 6 * SALA.k : 18.3) * V.s;
+    const [cx, cy] = w2s(V, 52.5, 34), sz = (sala ? 6 * SALA.k : f7 ? 12 * F7.k : 18.3) * V.s;
     c.save(); c.beginPath(); c.arc(cx, cy, sz / 2, 0, 7); c.clip();
     c.globalAlpha = st.logo; c.drawImage(LOGO, cx - sz / 2, cy - sz / 2, sz, sz); c.restore(); c.globalAlpha = 1;
   }
@@ -861,7 +923,7 @@ function paint(c, w, h, dpr, opts = {}) {
   screenTx(c, dpr); c.fillStyle = opts.export ? '#03031c' : CV_BG; c.fillRect(0, 0, w, h);
   // Solo se ve la parte del campo elegida (medio campo, último tercio…)
   const vw = (V.vert ? V.y1 - V.y0 : V.x1 - V.x0) * V.s, vh = (V.vert ? V.x1 - V.x0 : V.y1 - V.y0) * V.s;
-  const fill = ['full', 'sala', 'blank'].includes((opts.pitch || S.pitch).view);
+  const fill = ['full', 'sala', 'blank', 'f7'].includes((opts.pitch || S.pitch).view);
   c.save();
   if (!fill) { c.beginPath(); c.rect(V.ox, V.oy, vw, vh); c.clip(); }
   drawPitch(c, V, dpr);
@@ -948,7 +1010,7 @@ function frame(now) {
     needs = true;
   }
   if (is3d && V3 && V3.spin) needs = true;
-  if (needs) { needs = false; if (is3d && V3) { const r = $('stagewrap').getBoundingClientRect(); render3D(r.width, r.height, T); } else paint(ctx, W, H, DPR); syncScrub(); }
+  if (needs) { needs = false; if (is3d && V3) { const r = $('stagewrap').getBoundingClientRect(); render3D(r.width, r.height, T); placeSelbar(true); } else { const info = paint(ctx, W, H, DPR); placeSelbar(info); } syncScrub(); }
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
@@ -969,7 +1031,7 @@ const TOOLS = [
   ['erase', 'Borrar', 'B', '<path d="M4 16l8-8 6 6-6 6H8z"/><path d="M12 20h8"/>']
 ];
 const HINTS = {
-  move: 'Arrastra jugadores, balón o material. Mantén pulsado un jugador para editarlo.',
+  move: 'Arrastra jugadores, balón o material. Toca una pieza para ver sus opciones: editar, foto, girar, color o borrar.',
   run: 'Toca un jugador y arrastra hasta donde va.', pass: 'Toca el balón y arrastra hasta el destino del pase.',
   dribble: 'Toca al jugador con balón y arrastra: conduce y el balón le acompaña.', shoot: 'Toca el balón y arrastra hacia portería.',
   pen: 'Dibuja un recorrido libre desde un jugador.', line: 'Dibuja una línea sin flecha.', rect: 'Arrastra para marcar una zona.', ellipse: 'Arrastra para marcar una zona ovalada.',
@@ -989,7 +1051,8 @@ function buildTools() {
     b.className = 'tool'; b.type = 'button'; b.dataset.t = id; b.title = `${label} (${key})`;
     b.setAttribute('aria-pressed', String(id === tool));
     b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${svg}</svg>${label}`;
-    b.onclick = () => { if (id === 'mat') openMatPicker(); else setTool(id); };
+    // Tocar otra vez la herramienta activa vuelve a «Mover»
+    b.onclick = () => { if (id === tool && id !== 'move') { setTool('move'); return; } if (id === 'mat') openMatPicker(); else setTool(id); };
     if (id === 'mat') b.id = 'tool-mat';
     box.append(b);
   });
@@ -1006,10 +1069,13 @@ function buildTools() {
 function setTool(id) {
   tool = id; sel = null;
   document.querySelectorAll('.tool').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.t === id)));
-  hint(HINTS[id]); dirty();
+  hint(HINTS[id]); syncChip(); dirty();
 }
+const TOOL_NAME = id => id === 'mat' ? `Colocando ${MAT[matType].name.toLowerCase()}: toca el campo` : (TOOLS.find(t => t[0] === id) || [, ''])[1] + ': ' + (HINTS[id] || '').split('.')[0].toLowerCase();
+function syncChip() { const on = tool !== 'move' && !is3d; $('modechip').hidden = !on; if (on) $('mc-txt').textContent = TOOL_NAME(tool); }
+$('mc-done').onclick = () => setTool('move');
 let hintT;
-function hint(txt) { const h = $('hint'); h.textContent = txt; h.style.opacity = 1; clearTimeout(hintT); hintT = setTimeout(() => h.style.opacity = 0, 4200); }
+function hint(txt) { const h = $('hint'); h.textContent = txt; h.style.opacity = 1; clearTimeout(hintT); hintT = setTimeout(() => h.style.opacity = 0, 6500); }
 let toastT;
 function toast(txt, err) { const t = $('toast'); t.textContent = txt; t.className = 'show' + (err ? ' err' : ''); clearTimeout(toastT); toastT = setTimeout(() => t.className = '', 2600); }
 
@@ -1196,15 +1262,14 @@ function segRow(box, opts, cur, fn) {
   });
 }
 function renderSettings() {
-  segRow($('s-view'), VIEWS, S.pitch.view, v => { const was = S.pitch.view; commit(); S.pitch.view = v; if ((v === 'sala') !== (was === 'sala')) { if (v === 'sala' && S.mode !== 5) { S.mode = 5; ['home', 'away'].forEach(t => S.teams[t].form = Object.keys(FORMS[5])[0]); } relocate(); } });
-  segRow($('s-over'), OVERLAYS, S.pitch.overlay || 'none', v => S.pitch.overlay = v);
+
   segRow($('s-token'), TOKENS, S.show.token || 'circle', v => S.show.token = v);
-  segRow($('s-orient'), [['auto', 'Orientación automática'], ['h', 'Horizontal'], ['v', 'Vertical']], S.pitch.orient, v => S.pitch.orient = v);
-  segRow($('s-style'), Object.entries(STYLES).map(([k, v]) => [k, v.name]), S.pitch.style, v => S.pitch.style = v);
+
   segRow($('s-mode'), MODES, S.mode, v => {
     commit(); S.mode = v;
-    if (v === 5 && S.pitch.view !== 'sala') S.pitch.view = 'sala';
-    if (v !== 5 && S.pitch.view === 'sala') S.pitch.view = 'full';
+    if (v === 5) S.pitch.view = 'sala';
+    else if (v === 7 || v === 8) { if (['full', 'sala'].includes(S.pitch.view)) S.pitch.view = 'f7'; }
+    else if (['sala', 'f7'].includes(S.pitch.view)) S.pitch.view = 'full';
     ['home', 'away'].forEach(t => { S.teams[t].form = Object.keys(FORMS[v])[t === 'home' ? 0 : Math.min(1, Object.keys(FORMS[v]).length - 1)]; });
     relocate(); toast(MODES.find(m => m[0] === v)[1]);
   });
@@ -1227,6 +1292,13 @@ function renderSettings() {
   });
   $('s-away').checked = S.show.away; $('s-names').checked = S.show.names; $('s-badges').checked = S.show.badges; $('s-photos').checked = S.show.photos !== false;
 }
+function setView(v) {
+  const was = S.pitch.view; commit(); S.pitch.view = v;
+  const want = v === 'sala' ? 5 : v === 'f7' ? (S.mode === 8 ? 8 : 7) : ([5, 7, 8].includes(S.mode) && ['sala', 'f7'].includes(was) ? 11 : S.mode);
+  if (want !== S.mode) { S.mode = want; ['home', 'away'].forEach(t => S.teams[t].form = Object.keys(FORMS[want])[t === 'home' ? 0 : Math.min(1, Object.keys(FORMS[want]).length - 1)]); }
+  if (REGION[v] || REGION[was] || want !== S.mode) relocate();
+  persist(); dirty();
+}
 function relocate(only) {
   ['home', 'away'].forEach(t => {
     if (only && only !== t) return;
@@ -1239,6 +1311,7 @@ function relocate(only) {
   persist(); dirty();
 }
 $('b-set').onclick = () => { renderSettings(); renderLook(); $('d-set').showModal(); };
+$('s-field').onclick = () => { $('d-set').close(); renderField(); $('d-field').showModal(); };
 $('s-away').onchange = e => { S.show.away = e.target.checked; persist(); dirty(); };
 $('s-names').onchange = e => { S.show.names = e.target.checked; persist(); dirty(); };
 $('s-badges').onchange = e => { S.show.badges = e.target.checked; persist(); dirty(); };
@@ -1302,6 +1375,23 @@ function openMatEdit(it) {
   $('m-ok').onclick = () => $('d-edit').close();
   $('d-edit').showModal();
 }
+
+// ================= Selector de campo =================
+function fieldThumb(pitch) {
+  const c = document.createElement('canvas'); c.width = 240; c.height = 156;
+  const keep = S; S = { ...S, pitch: { ...S.pitch, ...pitch, orient: 'h' }, draws: [], items: [] };
+  try { paint(c.getContext('2d'), 240, 156, 1, { export: true, thumb: true, noItems: true, t: 0, pitch: S.pitch }); } finally { S = keep; }
+  return c;
+}
+function renderField() {
+  const v = $('f-views'); v.innerHTML = '';
+  VIEWS.forEach(([k, name]) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(S.pitch.view === k)); b.append(fieldThumb({ view: k }), Object.assign(document.createElement('span'), { textContent: name })); b.onclick = () => { setView(k); renderField(); toast(name); }; v.append(b); });
+  const st = $('f-styles'); st.innerHTML = '';
+  Object.entries(STYLES).forEach(([k, m]) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(S.pitch.style === k)); b.append(fieldThumb({ style: k }), Object.assign(document.createElement('span'), { textContent: m.name })); b.onclick = () => { commit(); S.pitch.style = k; persist(); dirty(); renderField(); }; st.append(b); });
+  segRow($('f-over'), OVERLAYS, S.pitch.overlay || 'none', x => { S.pitch.overlay = x; renderField(); });
+  segRow($('f-orient'), [['auto', 'Automática'], ['h', 'Horizontal'], ['v', 'Vertical']], S.pitch.orient, x => { S.pitch.orient = x; renderField(); });
+}
+$('b-field').onclick = () => { renderField(); $('d-field').showModal(); };
 
 // ================= Equipos =================
 function kitCanvas(kit, w = 128, h = 120) {
@@ -1423,6 +1513,48 @@ function editTeam(tmd) {
   draw(); $('d-team').showModal();
 }
 
+// ================= Barra de la pieza seleccionada =================
+const IC = {
+  rot: '<path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/>', col: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17c1.4 0 2-1 1.4-2.2-.6-1.3.2-2.8 1.7-2.8H17a3.5 3.5 0 0 0 3.5-3.5A8.5 8.5 0 0 0 12 3.5z"/>',
+  dup: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>', del: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+  edit: '<path d="M4 20l4-1L19 8l-3-3L5 16z"/>', photo: '<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>'
+};
+let selBuilt = null;
+function removeItem(it) {
+  if (!it || it.id === 'ball') return;
+  commit(); S.items = S.items.filter(i => i !== it); S.draws.forEach(d => { if (d.from === it.id) d.from = null; });
+  sel = null; persist(); dirty(); toast('Borrado (puedes deshacer ↶)');
+}
+function buildSelbar(it) {
+  const bar = $('selbar'); bar.innerHTML = ''; selBuilt = it ? it.id : null;
+  if (!it) return;
+  const btn = (ic, label, fn, cls) => { const b = document.createElement('button'); b.type = 'button'; if (cls) b.className = cls; b.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[ic]}</svg>${label}`; b.onclick = e => { e.stopPropagation(); fn(); }; bar.append(b); };
+  if (it.type === 'player') {
+    btn('edit', 'Editar', () => openEdit(it));
+    btn('photo', 'Foto', () => openEdit(it));
+    btn('del', 'Quitar', () => removeItem(it), 'del');
+  } else if (it.type === 'text') {
+    btn('edit', 'Editar', () => openText(it)); btn('del', 'Borrar', () => removeItem(it), 'del');
+  } else if (MAT[it.type]) {
+    if (MAT[it.type].rot) btn('rot', 'Girar', () => { commit(); it.rot = ((it.rot || 0) + 45) % 360; persist(); dirty(); });
+    if (it.type !== 'ball') btn('col', 'Color', () => openMatEdit(it));
+    btn('dup', 'Duplicar', () => { commit(); const d = { ...clone(it), id: uid(), x: it.x + 2.5, y: it.y + 2 }; S.items.push(d); sel = d.id; persist(); dirty(); });
+    if (it.id !== 'ball') btn('del', 'Borrar', () => removeItem(it), 'del');
+  }
+}
+// Coloca la barra encima de la pieza seleccionada (se llama en cada dibujo)
+function placeSelbar(info) {
+  const bar = $('selbar'), it = sel && S.items.find(i => i.id === sel);
+  const show = it && !info && !is3d && !(drag && drag.moved) && visibleItem(it) && view;
+  if (!show) { bar.hidden = true; return; }
+  if (selBuilt !== it.id) buildSelbar(it);
+  if (!bar.childElementCount) { bar.hidden = true; return; }
+  const [x, y] = w2s(view, it.x, it.y), r = it.type === 'player' ? Math.max(10, 1.85 * view.s) : Math.max(14, (MAT[it.type] ? MAT[it.type].r : 1.5) * view.s * .7);
+  bar.hidden = false;
+  const bw = bar.offsetWidth, top = y - r - 10 < bar.offsetHeight + 4 ? y + r + 10 + bar.offsetHeight : y - r - 10;
+  bar.style.left = clamp(x, bw / 2 + 6, W - bw / 2 - 6) + 'px'; bar.style.top = top + 'px';
+}
+
 // ================= Editar jugador y texto =================
 function openEdit(it) {
   if (it.type === 'text') { openText(it); return; }
@@ -1434,8 +1566,15 @@ function openEdit(it) {
   b.innerHTML = `<div class="row"><div class="field" style="flex:0 0 90px"><label for="e-n">Dorsal</label><input id="e-n" inputmode="numeric" maxlength="3"></div>
     <div class="field"><label for="e-name">Nombre</label><input id="e-name" maxlength="20" placeholder="Opcional"></div></div>
     <label class="check"><input type="checkbox" id="e-gk"> Portero</label>
-    <div class="grid2" style="margin-top:10px"><button class="btn danger" id="e-del">Quitar jugador</button><button class="btn prim" id="e-ok">Hecho</button></div>`;
+    <div class="sec">Foto del jugador</div>
+    <div class="row"><div class="ph-big" id="e-ph"></div><div style="display:grid;gap:8px;flex:1"><button class="btn" id="e-photo">Poner foto</button><button class="btn danger" id="e-nophoto">Quitar foto</button></div></div>
+    <p style="color:var(--faint);font-size:13px;margin:8px 0 0">Elige una foto de la galería o haz una con la cámara. Se ve dentro de la ficha y en la vista 3D.</p>
+    <div class="grid2" style="margin-top:14px"><button class="btn danger" id="e-del">Quitar jugador</button><button class="btn prim" id="e-ok">Hecho</button></div>`;
   $('e-n').value = it.n; $('e-name').value = it.name || ''; $('e-gk').checked = !!it.gk;
+  const showPh = () => { const src = it.pid && PHOTOS[it.pid]; $('e-ph').style.backgroundImage = src ? `url(${src})` : ''; $('e-ph').textContent = src ? '' : String(it.n); $('e-nophoto').disabled = !src; $('e-photo').textContent = src ? 'Cambiar foto' : 'Poner foto'; };
+  showPh();
+  $('e-photo').onclick = () => { const f = $('photo-file'); f.onchange = async () => { const file = f.files[0]; f.value = ''; if (!file) return; try { const data = await resizePhoto(file); commit(); if (!it.pid) it.pid = 'p' + uid(); PHOTOS[it.pid] = data; if (savePhotos()) { S.show.photos = true; persist(); showPh(); dirty(); toast('Foto puesta'); } } catch (_) { toast('No se pudo leer la foto.', true); } }; f.click(); };
+  $('e-nophoto').onclick = () => { if (!it.pid) return; commit(); delete PHOTOS[it.pid]; savePhotos(); persist(); showPh(); dirty(); };
   let committed = false; const once = () => { if (!committed) { commit(); committed = true; } };
   $('e-n').oninput = e => { once(); it.n = e.target.value.replace(/\D/g, '').slice(0, 3) || it.n; persist(); dirty(); };
   $('e-name').oninput = e => { once(); it.name = e.target.value; if (it.name) S.show.names = true; persist(); dirty(); };
@@ -1732,8 +1871,8 @@ function build3D() {
 }
 const CAMS = { stand: { th: Math.PI / 2, ph: .95, rad: 95 }, goal: { th: Math.PI, ph: 1.12, rad: 72 }, top: { th: Math.PI / 2, ph: .1, rad: 120 } };
 function setCam(k, instant) {
-  const c = CAMS[k], o = V3.orbit, half = ['half', 'third'].includes(S.pitch.view);
-  const target = { ...c, tx: half ? (S.pitch.view === 'third' ? 88 : 78) : 52.5, tz: 34, rad: half && k !== 'top' ? c.rad * .62 : c.rad };
+  const c = CAMS[k], o = V3.orbit, half = ['half', 'third', 'area'].includes(S.pitch.view);
+  const target = { ...c, tx: half ? (S.pitch.view === 'half' ? 78 : 90) : 52.5, tz: 34, rad: half && k !== 'top' ? c.rad * (S.pitch.view === 'area' ? .45 : .62) : c.rad };
   if (k === 'goal' && half) target.th = Math.PI;
   if (instant || REDUCE) { Object.assign(o, target); dirty(); return; }
   const from = { ...o }, t0 = performance.now();
@@ -1750,8 +1889,8 @@ function sync3DScene() {
   V3.items.clear(); V3.meshes = {};
   V3.goals.clear();
   if (S.pitch.view !== 'blank') {
-    const sala = S.pitch.view === 'sala';
-    [[0, 0], [105, Math.PI]].forEach(([gx, ry]) => { const g = new T3.Group(); goalMesh(g, sala ? 3 * SALA.k : 7.32, sala ? 2 : 2.44, sala ? 1 : 2); g.position.set(gx, 0, 34); g.rotation.y = ry; V3.goals.add(g); });
+    const sala = S.pitch.view === 'sala', f7 = S.pitch.view === 'f7';
+    [[f7 ? F7.x0 : 0, 0], [f7 ? 105 - F7.x0 : 105, Math.PI]].forEach(([gx, ry]) => { const g = new T3.Group(); goalMesh(g, sala ? 3 * SALA.k : f7 ? 6 * F7.k : 7.32, sala ? 2 : 2.44, sala ? 1 : 2); g.position.set(gx, 0, 34); g.rotation.y = ry; V3.goals.add(g); });
   }
   S.items.filter(visibleItem).forEach(it => {
     let o;
@@ -1771,7 +1910,7 @@ function sync3DScene() {
 function render3D(w, h, t) {
   const o = V3.orbit, T3 = THREE;
   // Textura del césped con las flechas del momento actual
-  paint(V3.tc.getContext('2d'), V3.tc.width, V3.tc.height, 1, { export: true, thumb: true, noItems: true, t, pitch: { ...S.pitch, view: S.pitch.view === 'sala' ? 'sala' : S.pitch.view === 'blank' ? 'blank' : 'full', orient: 'h' } });
+  paint(V3.tc.getContext('2d'), V3.tc.width, V3.tc.height, 1, { export: true, thumb: true, noItems: true, t, pitch: { ...S.pitch, view: ['sala', 'blank', 'f7'].includes(S.pitch.view) ? S.pitch.view : 'full', orient: 'h' } });
   V3.tex.needsUpdate = true;
   sync3DScene();
   const pos = t > 0 ? positionsAt(t).pos : null;
@@ -1792,6 +1931,7 @@ async function set3D(on) {
   is3d = on;
   $('cv3d').hidden = !on; $('cam').hidden = !on; $('cv').style.visibility = on ? 'hidden' : '';
   $('app').classList.toggle('is3d', on); $('b-3d').setAttribute('aria-pressed', String(on));
+  syncChip();
   if (on) { resize3D(); hint('Vista 3D: arrastra para girar la cámara y pellizca para acercar. Vuelve a 2D para editar.'); } else hint(HINTS[tool]);
   sel = null; dirty();
 }
@@ -1839,25 +1979,66 @@ function renderLook() {
 }
 
 // ================= Ayuda y atajos =================
+const GUIDE = [
+  ['👆', 'Mover, editar y borrar', ['Elige <b>Mover</b> (la primera herramienta).', 'Arrastra cualquier jugador, el balón o una pieza de material.', '<b>Toca una pieza</b> y aparece encima una barra con sus opciones: <b>Editar, Foto y Quitar</b> en los jugadores; <b>Girar, Color, Duplicar y Borrar</b> en el material.', '<b>Mantén pulsado</b> un jugador (o doble clic en el Mac) para cambiar su <b>dorsal</b>, su <b>nombre</b>, ponerle una <b>foto</b> o quitarlo.', 'Mantén pulsado el material para <b>girarlo</b>, cambiarle el color, duplicarlo o borrarlo.']],
+  ['➡️', 'Dibujar la jugada', ['<b>Movimiento</b>, <b>Conducción</b> o <b>Lápiz</b>: toca un jugador y arrastra hasta donde va.', '<b>Pase</b> o <b>Tiro</b>: empieza en el balón y arrastra hasta el destino.', '<b>Línea, Zona y Óvalo</b> sirven para marcar espacios; <b>Texto</b> para escribir en el campo.', 'Cuando acabes, pulsa <b>«✓ Terminar»</b> arriba (o toca otra vez la herramienta) para volver a Mover.', '<b>Borrar</b>: toca el trazo o la pieza que quieres quitar. También tienes deshacer ↶ y rehacer ↷ arriba.']],
+  ['🔢', 'Pasos y reproducción', ['Todo lo que dibujas va al <b>paso marcado en verde</b> (Paso 1, Paso 2…).', 'Pulsa <b>«+ Paso»</b> para dibujar lo que pasa después. Lo del mismo paso se mueve a la vez.', 'El botón 💬 añade una <b>nota al paso</b>, que sale como subtítulo al reproducir y en el vídeo.', 'Pulsa ▶ para reproducir. Cambia la velocidad, activa el bucle 🔁 o usa la barra para ir adelante y atrás.', 'En <b>Equipos y opciones → Fijar posiciones finales</b> continúas la jugada desde donde acaba.']],
+  ['🏟️', 'Campos', ['Pulsa <b>Campo</b> arriba.', 'Elige el tipo: <b>Fútbol 11, Medio campo, Último tercio, Área grande, Fútbol 7/8, Fútbol sala</b> o <b>Sin líneas</b> para entrenamientos.', 'Elige el <b>color del césped</b> y una capa de <b>carriles y zonas</b> o de <b>cuadrícula</b>.', 'Con pantalla completa ⛶ ves solo el campo.']],
+  ['👕', 'Equipos, equipaciones y fotos', ['Pulsa <b>Equipos y opciones</b> (⚙ arriba a la derecha) y toca la camiseta del equipo local o del rival.', 'Elige un equipo de <b>LaLiga, Premier, Serie A, Bundesliga, Ligue 1</b> o una <b>selección</b>.', 'En <b>Mis equipos → Crear equipo</b> haces el tuyo: equipación, dorsales, nombres y <b>la foto de cada jugador</b> (toca el círculo «Foto»).', 'También puedes poner la foto directamente: <b>mantén pulsado un jugador → Poner foto</b>.', 'Ahí mismo eliges fútbol 11, 8, 7 o sala, el sistema y el estilo de ficha (círculo, camiseta o plana).']],
+  ['🔺', 'Material de entrenamiento', ['Pulsa <b>Material</b> en las herramientas y elige: conos, setas, picas, vallas, escalera, aros, maniquíes, porterías o balones.', 'Toca el campo para colocarlo; puedes poner varios seguidos.', 'Pulsa <b>«✓ Terminar»</b> para dejar de colocar.']],
+  ['🧊', 'Vista 3D', ['Pulsa <b>3D</b> en la barra de reproducción.', 'Arrastra para girar la cámara y pellizca (o la rueda del ratón) para acercar.', 'Botones <b>Tribuna, Portería, Arriba</b> y <b>Giro</b> automático.', 'Para editar, vuelve a pulsar 3D.']],
+  ['🎬', 'Grabar y guardar', ['El botón rojo <b>Grabar</b> crea un vídeo con intro, la jugada y vuestro logo (en 2D o en 3D, según la vista).', 'En iPhone y iPad: <b>Guardar en Fotos / Compartir → «Guardar vídeo»</b> lo deja en la galería. En el Mac va a Descargas.', '<b>Jugadas</b> guarda la jugada en la biblioteca; desde ahí la abres, duplicas o exportas para mandarla a otro entrenador.']]
+];
 function showHelp(keys) {
-  $('h-title').textContent = keys ? 'Atajos de teclado' : 'Cómo se usa';
+  $('h-title').textContent = keys ? 'Atajos de teclado' : 'Guía de la pizarra';
   const mod = IS_MAC ? '⌘' : 'Ctrl';
   $('h-body').innerHTML = keys ? `<div class="kbd">
     ${TOOLS.map(t => `<kbd>${t[2]}</kbd><span>${t[1]}</span>`).join('')}
     <kbd>Espacio</kbd><span>Reproducir / pausar</span><kbd>← →</kbd><span>Retroceder / avanzar</span><kbd>Inicio</kbd><span>Volver al inicio</span>
     <kbd>${mod} Z</kbd><span>Deshacer</span><kbd>⇧ ${mod} Z</kbd><span>Rehacer</span><kbd>${mod} S</kbd><span>Guardar jugada</span>
     <kbd>Supr</kbd><span>Borrar la pieza seleccionada</span></div>`
-  : `<ol class="help">
-    <li><b>Coloca a los jugadores</b> con «Mover». Mantén pulsado un jugador (o doble clic en el Mac) para cambiar dorsal, nombre o quitarlo.</li>
-    <li><b>Dibuja la jugada:</b> con «Movimiento», «Conducción» o «Lápiz», toca un jugador y arrastra; con «Pase» o «Tiro», empieza en el balón.</li>
-    <li><b>Ordena por pasos:</b> pulsa «+ Paso» para dibujar lo que ocurre después. Los trazos del mismo paso se mueven a la vez.</li>
-    <li><b>Reproduce</b> con ▶, cambia la velocidad o usa la barra para ir adelante y atrás.</li>
-    <li><b>Guarda</b> la jugada en «Jugadas» y <b>grábala</b> en vídeo con el botón rojo para mandarla por WhatsApp.</li>
-    <li>En «Campo y equipos» eliges fútbol 11, 8, 7 o sala, sistemas, colores, medio campo y estilo del campo.</li>
-    <li>En iPad, el <b>Apple Pencil</b> dibuja y la mano no interfiere.</li></ol>`;
+  : `<button class="btn prim full" id="h-tour" style="margin-bottom:12px">▶ Hacer la visita guiada</button><div class="guide">${GUIDE.map(([ic, t, l], i) => `<details${i === 0 ? ' open' : ''}><summary><span>${ic}</span>${t}</summary><ol>${l.map(x => `<li>${x}</li>`).join('')}</ol></details>`).join('')}</div>
+    <p style="color:var(--faint);font-size:13px;margin:12px 0 0">En iPad, el Apple Pencil dibuja y la palma de la mano no interfiere. En el Mac tienes atajos de teclado (Equipos y opciones → Atajos).</p>`;
+  const ht = $('h-tour'); if (ht) ht.onclick = () => { $('d-help').close(); startTour(); };
   $('d-help').showModal();
 }
 $('s-help').onclick = () => { $('d-set').close(); showHelp(false); };
+$('b-help').onclick = () => showHelp(false);
+// Visita guiada: señala cada parte de la pantalla y explica para qué sirve
+const TOUR = [
+  ['#tools', 'Herramientas', 'Aquí está todo lo que puedes dibujar. «Mover» coloca jugadores; «Movimiento», «Pase», «Conducción» y «Tiro» dibujan la jugada: toca un jugador (o el balón) y arrastra.'],
+  ['#stagewrap', 'El campo', 'Toca cualquier jugador o pieza de material: encima aparece una barra para editarlo, ponerle foto, girarlo, cambiar el color, duplicarlo o borrarlo.'],
+  ['#tool-mat', 'Material', 'Conos grandes y pequeños, picas, vallas, escaleras, aros, maniquíes y porterías para montar entrenamientos. Elige uno, toca el campo y pulsa «✓ Terminar» al acabar.'],
+  ['#steps', 'Pasos', 'Lo que dibujas va al paso en verde. Pulsa «+ Paso» para lo que ocurre después. El botón 💬 añade una explicación a cada paso.'],
+  ['#play', 'Reproducir', 'Reproduce la jugada. Con la barra vas adelante y atrás, y puedes cambiar la velocidad o activar el bucle.'],
+  ['#b-3d', 'Vista 3D', 'Mira la jugada en 3D y gira la cámara con el dedo.'],
+  ['#b-field', 'Campo', 'Elige el tipo de campo (fútbol 11, 7/8, sala, medio campo, área…), el color del césped y las capas de carriles o cuadrícula.'],
+  ['#b-set', 'Equipos y opciones', 'Elige equipaciones de cualquier liga o crea tu equipo con las fotos de tus jugadores. También eliges el sistema, el estilo de ficha y la apariencia.'],
+  ['#b-rec', 'Grabar', 'Graba la jugada en vídeo con vuestro logo y guárdala en Fotos o mándala por WhatsApp.'],
+  ['#b-lib', 'Jugadas', 'Guarda tus jugadas para abrirlas cuando quieras, duplicarlas o pasárselas a otro entrenador.']
+];
+let tourI = 0;
+function placeTour() {
+  const [sel_, h, p] = TOUR[tourI];
+  let el = document.querySelector(sel_);
+  if (el && el.closest('#tools')) el.scrollIntoView({ block: 'nearest', inline: 'center' });
+  const r = el && el.offsetParent !== null ? el.getBoundingClientRect() : { left: innerWidth / 2 - 60, top: innerHeight / 2 - 30, width: 120, height: 60 };
+  const pad = 6, hole = $('tour-hole');
+  Object.assign(hole.style, { left: r.left - pad + 'px', top: r.top - pad + 'px', width: r.width + pad * 2 + 'px', height: r.height + pad * 2 + 'px' });
+  $('tour-n').textContent = `${tourI + 1} de ${TOUR.length}`; $('tour-h').textContent = h; $('tour-p').textContent = p;
+  $('tour-prev').disabled = tourI === 0; $('tour-next').textContent = tourI === TOUR.length - 1 ? 'Empezar' : 'Siguiente';
+  const card = $('tour-card'), cw = card.offsetWidth, ch = card.offsetHeight;
+  let top = r.top + r.height + 16; if (top + ch > innerHeight - 10) top = Math.max(10, r.top - ch - 16);
+  let left = clamp(r.left + r.width / 2 - cw / 2, 12, innerWidth - cw - 12);
+  if (r.height > innerHeight * .5) { top = Math.max(10, r.top + r.height / 2 - ch / 2); if (r.width < innerWidth * .3 && r.left + r.width + cw + 24 < innerWidth) left = r.left + r.width + 18; }
+  card.style.left = left + 'px'; card.style.top = top + 'px';
+}
+function startTour() { tourI = 0; $('tour').hidden = false; placeTour(); }
+function endTour() { $('tour').hidden = true; try { localStorage.setItem('gpz:toured', '1'); } catch (e) {} }
+$('tour-next').onclick = () => { if (tourI === TOUR.length - 1) { endTour(); return; } tourI++; placeTour(); };
+$('tour-prev').onclick = () => { if (tourI) { tourI--; placeTour(); } };
+$('tour-skip').onclick = endTour;
+addEventListener('resize', () => { if (!$('tour').hidden) placeTour(); });
 $('s-keys').onclick = () => { $('d-set').close(); showHelp(true); };
 document.addEventListener('keydown', e => {
   if (document.querySelector('dialog[open]') || /INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) return;
@@ -1869,12 +2050,10 @@ document.addEventListener('keydown', e => {
   if (k === 'f') { setFS(!$('app').classList.contains('fs')); return; }
   if (k === 'd') { set3D(!is3d); return; }
   if (e.key === 'Escape' && $('app').classList.contains('fs')) { setFS(false); return; }
+  if (e.key === 'Escape') { if (tool !== 'move') setTool('move'); sel = null; dirty(); return; }
   if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const tot = total(); if (!tot) return; stopPlay(); T = clamp(T + (e.key === 'ArrowRight' ? .25 : -.25), 0, tot); dirty(); return; }
   if (e.key === 'Home') { stopPlay(); T = 0; dirty(); return; }
-  if ((e.key === 'Delete' || e.key === 'Backspace') && sel) {
-    const it = S.items.find(i => i.id === sel); if (!it || it.id === 'ball') return;
-    commit(); S.items = S.items.filter(i => i !== it); S.draws.forEach(d => { if (d.from === it.id) d.from = null; }); sel = null; persist(); dirty(); return;
-  }
+  if ((e.key === 'Delete' || e.key === 'Backspace') && sel) { removeItem(S.items.find(i => i.id === sel)); return; }
   const t = TOOLS.find(x => x[2].toLowerCase() === k); if (t) setTool(t[0]);
 });
 
@@ -1889,7 +2068,7 @@ applyTheme(); applyCursor();
   setTimeout(hide, REDUCE ? 700 : 2400);
 })();
 buildTools(); $('title').value = S.name; curStep = Math.max(1, maxStep()); renderSteps(); syncUndo(); syncPlay();
-try { if (!localStorage.getItem('gpz:seen')) { localStorage.setItem('gpz:seen', '1'); setTimeout(() => showHelp(false), 2600); } else hint(HINTS.move); } catch (e) { hint(HINTS.move); }
+try { if (!localStorage.getItem('gpz:toured')) setTimeout(startTour, REDUCE ? 800 : 2500); else hint(HINTS.move); } catch (e) { hint(HINTS.move); }
 document.fonts && document.fonts.ready.then(dirty);
 addEventListener('pagehide', persist);
 if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
