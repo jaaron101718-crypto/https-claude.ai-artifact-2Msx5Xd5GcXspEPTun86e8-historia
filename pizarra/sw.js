@@ -1,6 +1,6 @@
 // Guarda la pizarra para abrirla sin conexión. La página se pide siempre nueva a la red
 // (sin la caché del navegador) para que el móvil no se quede con una versión antigua.
-const CACHE = 'pizarra-gp-v10';
+const CACHE = 'pizarra-gp-v11';
 const FILES = ['./', './index.html', './manifest.webmanifest', './logo.png', './three.min.js', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './intro/player.png', './intro/ball.png', './intro/text.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))).then(() => self.clients.claim())); });

@@ -178,6 +178,21 @@ header { display: flex; align-items: center; gap: 10px; height: 60px; padding: 0
 #stagewrap { position: relative; min-height: 0; overflow: hidden; background: var(--stage); }
 #cv { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; display: block; }
 #hint { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); max-width: calc(100% - 24px); padding: 9px 14px; border-radius: 999px; background: var(--hint); border: 1px solid var(--line); font-size: 13.5px; font-weight: 600; color: var(--dim); text-align: center; pointer-events: none; transition: opacity 200ms ease; }
+#tut { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+#tut[hidden] { display: none; }
+.tut-card { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); width: min(560px, calc(100% - 20px)); padding: 12px 14px; border-radius: 16px; background: var(--panel); border: 1px solid rgba(2,255,141,.55); box-shadow: 0 18px 40px -16px rgba(0,0,0,.6); pointer-events: auto; animation: chip-in 240ms var(--ease-out); }
+.tut-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+#tut-n { font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--acc); }
+#tut-exit { min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--dim); font-weight: 700; font-size: 12.5px; }
+#tut-txt { margin: 6px 0 8px; font-size: 15.5px; line-height: 1.45; font-weight: 600; }
+#tut-txt b { color: var(--acc); }
+.tut-dots { display: flex; gap: 5px; }
+.tut-dots i { flex: 1; height: 4px; border-radius: 2px; background: var(--line); }
+.tut-dots i.on { background: var(--mint); }
+.tut-end { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 10px; }
+.tut-end[hidden] { display: none; }
+@media (max-width: 600px) { .tut-card { padding: 9px 11px; top: 6px; } #tut-txt { font-size: 13.5px; margin: 4px 0 6px; } .tut-end { gap: 6px; } .tut-end .btn { min-height: 40px; font-size: 12.5px; padding: 0 6px; } }
+.tut-finger { position: absolute; width: 34px; height: 34px; margin: -17px 0 0 -17px; border-radius: 50%; background: rgba(255,255,255,.35); border: 3px solid #fff; box-shadow: 0 0 0 6px rgba(2,255,141,.35); opacity: 0; transition: opacity 200ms ease; }
 #selbar { position: absolute; z-index: 4; display: flex; gap: 4px; padding: 5px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 14px 34px -12px rgba(0,0,0,.6); transform: translate(-50%, -100%); animation: sel-in 160ms var(--ease-out); }
 #selbar[hidden] { display: none; }
 #selbar button { display: grid; justify-items: center; gap: 2px; min-width: 54px; min-height: 50px; padding: 4px 6px; border-radius: 12px; border: 0; background: transparent; color: var(--ink); font-size: 11px; font-weight: 700; }
@@ -432,6 +447,7 @@ video { width: 100%; border-radius: 12px; background: #000; }
     <canvas id="cv" aria-label="Pizarra táctica" role="img"></canvas>
     <div id="hint"></div>
     <button id="coachbtn" type="button" aria-label="Pregúntale al Míster" title="Pregúntale al Míster"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><clipPath id="coA"><circle cx="32" cy="32" r="30"/></clipPath><radialGradient id="coAg" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#2a8a4a"/><stop offset="1" stop-color="#145c2c"/></radialGradient></defs><g clip-path="url(#coA)"><rect width="64" height="64" fill="url(#coAg)"/><path d="M0 22h64M0 44h64" stroke="#ffffff" stroke-opacity=".12" stroke-width="1"/><path d="M5 68c1-13 10-20 27-20s26 7 27 20z" fill="#1c2340"/><path d="M26 48l6 9 6-9-6-2z" fill="#ffffff"/><path d="M31 50.5l1 .2 1-.2 1 9.5-2 3-2-3z" fill="#02ff8d"/><path d="M26 48l-4 3 5 10 5-4z M38 48l4 3-5 10-5-4z" fill="#141a33"/><circle cx="20.5" cy="56" r="2.2" fill="#02ff8d"/><circle cx="20.5" cy="56" r="1" fill="#1c2340"/><rect x="28.5" y="41" width="7" height="8" rx="2" fill="#dba57f"/><circle cx="21.2" cy="31" r="2.5" fill="#dba57f"/><circle cx="42.8" cy="31" r="2.5" fill="#dba57f"/><ellipse cx="32" cy="30.5" rx="10.8" ry="12.2" fill="#efc6a2"/><path d="M21 28c-1-8 4-13.5 11-13.5 6.5 0 11.5 4.2 11 12.5-1.2-3.2-3.2-5.5-6.4-6.6-4 2.6-9.5 3.4-14.2 2.2-.8 1.6-1.2 3.4-1.4 5.4z" fill="#4a3426"/><path d="M21.3 27.8c-.4-2 0-3.6.6-5M42.7 27.8c.4-2 0-3.6-.6-5" stroke="#b9b2aa" stroke-width="1.6" stroke-linecap="round"/><path d="M25.4 29.4c1.2-.8 2.8-.9 4-.3M34.6 29.1c1.2-.6 2.8-.5 4 .3" stroke="#3a2a20" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="27.6" cy="32.4" r="1.45" fill="#15172e"/><circle cx="36.4" cy="32.4" r="1.45" fill="#15172e"/><path d="M32 33.5l-1.2 3.6h2" stroke="#c98d68" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M28.2 38.6c2.2 1.8 5.4 1.8 7.6 0" stroke="#8a3d2b" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M23 35c1.4 6 5 8.6 9 8.6s7.6-2.6 9-8.6" stroke="#c9a08a" stroke-opacity=".5" stroke-width="1.2" fill="none"/><g transform="rotate(-8 47 54)"><rect x="39" y="45" width="17" height="20" rx="2" fill="#f2fff8" stroke="#141a33" stroke-width="1.1"/><rect x="44" y="43.4" width="7" height="3.2" rx="1" fill="#8a90b8"/><rect x="41" y="48.5" width="13" height="14" fill="#2f8f46"/><path d="M47.5 48.5v14M41 55.5h13" stroke="#fff" stroke-width=".7"/><path d="M42.6 50.6l2 2M44.6 50.6l-2 2" stroke="#ff4d6d" stroke-width="1"/><circle cx="51" cy="59.5" r="1.3" fill="none" stroke="#ffd23f" stroke-width="1"/><path d="M44 52.5c2 3 4 4 6.4 5.6" stroke="#fff" stroke-width=".8" fill="none" stroke-dasharray="1.2 .9"/></g><path d="M39.5 60.5c-1.6-1.8-1.4-4.4.6-5.2 1.8-.7 3.4.6 3.6 2.6" fill="#efc6a2"/></g><circle cx="32" cy="32" r="30.4" fill="none" stroke="#02ff8d" stroke-width="3"/></svg><i class="co-q" aria-hidden="true">?</i></button>
+    <div id="tut" hidden><div class="tut-card"><div class="tut-top"><span id="tut-n"></span><button type="button" id="tut-exit">Salir del tutorial</button></div><p id="tut-txt"></p><div class="tut-dots" id="tut-dots"></div><div class="tut-end" id="tut-end" hidden><button class="btn prim" id="tut-keep">Quedarme con esta jugada</button><button class="btn" id="tut-back">Volver a mi pizarra</button><button class="btn" id="tut-again">Repetir</button></div></div><div class="tut-finger" id="tut-finger"></div></div>
     <div id="selbar" hidden role="toolbar" aria-label="Acciones de la pieza seleccionada"></div>
     <div id="modechip" hidden><span id="mc-txt"></span><button type="button" id="mc-done">✓ Terminar</button></div>
     <div id="toast" role="status" aria-live="polite"></div>
@@ -971,6 +987,25 @@ function strokeShape(c, d, alpha, progress = 1) {
     arrowHead(c, a, b, d.t === 'shoot' ? 2.6 : 2.1, col);
   }
 }
+// Final de cada flecha animada: ahí se ve un círculo punteado y desde ahí sale la siguiente acción
+function ghosts() {
+  const out = [];
+  for (const d of S.draws) {
+    if (!ANIM.includes(d.t)) continue;
+    const end = d.pts[d.pts.length - 1];
+    if (d.t === 'pass' || d.t === 'shoot') { out.push({ d, kind: 'ball', x: end[0], y: end[1] }); continue; }
+    const it = d.from && S.items.find(i => i.id === d.from);
+    if (!it || !visibleItem(it)) continue;
+    out.push({ d, kind: 'player', it, x: end[0], y: end[1] });
+    if (d.t === 'dribble') out.push({ d, kind: 'ball', x: end[0], y: end[1], carry: it });
+  }
+  return out;
+}
+function hitGhost(x, y, kinds) {
+  const tol = Math.max(2.6, 16 / view.s); let best = null, bd = tol;
+  ghosts().forEach(g => { if (kinds && !kinds.includes(g.kind)) return; const dd = Math.hypot(g.x - x, g.y - y); if (dd <= bd) { bd = dd; best = g; } });
+  return best;
+}
 function midOf(d) { const f = sampler(d.t === 'pen' ? d.pts : [d.pts[0], d.pts[d.pts.length - 1]]); return f(.5); }
 
 function drawItem(c, V, it, p, opts) {
@@ -1112,9 +1147,24 @@ function drawMat(c, V, it, x, y, s, opts) {
     c.beginPath(); c.moveTo(-gd, -gw / 2); c.lineTo(0, -gw / 2); c.lineTo(0, gw / 2); c.lineTo(-gd, gw / 2); c.stroke();
   } else if (it.type === 'ball') {
     const r = Math.max(6, .95 * s);
+    c.rotate(-ang);
     c.beginPath(); c.arc(1.5, 2, r, 0, 7); sh(); c.fill();
-    c.beginPath(); c.arc(0, 0, r, 0, 7); c.fillStyle = '#fff'; c.fill(); c.lineWidth = Math.max(1, r * .16); c.strokeStyle = '#111'; c.stroke();
-    c.beginPath(); c.arc(0, 0, r * .38, 0, 7); c.fillStyle = '#111'; c.fill();
+    c.beginPath(); c.arc(0, 0, r, 0, 7); c.fillStyle = '#fff'; c.fill();
+    // Gajos que se desplazan con la posición: al moverse, parece que rueda
+    const P = r * 1.15, wx = it._wx != null ? it._wx : 0, wy = it._wy != null ? it._wy : 0;
+    const ex = V.vert ? wy : wx, ey = V.vert ? -wx : wy;
+    const ox = ((ex * s * .9) % P + P) % P, oy = ((ey * s * .9) % P + P) % P;
+    c.save(); c.beginPath(); c.arc(0, 0, r * .96, 0, 7); c.clip();
+    for (let i = -3; i <= 3; i++) for (let j = -3; j <= 3; j++) {
+      const qx = i * P + ox - P / 2 + ((j & 1) ? P / 2 : 0), qy = j * P * .87 + oy - P / 2;
+      const d = Math.hypot(qx, qy) / r; if (d > 1.15) continue;
+      const k = Math.max(.25, 1 - d * d * .6);
+      c.beginPath(); for (let a = 0; a < 5; a++) { const t = a / 5 * Math.PI * 2 - Math.PI / 2; c.lineTo(qx + Math.cos(t) * r * .3 * k, qy + Math.sin(t) * r * .3 * k); } c.closePath();
+      c.fillStyle = '#16161e'; c.fill();
+    }
+    c.restore();
+    const g = c.createRadialGradient(-r * .35, -r * .4, r * .1, 0, 0, r); g.addColorStop(0, 'rgba(255,255,255,.55)'); g.addColorStop(.6, 'rgba(255,255,255,0)'); g.addColorStop(1, 'rgba(0,0,0,.25)');
+    c.beginPath(); c.arc(0, 0, r, 0, 7); c.fillStyle = g; c.fill(); c.lineWidth = Math.max(1, r * .12); c.strokeStyle = '#111'; c.stroke();
   }
   c.restore();
   if (opts.sel) selBox(c, x, y, Math.max(16, m.r * s * .9));
@@ -1168,6 +1218,23 @@ function paint(c, w, h, dpr, opts = {}) {
   }
   c.globalAlpha = 1;
   if (draft) strokeShape(c, draft, .9);
+  // Círculos punteados al final de las flechas (solo editando)
+  if (!info && !opts.thumb && !opts.export) {
+    screenTx(c, dpr);
+    ghosts().forEach(g => {
+      const [gx, gy] = w2s(V, g.x, g.y);
+      if (g.kind === 'player') {
+        const tm = S.teams[g.it.team], col = g.it.gk ? tm.kit.gk : tm.kit.p, r = Math.max(10, 1.85 * V.s);
+        c.beginPath(); c.arc(gx, gy, r, 0, 7); c.globalAlpha = .28; c.fillStyle = col; c.fill(); c.globalAlpha = 1;
+        c.setLineDash([4, 3]); c.lineWidth = 2; c.strokeStyle = col; c.stroke(); c.setLineDash([]);
+        c.fillStyle = '#fff'; c.font = `800 ${Math.round(r * .9)}px Archivo, -apple-system, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.globalAlpha = .9; c.fillText(String(g.it.n), gx, gy + 1); c.globalAlpha = 1;
+      } else if (!g.carry) {
+        const r = Math.max(6, .95 * V.s);
+        c.beginPath(); c.arc(gx, gy, r, 0, 7); c.setLineDash([3, 2.5]); c.lineWidth = 2; c.strokeStyle = 'rgba(255,255,255,.9)'; c.stroke(); c.setLineDash([]);
+      }
+    });
+    worldTx(c, V, dpr);
+  }
   // Número de paso en las flechas
   screenTx(c, dpr);
   if (S.show.badges && !opts.thumb) for (const d of S.draws) {
@@ -1180,7 +1247,16 @@ function paint(c, w, h, dpr, opts = {}) {
   c.globalAlpha = 1;
   // Piezas: material y texto abajo, jugadores y balón encima
   const order = it => ({ biggoal: 0, goal: 0, ladder: 0, hoop: 1, disc: 1, conelow: 1, hurdle: 2, cone: 2, pole: 3, dummy: 3, text: 4, player: 5, ball: 6 })[it.type] ?? 4;
-  if (!opts.noItems) [...S.items].filter(visibleItem).sort((a, b) => order(a) - order(b)).forEach(it => drawItem(c, V, it, pos ? pos[it.id] : it, { sel: !opts.export && sel === it.id && !info, lift: !opts.export && drag && drag.moved && drag.it === it }));
+  // Estela del balón cuando se mueve
+  if (info && pos && !opts.thumb) S.items.forEach(it => {
+    if (it.type !== 'ball') return;
+    for (let i = 6; i >= 1; i--) {
+      const q = positionsAt(Math.max(0, t - i * .045)).pos[it.id], cur = pos[it.id];
+      if (!q || Math.hypot(q.x - cur.x, q.y - cur.y) < .05) continue;
+      const [qx, qy] = w2s(V, q.x, q.y); c.beginPath(); c.arc(qx, qy, Math.max(3, .7 * V.s) * (1 - i / 9), 0, 7); c.fillStyle = `rgba(255,255,255,${.28 * (1 - i / 7)})`; c.fill();
+    }
+  });
+  if (!opts.noItems) [...S.items].filter(visibleItem).sort((a, b) => order(a) - order(b)).forEach(it => drawItem(c, V, it.type === 'ball' ? { ...it, _wx: (pos ? pos[it.id] : it).x, _wy: (pos ? pos[it.id] : it).y } : it, pos ? pos[it.id] : it, { sel: !opts.export && sel === it.id && !info, lift: !opts.export && drag && drag.moved && drag.it === it }));
   // Ondas al tocar
   if (!opts.export) { const now = performance.now(); FX = FX.filter(f => now - f.t0 < 480); FX.forEach(f => { const k = (now - f.t0) / 480, [fx, fy] = w2s(V, f.x, f.y); c.beginPath(); c.arc(fx, fy, 8 + k * 34, 0, 7); c.lineWidth = 3 * (1 - k); c.strokeStyle = `rgba(2,255,141,${.8 * (1 - k)})`; c.stroke(); }); if (FX.length) needs = true; }
   c.restore();
@@ -1350,15 +1426,27 @@ cv.addEventListener('pointerdown', e => {
       pressTimer = setTimeout(() => { if (drag && !drag.moved) { const target = drag.it; undoStack.pop(); syncUndo(); drag = null; openEdit(target); } }, 520);
     } else sel = null;
   } else if (DRAW.includes(tool)) {
-    let sx = x, sy = y, from = null;
-    if (!['line', 'rect', 'ellipse'].includes(tool)) {
+    let sx = x, sy = y, from = null, minStep = 1, chained = false;
+    const ballTool = tool === 'pass' || tool === 'shoot';
+    const gh = !['line', 'rect', 'ellipse'].includes(tool) ? hitGhost(x, y, ballTool ? ['ball'] : ['player']) : null;
+    if (gh) {
+      // Seguir la jugada desde donde acabó la flecha anterior
+      sx = gh.x; sy = gh.y; chained = true; minStep = (gh.d.step || 1) + 1;
+      if (!ballTool) from = gh.it.id;
+    } else if (!['line', 'rect', 'ellipse'].includes(tool)) {
       const it = (tool === 'pass' || tool === 'shoot') ? (hitItem(x, y, ['ball']) || hitItem(x, y, ['player'])) : (hitItem(x, y, ['player']) || hitItem(x, y, ['ball']));
       if (it) {
         if ((tool === 'pass' || tool === 'shoot') && it.type === 'player') { const b = S.items.find(i => i.type === 'ball' && Math.hypot(i.x - it.x, i.y - it.y) < 4); if (b) { sx = b.x; sy = b.y; } else { sx = it.x; sy = it.y; } }
         else { sx = it.x; sy = it.y; if (it.type === 'player') from = it.id; }
       }
     }
-    draft = { id: uid(), t: tool, c: color, pts: [[+sx.toFixed(2), +sy.toFixed(2)], [+sx.toFixed(2), +sy.toFixed(2)]], step: curStep, from, pid: e.pointerId };
+    // Un jugador (o el balón) solo hace una acción por paso: si ya tiene una en este paso, va al siguiente
+    let step = Math.max(curStep, minStep);
+    if (ANIM.includes(tool)) {
+      const busy = st => S.draws.some(d => ANIM.includes(d.t) && (d.step || 1) === st && (ballTool ? (d.t === 'pass' || d.t === 'shoot') : (from && d.from === from)));
+      while (busy(step)) step++;
+    }
+    draft = { id: uid(), t: tool, c: color, pts: [[+sx.toFixed(2), +sy.toFixed(2)], [+sx.toFixed(2), +sy.toFixed(2)]], step, from, pid: e.pointerId, chained };
   } else if (tool === 'mat') {
     const hit = hitItem(x, y, Object.keys(MAT));
     if (hit) { commit(); drag = { it: hit, dx: hit.x - x, dy: hit.y - y, sx: x, sy: y, moved: false, id: e.pointerId }; sel = hit.id; clearTimeout(pressTimer); pressTimer = setTimeout(() => { if (drag && !drag.moved) { const t = drag.it; undoStack.pop(); syncUndo(); drag = null; openEdit(t); } }, 520); try { cv.setPointerCapture(e.pointerId); } catch (_) {} dirty(); return; }
@@ -1406,8 +1494,11 @@ function endPointer(e) {
     if (Math.hypot(a[0] - b[0], a[1] - b[1]) > 1.5 || draft.pts.length > 4) {
       commit(); const d = { ...draft }; delete d.pid;
       if (d.t === 'pen') d.pts = d.pts.filter((p, i) => i !== 1 || d.pts.length < 3);
-      S.draws.push(d); persist(); renderSteps();
-      if (ANIM.includes(d.t) && !d.from && d.t !== 'pass' && d.t !== 'shoot') toast('La flecha no sale de un jugador: no se moverá nadie.', true);
+      delete d.chained;
+      S.draws.push(d);
+      if (ANIM.includes(d.t) && d.step !== curStep) { curStep = d.step; toast(`Paso ${d.step}: esto ocurre después de lo anterior`); }
+      persist(); renderSteps();
+      if (ANIM.includes(d.t) && !d.from && d.t !== 'pass' && d.t !== 'shoot') toast('La flecha no sale de un jugador: empieza encima del jugador o en el círculo punteado del final de su flecha.', true);
     }
     draft = null; dirty();
   }
@@ -2085,7 +2176,13 @@ function matMesh(it) {
   else if (it.type === 'hoop') { const tr = add(new T3.TorusGeometry(.4, .03, 8, 32), std(col), 0, .03); tr.rotation.x = Math.PI / 2; }
   else if (it.type === 'dummy') { add(new T3.BoxGeometry(.5, 1.6, .18), std(col), 0, .95); add(new T3.SphereGeometry(.2, 16, 12), std(col), 0, 1.95); add(new T3.CylinderGeometry(.04, .04, .3, 8), std('#333'), 0, .15); }
   else if (it.type === 'goal' || it.type === 'biggoal') goalMesh(g, it.type === 'biggoal' ? 7.32 : 3, it.type === 'biggoal' ? 2.44 : 1, it.type === 'biggoal' ? 2 : 1, col);
-  else if (it.type === 'ball') { const b = add(new T3.SphereGeometry(.34, 24, 16), std('#ffffff', .35), 0, .34); b.name = 'ball'; }
+  else if (it.type === 'ball') {
+    const tc = document.createElement('canvas'); tc.width = 256; tc.height = 128; const g2 = tc.getContext('2d');
+    g2.fillStyle = '#fff'; g2.fillRect(0, 0, 256, 128); g2.fillStyle = '#16161e';
+    for (let i = 0; i < 8; i++) for (let j = 0; j < 3; j++) { g2.beginPath(); const cx = i * 32 + (j & 1) * 16 + 8, cy = 20 + j * 44; for (let a = 0; a < 5; a++) { const t = a / 5 * Math.PI * 2; g2.lineTo(cx + Math.cos(t) * 9, cy + Math.sin(t) * 9); } g2.fill(); }
+    const tx = new T3.CanvasTexture(tc); tx.encoding = T3.sRGBEncoding;
+    const b = add(new T3.SphereGeometry(.34, 24, 16), new T3.MeshStandardMaterial({ map: tx, roughness: .35 }), 0, .34); b.name = 'ball';
+  }
   g.rotation.y = -(it.rot || 0) * Math.PI / 180;
   return g;
 }
@@ -2188,7 +2285,10 @@ function render3D(w, h, t) {
   V3.tex.needsUpdate = true;
   sync3DScene();
   const pos = t > 0 ? positionsAt(t).pos : null;
-  S.items.forEach(it => { const m = V3.meshes[it.id]; if (!m) return; const p = pos ? pos[it.id] : it; m.position.x = p.x; m.position.z = p.y; if (it.type === 'text') m.position.y = 3; });
+  S.items.forEach(it => {
+    const m = V3.meshes[it.id]; if (!m) return; const p = pos ? pos[it.id] : it; m.position.x = p.x; m.position.z = p.y; if (it.type === 'text') m.position.y = 3;
+    if (it.type === 'ball') { const sp = m.getObjectByName('ball'); if (sp) { sp.rotation.z = -p.x / .34; sp.rotation.x = p.y / .34; } }
+  });
   if (V3.spin && !REDUCE) o.th += .0035;
   const rad = o.rad * Math.max(1, 1.3 / (w / h));  // en vertical la cámara se aleja para que quepa el campo
   V3.cam.position.set(o.tx + rad * Math.sin(o.ph) * Math.cos(o.th), rad * Math.cos(o.ph) + 1, o.tz + rad * Math.sin(o.ph) * Math.sin(o.th));
@@ -2299,6 +2399,12 @@ const INTENTS = [
   { k: ['flecha', 'flechas', 'movimiento', 'desmarque', 'pase', 'pases', 'conduccion', 'conducir', 'regate', 'tiro', 'disparo', 'dibujar', 'lapiz', 'jugada'],
     a: 'Para dibujar la jugada: <ol><li><b>Movimiento</b>, <b>Conducción</b> o <b>Lápiz</b>: toca un jugador y arrastra hasta donde va.</li><li><b>Pase</b> o <b>Tiro</b>: empieza en el balón y arrastra hasta el destino.</li><li>Pulsa <b>▶</b> para verlo moverse.</li></ol>Si la flecha no sale de un jugador, no se moverá nadie.',
     go: ['Dibujar un movimiento', () => goTool('run')], show: '#tools' },
+  { k: ['otra flecha', 'segunda flecha', 'dos flechas', 'varias flechas', 'dos movimientos', 'otro movimiento', 'encadenar', 'no me deja poner otra', 'segundo movimiento', 'despues de moverse'],
+    a: 'Cada jugador hace <b>una acción por paso</b>. Al final de su flecha queda un <b>círculo punteado con su dorsal</b>: empieza ahí la siguiente flecha y la pizarra la pone sola en el <b>paso siguiente</b>. Con el balón igual: el siguiente pase sale del balón punteado del final del anterior. Mira el tutorial, que lo hace delante de ti.',
+    go: ['Ver el tutorial', () => { $('coach').hidden = true; runTutorial(); }], show: '#steps' },
+  { k: ['balon rodando', 'rodar', 'rueda', 'mover el balon', 'mover balon', 'que ruede', 'como se mueve el balon', 'jugada completa', 'crear una jugada', 'hacer una jugada', 'tutorial'],
+    a: 'Para mover el balón: con <b>Pase</b> o <b>Tiro</b>, toca el balón y arrastra; con <b>Conducción</b>, toca al jugador que lo lleva y arrastra (el balón va pegado al pie). Al pulsar ▶ el balón va <b>rodando</b>. El tutorial te enseña una jugada entera.',
+    go: ['Ver el tutorial', () => { $('coach').hidden = true; runTutorial(); }], show: '#tools' },
   { k: ['paso', 'pasos', 'orden', 'secuencia', 'despues', 'primero', 'fases', 'fijar'],
     a: 'Cada trazo va al <b>paso marcado en verde</b>. Pulsa <b>«+ Paso»</b> para dibujar lo que ocurre después: lo del mismo paso se mueve a la vez y los pasos van en orden. Para seguir la jugada desde donde acaba: <b>Ajustes → Fijar posiciones finales</b>.',
     show: '#steps' },
@@ -2339,7 +2445,7 @@ const INTENTS = [
     go: ['Abrir mi perfil', () => { $('coach').hidden = true; $('b-prof').click(); }], show: '#b-prof' },
   { k: ['hola', 'buenas', 'que tal', 'gracias'], a: '¡Hola, míster! Pregúntame dónde está cualquier cosa: equipos, fotos, material, campos, grabar, guardar… y te llevo.' }
 ];
-const CHIPS = ['¿Dónde están los equipos?', '¿Cómo pongo una foto?', '¿Cómo creo mi equipo?', 'Quiero poner conos', '¿Cómo borro algo?', 'Cambiar el campo', '¿Cómo grabo la jugada?', 'Guardar la jugada', 'Hacer la visita guiada'];
+const CHIPS = ['Ver el tutorial de una jugada', '¿Cómo pongo otra flecha al mismo jugador?', '¿Dónde están los equipos?', '¿Cómo pongo una foto?', '¿Cómo creo mi equipo?', 'Quiero poner conos', '¿Cómo borro algo?', 'Cambiar el campo', '¿Cómo grabo la jugada?', 'Guardar la jugada', 'Hacer la visita guiada'];
 function answer(q) {
   const t = ' ' + norm(q) + ' ';
   let best = null, bs = 0;
@@ -2580,10 +2686,68 @@ $('b-prof').onclick = () => {
 
 function maybeTour() { try { if (!localStorage.getItem('gpz:toured')) setTimeout(startTour, 500); } catch (e) {} }
 
+// ================= Tutorial: crear una jugada (se dibuja sola, explicando cada paso) =================
+let tutBackup = null, tutRun = 0;
+const sleep = ms => new Promise(r => setTimeout(r, REDUCE ? Math.min(ms, 300) : ms));
+function tutSay(i, n, html) { $('tut-n').textContent = `Tutorial · ${i} de ${n}`; $('tut-txt').innerHTML = html; $('tut-dots').innerHTML = Array.from({ length: n }, (_, k) => `<i class="${k < i ? 'on' : ''}"></i>`).join(''); }
+function finger(x, y, on) { const f = $('tut-finger'); if (x != null) { f.style.left = x + 'px'; f.style.top = y + 'px'; } f.style.opacity = on ? 1 : 0; }
+async function tutDraw(run, t, a, b, from, step) {
+  setTool(t); $('modechip').hidden = true;
+  const [ax, ay] = w2s(view, a[0], a[1]); finger(ax, ay, true); await sleep(450);
+  if (run !== tutRun) return;
+  draft = { id: uid(), t, c: t === 'run' ? '#ffd23f' : t === 'dribble' ? '#5ee0ff' : t === 'shoot' ? '#ff4d6d' : '#ffffff', pts: [a.slice(), a.slice()], step, from };
+  const t0 = performance.now(), D = REDUCE ? 1 : 1000;
+  await new Promise(res => { const tick = now => { if (run !== tutRun) return res(); const k = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - k, 2); const q = [a[0] + (b[0] - a[0]) * e, a[1] + (b[1] - a[1]) * e]; draft.pts[1] = q; const [qx, qy] = w2s(view, q[0], q[1]); finger(qx, qy, true); dirty(); if (k < 1) requestAnimationFrame(tick); else res(); }; requestAnimationFrame(tick); });
+  if (run !== tutRun) return;
+  S.draws.push({ ...draft, pts: [a.slice(), b.slice()] }); draft = null; curStep = step; renderSteps(); dirty();
+  finger(null, null, false); await sleep(350);
+}
+async function runTutorial() {
+  closeAll(); $('coach').hidden = true; if (is3d) await set3D(false); stopPlay();
+  const run = ++tutRun;
+  if (!tutBackup) tutBackup = JSON.stringify(S);
+  // Jugada de ejemplo: el 8 abre a la banda, el 11 conduce, el 9 ataca el área, centro y remate
+  const keepTeams = clone(S.teams);
+  S = freshState(); S.teams = keepTeams; S.teams.home.form = '4-3-3'; S.teams.away.form = '4-4-2'; S.name = 'Tutorial: jugada por banda'; S.pitch.view = 'full'; S.show.token = S.show.token || 'circle';
+  relocate(); S.draws = []; S.notes = {};
+  const P = n => S.items.find(i => i.type === 'player' && i.team === 'home' && +i.n === n);
+  Object.assign(P(8), { x: 34, y: 50 }); Object.assign(P(11), { x: 54, y: 61 }); Object.assign(P(9), { x: 56, y: 33 });
+  const ball = S.items.find(i => i.id === 'ball'); Object.assign(ball, { x: 35.6, y: 50.6 });
+  T = 0; curStep = 1; renderSteps(); dirty();
+  $('tut-end').hidden = true; $('tut').hidden = false;
+  const N = 7;
+  tutSay(1, N, 'Vamos a crear una jugada por banda: <b>pase</b>, <b>conducción</b>, <b>desmarque</b>, <b>centro</b> y <b>remate</b>. Mira cómo se hace.'); await sleep(2800); if (run !== tutRun) return;
+  tutSay(2, N, '<b>Pase:</b> elige «Pase», toca <b>el balón</b> y arrastra hasta el compañero. Al reproducir, el balón irá <b>rodando</b>.'); spotTool('pass'); await sleep(1200);
+  await tutDraw(run, 'pass', [35.6, 50.6], [54, 61], null, 1); if (run !== tutRun) return;
+  tutSay(3, N, '<b>Conducción:</b> elige «Conducción», toca al <b>11</b> y arrastra. El balón va <b>pegado al pie</b>. Como el 11 primero recibe, esto va solo al <b>Paso 2</b>.'); spotTool('dribble'); await sleep(1500);
+  await tutDraw(run, 'dribble', [54, 61], [82, 62], P(11).id, 2); if (run !== tutRun) return;
+  tutSay(4, N, '<b>Desmarque:</b> con «Movimiento», el <b>9</b> ataca el área <b>a la vez</b> que conduce el 11 (también Paso 2).'); spotTool('run'); await sleep(1500);
+  await tutDraw(run, 'run', [56, 33], [93, 30], P(9).id, 2); if (run !== tutRun) return;
+  tutSay(5, N, '<b>Segunda acción:</b> fíjate en los <b>círculos punteados</b> al final de las flechas. Empieza ahí la siguiente y pasa sola al <b>Paso 3</b>. Aquí, el <b>centro</b> sale desde donde acaba la conducción.'); await sleep(2300);
+  await tutDraw(run, 'pass', [82, 62], [93, 30.5], null, 3); if (run !== tutRun) return;
+  tutSay(6, N, '<b>Tiro:</b> desde el final del centro, elige «Tiro» y arrastra hacia la portería (Paso 4).'); spotTool('shoot'); await sleep(1400);
+  await tutDraw(run, 'shoot', [93, 30.5], [105.5, 32.5], null, 4); if (run !== tutRun) return;
+  setTool('move'); $('modechip').hidden = true;
+  tutSay(7, N, 'Pulsa <b>▶ Reproducir</b>: los pasos van en orden y el balón rueda en cada pase, conducción y tiro.'); spotlight('#play'); await sleep(1600); if (run !== tutRun) return;
+  T = 0; play(); await sleep((total() / speed + .6) * 1000); if (run !== tutRun) return;
+  $('tut-txt').innerHTML = '¡Hecho! Así se crea una jugada: <b>una acción por paso</b> para cada jugador, y la siguiente empieza en el <b>círculo punteado</b> del final de su flecha.';
+  $('tut-end').hidden = false;
+}
+function spotTool(t) { const b = document.querySelector(`.tool[data-t="${t}"]`); if (b) spotlight(b); }
+function endTutorial(keep) {
+  tutRun++; $('tut').hidden = true; finger(null, null, false); draft = null; stopPlay();
+  if (!keep && tutBackup) { S = JSON.parse(tutBackup); afterLoad(); } else { S.id = uid(); afterLoad(); }
+  tutBackup = null; T = 0; setTool('move'); dirty();
+}
+$('tut-exit').onclick = () => endTutorial(false);
+$('tut-back').onclick = () => endTutorial(false);
+$('tut-keep').onclick = () => { endTutorial(true); toast('Jugada del tutorial guardada en la pizarra'); };
+$('tut-again').onclick = () => runTutorial();
+
 // ================= Ayuda y atajos =================
 const GUIDE = [
   ['👆', 'Mover, editar y borrar', ['Elige <b>Mover</b> (la primera herramienta).', 'Arrastra cualquier jugador, el balón o una pieza de material.', '<b>Toca una pieza</b> y aparece encima una barra con sus opciones: <b>Editar, Foto y Quitar</b> en los jugadores; <b>Girar, Color, Duplicar y Borrar</b> en el material.', '<b>Mantén pulsado</b> un jugador (o doble clic en el Mac) para cambiar su <b>dorsal</b>, su <b>nombre</b>, ponerle una <b>foto</b> o quitarlo.', 'Mantén pulsado el material para <b>girarlo</b>, cambiarle el color, duplicarlo o borrarlo.']],
-  ['➡️', 'Dibujar la jugada', ['<b>Movimiento</b>, <b>Conducción</b> o <b>Lápiz</b>: toca un jugador y arrastra hasta donde va.', '<b>Pase</b> o <b>Tiro</b>: empieza en el balón y arrastra hasta el destino.', '<b>Línea, Zona y Óvalo</b> sirven para marcar espacios; <b>Texto</b> para escribir en el campo.', 'Cuando acabes, pulsa <b>«✓ Terminar»</b> arriba (o toca otra vez la herramienta) para volver a Mover.', '<b>Borrar</b>: toca el trazo o la pieza que quieres quitar. También tienes deshacer ↶ y rehacer ↷ arriba.']],
+  ['➡️', 'Dibujar la jugada', ['<b>Movimiento</b>, <b>Conducción</b> o <b>Lápiz</b>: toca un jugador y arrastra hasta donde va.', '<b>Pase</b> o <b>Tiro</b>: empieza en el balón y arrastra hasta el destino. Al reproducir, el balón va <b>rodando</b>; con <b>Conducción</b> va pegado al pie del jugador.', '<b>Varias acciones del mismo jugador:</b> al final de cada flecha queda un <b>círculo punteado</b> con su dorsal. Empieza ahí la siguiente flecha y pasa sola al paso siguiente. Igual con el balón: el siguiente pase sale del balón punteado del final del anterior.', '<b>Línea, Zona y Óvalo</b> sirven para marcar espacios; <b>Texto</b> para escribir en el campo.', 'Cuando acabes, pulsa <b>«✓ Terminar»</b> arriba (o toca otra vez la herramienta) para volver a Mover.', '<b>Borrar</b>: toca el trazo o la pieza que quieres quitar. También tienes deshacer ↶ y rehacer ↷ arriba.']],
   ['🔢', 'Pasos y reproducción', ['Todo lo que dibujas va al <b>paso marcado en verde</b> (Paso 1, Paso 2…).', 'Pulsa <b>«+ Paso»</b> para dibujar lo que pasa después. Lo del mismo paso se mueve a la vez.', 'El botón 💬 añade una <b>nota al paso</b>, que sale como subtítulo al reproducir y en el vídeo.', 'Pulsa ▶ para reproducir. Cambia la velocidad, activa el bucle 🔁 o usa la barra para ir adelante y atrás.', 'En <b>Ajustes → Fijar posiciones finales</b> continúas la jugada desde donde acaba.']],
   ['🏟️', 'Campos', ['Pulsa <b>Campo</b> arriba.', 'Elige el tipo: <b>Fútbol 11, Medio campo, Último tercio, Área grande, Fútbol 7/8, Fútbol sala</b> o <b>Sin líneas</b> para entrenamientos.', 'Elige el <b>color del césped</b> y una capa de <b>carriles y zonas</b> o de <b>cuadrícula</b>.', 'Con pantalla completa ⛶ ves solo el campo.']],
   ['👕', 'Equipos, equipaciones y fotos', ['Pulsa <b>Equipos</b> 👕 arriba y toca la camiseta del equipo local o del rival.', 'Elige un equipo de <b>LaLiga, Premier, Serie A, Bundesliga, Ligue 1</b> o una <b>selección</b>.', 'En <b>Mis equipos → Crear equipo</b> haces el tuyo: equipación, dorsales, nombres y <b>la foto de cada jugador</b> (toca el círculo «Foto»).', 'También puedes poner la foto directamente: <b>mantén pulsado un jugador → Poner foto</b>.', 'Ahí mismo eliges fútbol 11, 8, 7 o sala, el sistema y el estilo de ficha (círculo, camiseta o plana).']],
@@ -2599,10 +2763,11 @@ function showHelp(keys) {
     <kbd>Espacio</kbd><span>Reproducir / pausar</span><kbd>← →</kbd><span>Retroceder / avanzar</span><kbd>Inicio</kbd><span>Volver al inicio</span>
     <kbd>${mod} Z</kbd><span>Deshacer</span><kbd>⇧ ${mod} Z</kbd><span>Rehacer</span><kbd>${mod} S</kbd><span>Guardar jugada</span>
     <kbd>Supr</kbd><span>Borrar la pieza seleccionada</span></div>`
-  : `<div class="grid2" style="margin-bottom:12px"><button class="btn prim" id="h-tour">▶ Visita guiada</button><button class="btn" id="h-coach">💬 Preguntar al Míster</button></div><div class="guide">${GUIDE.map(([ic, t, l], i) => `<details${i === 0 ? ' open' : ''}><summary><span>${ic}</span>${t}</summary><ol>${l.map(x => `<li>${x}</li>`).join('')}</ol></details>`).join('')}</div>
+  : `<button class="btn prim full" id="h-tut" style="margin-bottom:8px">🎬 Tutorial: cómo crear una jugada (pases, conducción, varias flechas)</button><div class="grid2" style="margin-bottom:12px"><button class="btn" id="h-tour">▶ Visita guiada</button><button class="btn" id="h-coach">💬 Preguntar al Míster</button></div><div class="guide">${GUIDE.map(([ic, t, l], i) => `<details${i === 0 ? ' open' : ''}><summary><span>${ic}</span>${t}</summary><ol>${l.map(x => `<li>${x}</li>`).join('')}</ol></details>`).join('')}</div>
     <p style="color:var(--faint);font-size:13px;margin:12px 0 0">En iPad, el Apple Pencil dibuja y la palma de la mano no interfiere. En el Mac tienes atajos de teclado (Ajustes → Atajos).</p>`;
   const ht = $('h-tour'); if (ht) ht.onclick = () => { $('d-help').close(); startTour(); };
   const hc = $('h-coach'); if (hc) hc.onclick = () => { $('d-help').close(); openCoach(); };
+  const hu = $('h-tut'); if (hu) hu.onclick = () => { $('d-help').close(); runTutorial(); };
   $('d-help').showModal();
 }
 $('s-help').onclick = () => { $('d-set').close(); showHelp(false); };
@@ -2671,7 +2836,7 @@ buildTools(); $('title').value = S.name; curStep = Math.max(1, maxStep()); rende
 renderProfBtn();
 // Cuenta de prueba de Javi (usuario javi, contraseña goal2026) en el primer arranque del dispositivo
 const DEMO = { user: 'javi', pass: 'goal2026' };
-const VERSION = '10';
+const VERSION = '11';
 (async () => {
   try {
     const l = loadProfiles();
@@ -2695,7 +2860,7 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') addEventList
   let reloaded = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !reloaded && !$('access').hidden) { reloaded = true; location.reload(); } });
 });
-window.__pz = { set3D, setCam: k => setCam(k, true), get S() { return S; }, positionsAt, total, record, exportPNG, dirty, relocate, setT: t => { T = t; dirty(); } };
+window.__pz = { runTutorial, w2sPub: (x, y) => w2s(view, x, y), set3D, setCam: k => setCam(k, true), get S() { return S; }, positionsAt, total, record, exportPNG, dirty, relocate, setT: t => { T = t; dirty(); } };
 })();
 </script>
 </body>
