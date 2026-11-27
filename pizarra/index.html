@@ -158,6 +158,9 @@ dialog[open] .sheet { animation: up 240ms var(--ease-out); }
 .matgrid canvas { width: 72px; height: 56px; }
 .kitgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 10px; }
 .kitgrid canvas { width: 64px; height: 60px; }
+.side-card { display: grid; justify-items: center; gap: 6px; padding: 14px 8px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel-2); font-weight: 800; }
+.side-card canvas { width: 84px; height: 80px; }
+.side-card small { color: var(--faint); font-weight: 700; font-size: 12px; }
 .fieldgrid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
 .fieldgrid canvas { width: 120px; height: 78px; border-radius: 8px; }
 .kitgrid button span { text-align: center; line-height: 1.2; }
@@ -176,6 +179,39 @@ dialog[open] .sheet { animation: up 240ms var(--ease-out); }
 .kbd kbd { font: 700 12px ui-monospace, monospace; background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 3px 7px; color: var(--ink); justify-self: start; }
 .help li { margin: 6px 0; color: var(--dim); line-height: 1.45; }
 .help b { color: var(--ink); }
+/* Asistente */
+#coachbtn { position: absolute; left: calc(12px + var(--sal)); bottom: 12px; z-index: 4; display: flex; align-items: center; gap: 8px; padding: 4px 14px 4px 4px; border-radius: 999px; border: 1px solid rgba(2,255,141,.55); background: var(--hint); color: var(--ink); font-weight: 800; font-size: 14px; box-shadow: 0 12px 30px -12px rgba(0,0,0,.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); transition: transform 160ms var(--ease-out); }
+#coachbtn:active { transform: scale(.95); }
+#coachbtn svg { width: 46px; height: 46px; animation: bob 3.2s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-3px) rotate(-4deg); } }
+.is3d #coachbtn, #app.fs #coachbtn { display: none; }
+#coach { position: fixed; z-index: 70; right: calc(14px + var(--sar)); bottom: calc(14px + var(--sab)); width: min(400px, calc(100vw - 28px)); height: min(620px, calc(100dvh - 120px)); display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; background: var(--panel); border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 30px 70px -20px rgba(0,0,0,.65); overflow: hidden; animation: up 240ms var(--ease-out); }
+#coach[hidden] { display: none; }
+@media (max-width: 600px) { #coach { left: 0; right: 0; bottom: 0; width: 100vw; height: min(78dvh, 640px); border-radius: 22px 22px 0 0; } }
+.co-head { display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 14px; border-bottom: 1px solid var(--line); background: var(--panel-2); }
+.co-av svg { width: 44px; height: 44px; display: block; }
+.co-head b { display: block; font-size: 17px; }
+.co-head small { color: var(--faint); font-weight: 600; }
+.co-head .x { margin-left: auto; }
+.co-log { overflow-y: auto; padding: 14px; display: grid; gap: 10px; align-content: start; -webkit-user-select: text; user-select: text; }
+.msg { max-width: 88%; padding: 10px 13px; border-radius: 16px; font-size: 14.5px; line-height: 1.5; animation: rise 220ms var(--ease-out) both; }
+.msg.bot { background: var(--panel-2); border: 1px solid var(--line); border-top-left-radius: 6px; }
+.msg.me { justify-self: end; background: var(--mint); color: var(--navy); font-weight: 600; border-top-right-radius: 6px; }
+.msg b { color: inherit; }
+.msg ol { margin: 6px 0 0; padding-left: 18px; }
+.msg li { margin: 3px 0; }
+.msg .acts { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; }
+.msg .acts button { min-height: 38px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--mint); background: transparent; color: var(--acc); font-weight: 800; font-size: 13px; }
+.msg .acts button.go { background: var(--mint); color: var(--navy); }
+.co-chips { display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px; scrollbar-width: none; border-top: 1px solid var(--line); }
+.co-chips::-webkit-scrollbar { display: none; }
+.co-chips button { flex: none; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel-2); font-size: 13px; font-weight: 700; color: var(--ink); }
+.co-form { display: flex; gap: 8px; padding: 10px 12px calc(10px + var(--sab)); border-top: 1px solid var(--line); }
+.co-form input { flex: 1; min-width: 0; height: 46px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel-2); padding: 0 16px; font-size: 16px; -webkit-user-select: text; user-select: text; }
+.co-form .hbtn { width: 46px; height: 46px; border-radius: 50%; }
+#spot { position: fixed; z-index: 95; border-radius: 14px; box-shadow: 0 0 0 4px var(--mint), 0 0 0 9999px rgba(0,0,20,.55); pointer-events: none; transition: opacity 300ms ease; }
+#spot[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { #coachbtn svg, .msg { animation: none; } }
 #tour { position: fixed; inset: 0; z-index: 90; }
 #tour[hidden] { display: none; }
 #tour-hole { position: absolute; border-radius: 14px; box-shadow: 0 0 0 4px var(--mint), 0 0 0 9999px rgba(0,0,20,.72); transition: left 320ms var(--ease-out), top 320ms var(--ease-out), width 320ms var(--ease-out), height 320ms var(--ease-out); pointer-events: none; }
@@ -258,15 +294,17 @@ video { width: 100%; border-radius: 12px; background: #000; }
     <button class="hbtn" id="b-redo" aria-label="Rehacer" title="Rehacer (⇧⌘Z)"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H9a5 5 0 0 0 0 10h3"/></svg></button>
     <button class="hbtn" id="b-lib" title="Mis jugadas"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span class="lbl-wide">Jugadas</span></button>
     <button class="hbtn rec" id="b-rec" title="Grabar vídeo"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="currentColor"/></svg><span class="lbl-wide">Grabar</span></button>
+    <button class="hbtn" id="b-teams" title="Equipos y equipaciones"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3a4 4 0 0 1-8 0z"/></svg><span class="lbl-wide">Equipos</span></button>
     <button class="hbtn" id="b-field" title="Tipo y color del campo"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="M12 5v14"/><circle cx="12" cy="12" r="2.6"/><path d="M2.5 9.5h3v5h-3M21.5 9.5h-3v5h3"/></svg><span class="lbl-wide">Campo</span></button>
     <button class="hbtn" id="b-help" aria-label="Ayuda" title="Ayuda y visita guiada"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.4-2.7 4"/><path d="M12 17.6v.1"/></svg></button>
     <button class="hbtn" id="b-fs" aria-label="Pantalla completa" title="Pantalla completa (F)"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
-    <button class="hbtn" id="b-set" aria-label="Ajustes del campo y equipos" title="Campo y equipos"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
+    <button class="hbtn" id="b-set" aria-label="Más opciones" title="Más opciones"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></button>
   </header>
 
   <div id="stagewrap">
     <canvas id="cv" aria-label="Pizarra táctica" role="img"></canvas>
     <div id="hint"></div>
+    <button id="coachbtn" type="button" aria-label="Pregúntale al Míster" title="Pregúntale al Míster"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#00006a"/><path d="M10 62c2-11 10-17 22-17s20 6 22 17" fill="#02ff8d"/><path d="M26 45l6 7 6-7" fill="#00003f"/><circle cx="32" cy="29" r="12" fill="#f1c9a5"/><path d="M19.5 25c0-8 5.5-12.5 12.5-12.5S44.5 17 44.5 25z" fill="#02ff8d"/><path d="M18 25h29a2 2 0 0 1 0 4H31" fill="#00c46c"/><circle cx="27.5" cy="30" r="1.6" fill="#00003f"/><circle cx="36.5" cy="30" r="1.6" fill="#00003f"/><path d="M28 35.5c2.4 2 5.6 2 8 0" stroke="#00003f" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M40 47l6 4" stroke="#ffd23f" stroke-width="2"/><circle cx="47.5" cy="52" r="3" fill="#ffd23f" stroke="#00003f" stroke-width="1.2"/></svg><span>¿Dudas?</span></button>
     <div id="selbar" hidden role="toolbar" aria-label="Acciones de la pieza seleccionada"></div>
     <div id="modechip" hidden><span id="mc-txt"></span><button type="button" id="mc-done">✓ Terminar</button></div>
     <div id="toast" role="status" aria-live="polite"></div>
@@ -291,7 +329,7 @@ video { width: 100%; border-radius: 12px; background: #000; }
 
 <!-- Ajustes -->
 <dialog id="d-set" class="bottom"><div class="sheet">
-  <div class="sh-head"><h2>Equipos y opciones</h2><button class="x" data-close aria-label="Cerrar">✕</button></div>
+  <div class="sh-head"><h2>Más opciones</h2><button class="x" data-close aria-label="Cerrar">✕</button></div>
   <button class="btn full" id="s-field">Campo: tipo, color y capas…</button>
   <div class="sec">Fichas</div>
   <div class="seg" id="s-token"></div>
@@ -339,6 +377,19 @@ video { width: 100%; border-radius: 12px; background: #000; }
   <div id="e-body"></div>
 </div></dialog>
 
+<!-- Panel de equipos -->
+<dialog id="d-pteams" class="bottom"><div class="sheet">
+  <div class="sh-head"><h2>Equipos</h2><button class="x" data-close aria-label="Cerrar">✕</button></div>
+  <p style="margin:0 0 10px;color:var(--dim);font-size:14.5px">Toca una camiseta para elegir otro equipo de cualquier liga o crear el tuyo con las fotos de tus jugadores.</p>
+  <div class="grid2" id="pt-sides"></div>
+  <div class="sec">Modalidad</div>
+  <div class="seg" id="pt-mode"></div>
+  <div class="grid2" id="pt-forms" style="margin-top:10px"></div>
+  <div class="sec">Fichas</div>
+  <div class="seg" id="pt-token"></div>
+  <div class="grid2" style="margin-top:14px"><button class="btn" id="pt-mine">Mis equipos / crear equipo</button><button class="btn" id="pt-more">Más opciones…</button></div>
+</div></dialog>
+
 <!-- Campo -->
 <dialog id="d-field" class="bottom"><div class="sheet" style="width:min(720px,100vw)">
   <div class="sh-head"><h2>Campo</h2><button class="x" data-close aria-label="Cerrar">✕</button></div>
@@ -375,6 +426,15 @@ video { width: 100%; border-radius: 12px; background: #000; }
   <div class="sh-head"><h2>Grabar jugada</h2><button class="x" data-close aria-label="Cerrar">✕</button></div>
   <div id="r-body"></div>
 </div></dialog>
+
+<!-- Asistente: el Míster -->
+<section id="coach" hidden aria-label="Asistente de la pizarra">
+  <header class="co-head"><span class="co-av"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#00006a"/><path d="M10 62c2-11 10-17 22-17s20 6 22 17" fill="#02ff8d"/><path d="M26 45l6 7 6-7" fill="#00003f"/><circle cx="32" cy="29" r="12" fill="#f1c9a5"/><path d="M19.5 25c0-8 5.5-12.5 12.5-12.5S44.5 17 44.5 25z" fill="#02ff8d"/><path d="M18 25h29a2 2 0 0 1 0 4H31" fill="#00c46c"/><circle cx="27.5" cy="30" r="1.6" fill="#00003f"/><circle cx="36.5" cy="30" r="1.6" fill="#00003f"/><path d="M28 35.5c2.4 2 5.6 2 8 0" stroke="#00003f" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M40 47l6 4" stroke="#ffd23f" stroke-width="2"/><circle cx="47.5" cy="52" r="3" fill="#ffd23f" stroke="#00003f" stroke-width="1.2"/></svg></span><div><b>El Míster</b><small>Tu asistente de la pizarra</small></div><button class="x" id="co-close" aria-label="Cerrar">✕</button></header>
+  <div class="co-log" id="co-log" aria-live="polite"></div>
+  <div class="co-chips" id="co-chips"></div>
+  <form class="co-form" id="co-form"><input id="co-in" autocomplete="off" placeholder="Pregúntame, p. ej. ¿dónde están los equipos?" aria-label="Escribe tu pregunta"><button class="hbtn prim" type="submit" aria-label="Enviar"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l16-8-6 16-2-6z"/></svg></button></form>
+</section>
+<div id="spot" hidden></div>
 
 <!-- Visita guiada -->
 <div id="tour" hidden><div id="tour-hole"></div><div id="tour-card" role="dialog" aria-live="polite"><div id="tour-n"></div><h3 id="tour-h"></h3><p id="tour-p"></p><div class="row" style="justify-content:space-between;margin-top:14px"><button class="btn" id="tour-skip">Saltar</button><div class="row" style="gap:8px"><button class="btn" id="tour-prev">Atrás</button><button class="btn prim" id="tour-next">Siguiente</button></div></div></div></div>
@@ -1265,14 +1325,20 @@ function renderSettings() {
 
   segRow($('s-token'), TOKENS, S.show.token || 'circle', v => S.show.token = v);
 
-  segRow($('s-mode'), MODES, S.mode, v => {
+  segRow($('s-mode'), MODES, S.mode, v => applyMode(v));
+  renderSettingsTeams();
+}
+function applyMode(v) {
+  {
     commit(); S.mode = v;
     if (v === 5) S.pitch.view = 'sala';
     else if (v === 7 || v === 8) { if (['full', 'sala'].includes(S.pitch.view)) S.pitch.view = 'f7'; }
     else if (['sala', 'f7'].includes(S.pitch.view)) S.pitch.view = 'full';
     ['home', 'away'].forEach(t => { S.teams[t].form = Object.keys(FORMS[v])[t === 'home' ? 0 : Math.min(1, Object.keys(FORMS[v]).length - 1)]; });
-    relocate(); toast(MODES.find(m => m[0] === v)[1]);
-  });
+    relocate(); toast(MODES.find(m => m[0] === v)[1]); persist(); dirty();
+  }
+}
+function renderSettingsTeams() {
   const tb = $('s-teams'); tb.innerHTML = '';
   ['home', 'away'].forEach(t => {
     const tm = S.teams[t];
@@ -1375,6 +1441,30 @@ function openMatEdit(it) {
   $('m-ok').onclick = () => $('d-edit').close();
   $('d-edit').showModal();
 }
+
+// ================= Panel de equipos =================
+function renderPTeams() {
+  const box = $('pt-sides'); box.innerHTML = '';
+  ['home', 'away'].forEach(t => {
+    const tm = S.teams[t], b = document.createElement('button'); b.type = 'button'; b.className = 'side-card';
+    b.append(Object.assign(document.createElement('small'), { textContent: t === 'home' ? 'LOCAL' : 'RIVAL' }), kitCanvas(tm.kit, 126, 120), Object.assign(document.createElement('span'), { textContent: tm.name }), Object.assign(document.createElement('small'), { textContent: 'Cambiar equipo' }));
+    b.onclick = () => { $('d-pteams').close(); openTeams(t); };
+    box.append(b);
+  });
+  segRow($('pt-mode'), MODES, S.mode, v => { applyMode(v); renderPTeams(); });
+  const fb = $('pt-forms'); fb.innerHTML = '';
+  ['home', 'away'].forEach(t => {
+    const d = document.createElement('div'); d.className = 'field';
+    d.innerHTML = `<label for="ptf-${t}">Sistema ${t === 'home' ? 'local' : 'rival'}</label><select id="ptf-${t}">${Object.keys(FORMS[S.mode]).map(f => `<option${f === S.teams[t].form ? ' selected' : ''}>${f}</option>`).join('')}</select>`;
+    fb.append(d);
+    d.querySelector('select').onchange = e => { commit(); S.teams[t].form = e.target.value; relocate(t); persist(); dirty(); };
+  });
+  segRow($('pt-token'), TOKENS, S.show.token || 'circle', v => { S.show.token = v; renderPTeams(); });
+}
+function openPTeams() { renderPTeams(); $('d-pteams').showModal(); }
+$('b-teams').onclick = openPTeams;
+$('pt-mine').onclick = () => { $('d-pteams').close(); teamTab = 'Mis equipos'; openTeams('home'); };
+$('pt-more').onclick = () => { $('d-pteams').close(); renderSettings(); renderLook(); $('d-set').showModal(); };
 
 // ================= Selector de campo =================
 function fieldThumb(pitch) {
@@ -1978,13 +2068,133 @@ function renderLook() {
   segRow($('s-cursor'), CURSORS.map(c => [c[0], c[1]]), cursor, v => { cursor = v; try { localStorage.setItem('gpz:cursor', v); } catch (e) {} applyCursor(); });
 }
 
+// ================= Asistente: el Míster =================
+// Responde sin conexión: busca la intención por palabras clave y ofrece llevarte al apartado o señalarlo.
+const norm = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9ñ ]+/g, ' ');
+const closeAll = () => document.querySelectorAll('dialog[open]').forEach(d => d.close());
+function spotlight(sel_) {
+  const el = typeof sel_ === 'string' ? document.querySelector(sel_) : sel_; if (!el) return;
+  if (el.closest('#tools')) el.scrollIntoView({ block: 'nearest', inline: 'center' });
+  const coach = $('coach'); const wasOpen = !coach.hidden; coach.hidden = true;
+  setTimeout(() => {
+    const r = el.getBoundingClientRect(), sp = $('spot'), pad = 6;
+    Object.assign(sp.style, { left: r.left - pad + 'px', top: r.top - pad + 'px', width: r.width + pad * 2 + 'px', height: r.height + pad * 2 + 'px', opacity: 1 });
+    sp.hidden = false;
+    setTimeout(() => { sp.style.opacity = 0; setTimeout(() => { sp.hidden = true; if (wasOpen) coach.hidden = false; }, 300); }, 2200);
+  }, 60);
+}
+const goTool = t => { closeAll(); $('coach').hidden = true; setTool(t); };
+const INTENTS = [
+  { k: ['equipo', 'equipos', 'equipacion', 'camiseta', 'liga', 'laliga', 'premier', 'serie a', 'bundesliga', 'ligue', 'seleccion', 'madrid', 'barca', 'barcelona', 'atletico', 'malaga', 'betis', 'sevilla', 'colores del equipo', 'rival', 'kit', 'uniforme'],
+    a: 'Los equipos están en el botón <b>Equipos</b> 👕 de arriba. Ahí ves las dos camisetas (local y rival): toca una y elige cualquier equipo de <b>LaLiga, Premier, Serie A, Bundesliga, Ligue 1, selecciones</b> o colores genéricos. En ese mismo panel cambias la modalidad, el sistema y el estilo de ficha.',
+    go: ['Abrir Equipos', () => { closeAll(); $('coach').hidden = true; openPTeams(); }], show: '#b-teams' },
+  { k: ['crear equipo', 'mi equipo', 'mis equipos', 'propio equipo', 'plantilla', 'mis jugadores', 'equipo propio', 'crear mi'],
+    a: 'Para crear tu equipo: <ol><li>Pulsa <b>Equipos</b> 👕 arriba.</li><li>Toca <b>«Mis equipos / crear equipo»</b>.</li><li>Pulsa <b>Crear equipo</b>: pon nombre, colores, diseño de la camiseta, dorsales, nombres y la <b>foto de cada jugador</b> (toca el círculo «Foto»).</li><li><b>Guardar y usar</b> lo pone en el campo.</li></ol>',
+    go: ['Crear mi equipo', () => { closeAll(); $('coach').hidden = true; teamSide = 'home'; teamTab = 'Mis equipos'; editTeam(null); }], show: '#b-teams' },
+  { k: ['foto', 'fotos', 'imagen del jugador', 'cara', 'retrato', 'camara'],
+    a: 'Para poner la foto de un jugador: <ol><li>Con <b>Mover</b> seleccionado, <b>toca al jugador</b> en el campo.</li><li>Encima aparece una barra: pulsa <b>Foto</b>.</li><li><b>Poner foto</b> y elígela de la galería o hazla con la cámara.</li></ol>Si quieres poner las fotos de toda la plantilla de una vez, hazlo desde <b>Equipos → Mis equipos</b>.',
+    go: ['Elegir un jugador', () => { goTool('move'); toast('Toca un jugador y pulsa «Foto»'); }], show: '#stagewrap' },
+  { k: ['dorsal', 'numero', 'nombre del jugador', 'nombres', 'editar jugador', 'cambiar nombre', 'portero'],
+    a: 'Toca al jugador con <b>Mover</b> y pulsa <b>Editar</b> en la barra que aparece encima: cambias el dorsal, el nombre, si es portero o su foto. Para ver los nombres en el campo, actívalo en <b>Equipos → Más opciones → Nombres de los jugadores</b>.',
+    go: ['Ir a Mover', () => goTool('move')], show: '#stagewrap' },
+  { k: ['añadir jugador', 'anadir jugador', 'mas jugadores', 'otro jugador', 'jugador mas', 'quitar jugador', 'borrar jugador', 'eliminar jugador'],
+    a: 'Para <b>quitar</b> un jugador: tócalo y pulsa <b>Quitar</b>. Para <b>añadir</b> uno: <b>Equipos → Más opciones → «+ Jugador local» o «+ Jugador rival»</b>; aparece en el centro y lo arrastras donde quieras.',
+    go: ['Abrir opciones', () => { closeAll(); $('coach').hidden = true; renderSettings(); renderLook(); $('d-set').showModal(); }], show: '#b-set' },
+  { k: ['material', 'cono', 'conos', 'escalera', 'valla', 'vallas', 'pica', 'picas', 'aro', 'aros', 'maniqui', 'seta', 'setas', 'miniporteria', 'porteria', 'entrenamiento', 'circuito', 'balones'],
+    a: 'El material está en la herramienta <b>Material</b> (el cono 🔺 en la barra de herramientas). Elige la pieza —conos grandes o pequeños, setas, picas, vallas, escalera, aros, maniquíes, porterías o balones— y toca el campo para colocarla. Puedes poner varias seguidas. Cuando acabes pulsa <b>«✓ Terminar»</b> arriba.',
+    go: ['Abrir Material', () => { closeAll(); $('coach').hidden = true; openMatPicker(); }], show: '#tool-mat' },
+  { k: ['borrar', 'quitar', 'eliminar', 'quito', 'quita', 'quitarlo', 'borro', 'borra', 'borrarlo', 'elimino', 'elimina', 'deseleccionar', 'soltar', 'girar', 'rotar', 'duplicar', 'color del cono', 'mover el material', 'seleccionar'],
+    a: 'Con <b>Mover</b> seleccionado, <b>toca la pieza</b>: encima aparece una barra con <b>Girar, Color, Duplicar y Borrar</b> (en los jugadores: <b>Editar, Foto y Quitar</b>). Para borrar flechas usa la herramienta <b>Borrar</b> y toca el trazo. Si te equivocas, deshacer ↶ arriba. Para soltar una herramienta pulsa <b>«✓ Terminar»</b> o la tecla Esc.',
+    go: ['Ir a Mover', () => goTool('move')], show: '#tools' },
+  { k: ['campo', 'cancha', 'pista', 'futbol 7', 'futbol 8', 'f7', 'f8', 'sala', 'futsal', 'medio campo', 'tercio', 'area', 'cesped', 'color del campo', 'sin lineas', 'carriles', 'cuadricula', 'zonas', 'vertical', 'horizontal'],
+    a: 'El tipo de campo está en el botón <b>Campo</b> 🏟️ de arriba: <b>Fútbol 11, Medio campo, Último tercio, Área grande, Fútbol 7/8, Fútbol sala</b> o <b>Sin líneas</b>. Ahí también eliges el <b>color del césped</b>, las capas de <b>carriles y zonas</b> o <b>cuadrícula</b> y la orientación.',
+    go: ['Abrir Campo', () => { closeAll(); $('coach').hidden = true; renderField(); $('d-field').showModal(); }], show: '#b-field' },
+  { k: ['sistema', 'formacion', 'dibujo', '4 3 3', '4 4 2', '3 5 2', 'alineacion', 'modalidad', 'futbol 11'],
+    a: 'El sistema y la modalidad (fútbol 11, 8, 7 o sala) están en <b>Equipos</b> 👕: elige la modalidad y el sistema del local y del rival, y los jugadores se colocan solos.',
+    go: ['Abrir Equipos', () => { closeAll(); $('coach').hidden = true; openPTeams(); }], show: '#b-teams' },
+  { k: ['flecha', 'flechas', 'movimiento', 'desmarque', 'pase', 'pases', 'conduccion', 'conducir', 'regate', 'tiro', 'disparo', 'dibujar', 'lapiz', 'jugada'],
+    a: 'Para dibujar la jugada: <ol><li><b>Movimiento</b>, <b>Conducción</b> o <b>Lápiz</b>: toca un jugador y arrastra hasta donde va.</li><li><b>Pase</b> o <b>Tiro</b>: empieza en el balón y arrastra hasta el destino.</li><li>Pulsa <b>▶</b> para verlo moverse.</li></ol>Si la flecha no sale de un jugador, no se moverá nadie.',
+    go: ['Dibujar un movimiento', () => goTool('run')], show: '#tools' },
+  { k: ['paso', 'pasos', 'orden', 'secuencia', 'despues', 'primero', 'fases', 'fijar'],
+    a: 'Cada trazo va al <b>paso marcado en verde</b>. Pulsa <b>«+ Paso»</b> para dibujar lo que ocurre después: lo del mismo paso se mueve a la vez y los pasos van en orden. Para seguir la jugada desde donde acaba: <b>Equipos → Más opciones → Fijar posiciones finales</b>.',
+    show: '#steps' },
+  { k: ['reproducir', 'play', 'animar', 'animacion', 'velocidad', 'bucle', 'repetir', 'lento', 'rapido', 'barra'],
+    a: 'Pulsa <b>▶</b> para reproducir. Al lado tienes <b>volver al inicio</b>, el <b>bucle</b> 🔁 y la <b>velocidad</b>. Con la barra larga vas adelante y atrás a mano.',
+    go: ['Reproducir ahora', () => { closeAll(); $('coach').hidden = true; play(); }], show: '#play' },
+  { k: ['nota', 'notas', 'subtitulo', 'explicacion', 'texto en el video', 'comentario'],
+    a: 'El botón 💬 de la barra de reproducción añade una <b>nota al paso</b> seleccionado. Sale como subtítulo al reproducir y en el vídeo. Para escribir sobre el campo usa la herramienta <b>Texto</b>.',
+    show: '#b-note' },
+  { k: ['3d', 'tres d', 'tridimensional', 'camara', 'tribuna'],
+    a: 'Pulsa <b>3D</b> en la barra de reproducción. Arrastra para girar la cámara y pellizca para acercar; arriba tienes <b>Tribuna, Portería, Arriba</b> y <b>Giro</b>. Para editar, vuelve a pulsar 3D.',
+    go: ['Ver en 3D', () => { closeAll(); $('coach').hidden = true; set3D(true); }], show: '#b-3d' },
+  { k: ['grabar', 'video', 'vídeo', 'galeria', 'fotos del movil', 'whatsapp', 'compartir', 'descargar video', 'mp4'],
+    a: 'Pulsa el botón rojo <b>Grabar</b> ⏺ arriba. Se crea un vídeo con intro, la jugada y vuestro logo (en 3D si estás en la vista 3D). Después, en iPhone y iPad pulsa <b>Guardar en Fotos / Compartir → «Guardar vídeo»</b> para tenerlo en la galería o mándalo por WhatsApp. En el Mac, <b>Descargar</b>.',
+    go: ['Grabar ahora', () => { closeAll(); $('coach').hidden = true; record(); }], show: '#b-rec' },
+  { k: ['guardar', 'jugadas', 'biblioteca', 'abrir jugada', 'exportar', 'importar', 'archivo', 'mandar jugada', 'pasar jugada', 'nueva jugada'],
+    a: 'Tus jugadas están en <b>Jugadas</b> 📁 arriba: <b>Guardar esta jugada</b>, abrir, duplicar o borrar las guardadas, empezar una <b>nueva</b>, y <b>exportar/importar</b> un archivo para pasársela a otro entrenador. En el Mac, ⌘S guarda.',
+    go: ['Abrir Jugadas', () => { closeAll(); $('coach').hidden = true; renderLib(); $('d-lib').showModal(); }], show: '#b-lib' },
+  { k: ['imagen', 'png', 'captura', 'foto de la jugada'],
+    a: 'Para guardar la pizarra como imagen: <b>Equipos → Más opciones → Guardar imagen</b>.',
+    go: ['Guardar imagen', () => { closeAll(); $('coach').hidden = true; exportPNG(); }] },
+  { k: ['deshacer', 'rehacer', 'me he equivocado', 'volver atras', 'error'],
+    a: 'Arriba tienes <b>deshacer ↶</b> y <b>rehacer ↷</b>. En el Mac también ⌘Z y ⇧⌘Z.', show: '#b-undo' },
+  { k: ['pantalla completa', 'grande', 'ampliar', 'solo el campo', 'completa'],
+    a: 'El botón ⛶ de arriba pone <b>solo el campo a pantalla completa</b>, con los controles flotantes abajo a la derecha. En el Mac, la tecla F.',
+    go: ['Pantalla completa', () => { closeAll(); $('coach').hidden = true; setFS(true); }], show: '#b-fs' },
+  { k: ['oscuro', 'claro', 'modo noche', 'tema', 'apariencia', 'puntero', 'raton', 'cursor', 'flecha del raton', 'guante'],
+    a: 'En <b>Equipos → Más opciones</b> tienes <b>Apariencia</b> (automático, claro u oscuro) y <b>Puntero del ratón</b> (flecha GP, balón, guante, portería o silbato).',
+    go: ['Abrir opciones', () => { closeAll(); $('coach').hidden = true; renderSettings(); renderLook(); $('d-set').showModal(); }], show: '#b-set' },
+  { k: ['instalar', 'descargar app', 'iphone', 'ipad', 'mac', 'pantalla de inicio', 'dock', 'sin conexion', 'offline'],
+    a: 'Para tenerla como app: en <b>iPhone y iPad</b>, ábrela en Safari → <b>Compartir → Añadir a pantalla de inicio</b>. En el <b>Mac</b>, Safari → <b>Archivo → Añadir al Dock</b>. Una vez abierta, funciona también sin conexión.' },
+  { k: ['pencil', 'lapiz de apple', 'apple pencil'], a: 'En el iPad, el <b>Apple Pencil</b> dibuja y la palma de la mano no interfiere: apoya la mano tranquilo.' },
+  { k: ['atajos', 'teclado', 'teclas'], a: 'En el Mac: espacio reproduce, ⌘Z deshace, ⌘S guarda, F pantalla completa, D vista 3D, Esc suelta la herramienta y las letras eligen herramienta (V mover, M movimiento, P pase…).', go: ['Ver atajos', () => { closeAll(); $('coach').hidden = true; showHelp(true); }] },
+  { k: ['visita', 'tutorial', 'guia', 'enseñame', 'ensename', 'como funciona', 'ayuda', 'empezar'],
+    a: 'Te enseño la pizarra en 10 pasos, señalando cada botón.', go: ['Empezar la visita', () => { $('coach').hidden = true; startTour(); }] },
+  { k: ['hola', 'buenas', 'que tal', 'gracias'], a: '¡Hola, míster! Pregúntame dónde está cualquier cosa: equipos, fotos, material, campos, grabar, guardar… y te llevo.' }
+];
+const CHIPS = ['¿Dónde están los equipos?', '¿Cómo pongo una foto?', '¿Cómo creo mi equipo?', 'Quiero poner conos', '¿Cómo borro algo?', 'Cambiar el campo', '¿Cómo grabo la jugada?', 'Guardar la jugada', 'Hacer la visita guiada'];
+function answer(q) {
+  const t = ' ' + norm(q) + ' ';
+  let best = null, bs = 0;
+  INTENTS.forEach(it => { let sc = 0; it.k.forEach(k => { const kk = ' ' + norm(k).trim() + ' '; if (t.includes(kk)) sc += kk.length > 6 ? 3 : 2; else if (kk.trim().length > 4 && t.includes(kk.trim())) sc += 1; }); if (sc > bs) { bs = sc; best = it; } });
+  return best;
+}
+function coachSay(html, intent) {
+  const m = document.createElement('div'); m.className = 'msg bot'; m.innerHTML = html;
+  if (intent && (intent.go || intent.show)) {
+    const acts = document.createElement('div'); acts.className = 'acts';
+    if (intent.go) { const b = document.createElement('button'); b.type = 'button'; b.className = 'go'; b.textContent = intent.go[0] + ' →'; b.onclick = intent.go[1]; acts.append(b); }
+    if (intent.show) { const b = document.createElement('button'); b.type = 'button'; b.textContent = '👀 Enséñamelo'; b.onclick = () => spotlight(intent.show); acts.append(b); }
+    m.append(acts);
+  }
+  $('co-log').append(m); m.scrollIntoView({ block: 'end', behavior: REDUCE ? 'auto' : 'smooth' });
+}
+function ask(q) {
+  q = q.trim(); if (!q) return;
+  const me = document.createElement('div'); me.className = 'msg me'; me.textContent = q; $('co-log').append(me);
+  const it = answer(q);
+  setTimeout(() => {
+    if (it) coachSay(it.a, it);
+    else coachSay('No te he entendido del todo. Prueba con palabras como <b>equipos, fotos, material, campo, flechas, pasos, 3D, grabar</b> o <b>guardar</b>, o toca una de las preguntas de abajo.');
+  }, REDUCE ? 0 : 260);
+}
+function openCoach() {
+  closeAll(); const c = $('coach'); c.hidden = false;
+  if (!$('co-log').childElementCount) coachSay('¡Hola! Soy <b>el Míster</b> 👋. Pregúntame dónde está cualquier apartado o cómo se hace algo, y te llevo directamente.');
+  if (matchMedia('(hover: hover)').matches) setTimeout(() => $('co-in').focus(), 50);
+}
+$('coachbtn').onclick = openCoach;
+$('co-close').onclick = () => { $('coach').hidden = true; };
+$('co-form').onsubmit = e => { e.preventDefault(); ask($('co-in').value); $('co-in').value = ''; };
+CHIPS.forEach(c => { const b = document.createElement('button'); b.type = 'button'; b.textContent = c; b.onclick = () => ask(c); $('co-chips').append(b); });
+
 // ================= Ayuda y atajos =================
 const GUIDE = [
   ['👆', 'Mover, editar y borrar', ['Elige <b>Mover</b> (la primera herramienta).', 'Arrastra cualquier jugador, el balón o una pieza de material.', '<b>Toca una pieza</b> y aparece encima una barra con sus opciones: <b>Editar, Foto y Quitar</b> en los jugadores; <b>Girar, Color, Duplicar y Borrar</b> en el material.', '<b>Mantén pulsado</b> un jugador (o doble clic en el Mac) para cambiar su <b>dorsal</b>, su <b>nombre</b>, ponerle una <b>foto</b> o quitarlo.', 'Mantén pulsado el material para <b>girarlo</b>, cambiarle el color, duplicarlo o borrarlo.']],
   ['➡️', 'Dibujar la jugada', ['<b>Movimiento</b>, <b>Conducción</b> o <b>Lápiz</b>: toca un jugador y arrastra hasta donde va.', '<b>Pase</b> o <b>Tiro</b>: empieza en el balón y arrastra hasta el destino.', '<b>Línea, Zona y Óvalo</b> sirven para marcar espacios; <b>Texto</b> para escribir en el campo.', 'Cuando acabes, pulsa <b>«✓ Terminar»</b> arriba (o toca otra vez la herramienta) para volver a Mover.', '<b>Borrar</b>: toca el trazo o la pieza que quieres quitar. También tienes deshacer ↶ y rehacer ↷ arriba.']],
-  ['🔢', 'Pasos y reproducción', ['Todo lo que dibujas va al <b>paso marcado en verde</b> (Paso 1, Paso 2…).', 'Pulsa <b>«+ Paso»</b> para dibujar lo que pasa después. Lo del mismo paso se mueve a la vez.', 'El botón 💬 añade una <b>nota al paso</b>, que sale como subtítulo al reproducir y en el vídeo.', 'Pulsa ▶ para reproducir. Cambia la velocidad, activa el bucle 🔁 o usa la barra para ir adelante y atrás.', 'En <b>Equipos y opciones → Fijar posiciones finales</b> continúas la jugada desde donde acaba.']],
+  ['🔢', 'Pasos y reproducción', ['Todo lo que dibujas va al <b>paso marcado en verde</b> (Paso 1, Paso 2…).', 'Pulsa <b>«+ Paso»</b> para dibujar lo que pasa después. Lo del mismo paso se mueve a la vez.', 'El botón 💬 añade una <b>nota al paso</b>, que sale como subtítulo al reproducir y en el vídeo.', 'Pulsa ▶ para reproducir. Cambia la velocidad, activa el bucle 🔁 o usa la barra para ir adelante y atrás.', 'En <b>Más opciones → Fijar posiciones finales</b> continúas la jugada desde donde acaba.']],
   ['🏟️', 'Campos', ['Pulsa <b>Campo</b> arriba.', 'Elige el tipo: <b>Fútbol 11, Medio campo, Último tercio, Área grande, Fútbol 7/8, Fútbol sala</b> o <b>Sin líneas</b> para entrenamientos.', 'Elige el <b>color del césped</b> y una capa de <b>carriles y zonas</b> o de <b>cuadrícula</b>.', 'Con pantalla completa ⛶ ves solo el campo.']],
-  ['👕', 'Equipos, equipaciones y fotos', ['Pulsa <b>Equipos y opciones</b> (⚙ arriba a la derecha) y toca la camiseta del equipo local o del rival.', 'Elige un equipo de <b>LaLiga, Premier, Serie A, Bundesliga, Ligue 1</b> o una <b>selección</b>.', 'En <b>Mis equipos → Crear equipo</b> haces el tuyo: equipación, dorsales, nombres y <b>la foto de cada jugador</b> (toca el círculo «Foto»).', 'También puedes poner la foto directamente: <b>mantén pulsado un jugador → Poner foto</b>.', 'Ahí mismo eliges fútbol 11, 8, 7 o sala, el sistema y el estilo de ficha (círculo, camiseta o plana).']],
+  ['👕', 'Equipos, equipaciones y fotos', ['Pulsa <b>Equipos</b> 👕 arriba y toca la camiseta del equipo local o del rival.', 'Elige un equipo de <b>LaLiga, Premier, Serie A, Bundesliga, Ligue 1</b> o una <b>selección</b>.', 'En <b>Mis equipos → Crear equipo</b> haces el tuyo: equipación, dorsales, nombres y <b>la foto de cada jugador</b> (toca el círculo «Foto»).', 'También puedes poner la foto directamente: <b>mantén pulsado un jugador → Poner foto</b>.', 'Ahí mismo eliges fútbol 11, 8, 7 o sala, el sistema y el estilo de ficha (círculo, camiseta o plana).']],
   ['🔺', 'Material de entrenamiento', ['Pulsa <b>Material</b> en las herramientas y elige: conos, setas, picas, vallas, escalera, aros, maniquíes, porterías o balones.', 'Toca el campo para colocarlo; puedes poner varios seguidos.', 'Pulsa <b>«✓ Terminar»</b> para dejar de colocar.']],
   ['🧊', 'Vista 3D', ['Pulsa <b>3D</b> en la barra de reproducción.', 'Arrastra para girar la cámara y pellizca (o la rueda del ratón) para acercar.', 'Botones <b>Tribuna, Portería, Arriba</b> y <b>Giro</b> automático.', 'Para editar, vuelve a pulsar 3D.']],
   ['🎬', 'Grabar y guardar', ['El botón rojo <b>Grabar</b> crea un vídeo con intro, la jugada y vuestro logo (en 2D o en 3D, según la vista).', 'En iPhone y iPad: <b>Guardar en Fotos / Compartir → «Guardar vídeo»</b> lo deja en la galería. En el Mac va a Descargas.', '<b>Jugadas</b> guarda la jugada en la biblioteca; desde ahí la abres, duplicas o exportas para mandarla a otro entrenador.']]
@@ -1997,9 +2207,10 @@ function showHelp(keys) {
     <kbd>Espacio</kbd><span>Reproducir / pausar</span><kbd>← →</kbd><span>Retroceder / avanzar</span><kbd>Inicio</kbd><span>Volver al inicio</span>
     <kbd>${mod} Z</kbd><span>Deshacer</span><kbd>⇧ ${mod} Z</kbd><span>Rehacer</span><kbd>${mod} S</kbd><span>Guardar jugada</span>
     <kbd>Supr</kbd><span>Borrar la pieza seleccionada</span></div>`
-  : `<button class="btn prim full" id="h-tour" style="margin-bottom:12px">▶ Hacer la visita guiada</button><div class="guide">${GUIDE.map(([ic, t, l], i) => `<details${i === 0 ? ' open' : ''}><summary><span>${ic}</span>${t}</summary><ol>${l.map(x => `<li>${x}</li>`).join('')}</ol></details>`).join('')}</div>
-    <p style="color:var(--faint);font-size:13px;margin:12px 0 0">En iPad, el Apple Pencil dibuja y la palma de la mano no interfiere. En el Mac tienes atajos de teclado (Equipos y opciones → Atajos).</p>`;
+  : `<div class="grid2" style="margin-bottom:12px"><button class="btn prim" id="h-tour">▶ Visita guiada</button><button class="btn" id="h-coach">💬 Preguntar al Míster</button></div><div class="guide">${GUIDE.map(([ic, t, l], i) => `<details${i === 0 ? ' open' : ''}><summary><span>${ic}</span>${t}</summary><ol>${l.map(x => `<li>${x}</li>`).join('')}</ol></details>`).join('')}</div>
+    <p style="color:var(--faint);font-size:13px;margin:12px 0 0">En iPad, el Apple Pencil dibuja y la palma de la mano no interfiere. En el Mac tienes atajos de teclado (Más opciones → Atajos).</p>`;
   const ht = $('h-tour'); if (ht) ht.onclick = () => { $('d-help').close(); startTour(); };
+  const hc = $('h-coach'); if (hc) hc.onclick = () => { $('d-help').close(); openCoach(); };
   $('d-help').showModal();
 }
 $('s-help').onclick = () => { $('d-set').close(); showHelp(false); };
@@ -2013,9 +2224,11 @@ const TOUR = [
   ['#play', 'Reproducir', 'Reproduce la jugada. Con la barra vas adelante y atrás, y puedes cambiar la velocidad o activar el bucle.'],
   ['#b-3d', 'Vista 3D', 'Mira la jugada en 3D y gira la cámara con el dedo.'],
   ['#b-field', 'Campo', 'Elige el tipo de campo (fútbol 11, 7/8, sala, medio campo, área…), el color del césped y las capas de carriles o cuadrícula.'],
-  ['#b-set', 'Equipos y opciones', 'Elige equipaciones de cualquier liga o crea tu equipo con las fotos de tus jugadores. También eliges el sistema, el estilo de ficha y la apariencia.'],
+  ['#b-teams', 'Equipos', 'Toca una camiseta para elegir cualquier equipo de LaLiga, Premier, Serie A, Bundesliga, Ligue 1 o selecciones, o crea el tuyo con las fotos de tus jugadores. Aquí cambias también la modalidad y el sistema.'],
+  ['#b-set', 'Más opciones', 'Añadir jugadores, fijar posiciones, guardar imagen, nombres y fotos visibles, apariencia clara u oscura y el puntero del ratón.'],
   ['#b-rec', 'Grabar', 'Graba la jugada en vídeo con vuestro logo y guárdala en Fotos o mándala por WhatsApp.'],
-  ['#b-lib', 'Jugadas', 'Guarda tus jugadas para abrirlas cuando quieras, duplicarlas o pasárselas a otro entrenador.']
+  ['#b-lib', 'Jugadas', 'Guarda tus jugadas para abrirlas cuando quieras, duplicarlas o pasárselas a otro entrenador.'],
+  ['#coachbtn', 'El Míster', 'Si no encuentras algo, pregúntale al Míster: te dice dónde está y te lleva directamente.']
 ];
 let tourI = 0;
 function placeTour() {
@@ -2049,6 +2262,7 @@ document.addEventListener('keydown', e => {
   if (e.key === ' ') { e.preventDefault(); play(); return; }
   if (k === 'f') { setFS(!$('app').classList.contains('fs')); return; }
   if (k === 'd') { set3D(!is3d); return; }
+  if (e.key === '?') { openCoach(); return; }
   if (e.key === 'Escape' && $('app').classList.contains('fs')) { setFS(false); return; }
   if (e.key === 'Escape') { if (tool !== 'move') setTool('move'); sel = null; dirty(); return; }
   if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const tot = total(); if (!tot) return; stopPlay(); T = clamp(T + (e.key === 'ArrowRight' ? .25 : -.25), 0, tot); dirty(); return; }
