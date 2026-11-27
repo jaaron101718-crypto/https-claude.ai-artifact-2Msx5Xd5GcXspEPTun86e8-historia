@@ -100,6 +100,7 @@ header { display: flex; align-items: center; gap: 10px; height: 60px; padding: 0
 .ac-links button.muted { color: #b7bddf; }
 .ac-demo { margin: -6px 0 14px; padding: 9px 12px; border-radius: 12px; background: rgba(2,255,141,.1); border: 1px dashed rgba(2,255,141,.5); font-size: 13.5px; color: #dfffee; }
 .ac-demo b { color: #02ff8d; }
+.ac-forgot { display: block; margin: 10px auto 0; min-height: 40px; border: 0; background: transparent; color: #b7bddf; font-weight: 700; font-size: 13.5px; text-decoration: underline; text-underline-offset: 3px; }
 .ac-note { margin: 10px 0 0; font-size: 12px; color: #7c82ad; text-align: center; }
 .ac-me { display: flex; align-items: center; gap: 14px; padding: 12px; border-radius: 16px; background: rgba(255,255,255,.05); margin-bottom: 14px; }
 .ac-me .pav { width: 60px; height: 60px; font-size: 22px; }
@@ -2437,10 +2438,11 @@ function renderAccess(mode) {
   card.innerHTML = `<h2>Acceso</h2><p class="sub">Entra con tu usuario para ver tus jugadas y tus equipos.</p>
     ${l.length ? '<div class="ac-recent" id="ac-recent"></div>' : ''}
     <div class="field"><label for="ac-user">Usuario</label><input id="ac-user" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="p. ej. victor"></div>
-    <div class="field" style="margin-top:10px"><label for="ac-pass">Contraseña</label><div class="pw"><input id="ac-pass" name="password" type="password" autocomplete="current-password" placeholder="Tu contraseña"><button type="button" id="ac-eye" aria-label="Mostrar la contraseña">Ver</button></div></div>
+    <div class="field" style="margin-top:10px"><label for="ac-pass">Contraseña</label><div class="pw"><input id="ac-pass" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Tu contraseña"><button type="button" id="ac-eye" aria-label="Mostrar la contraseña">Ver</button></div></div>
     <label class="check" style="margin-top:6px"><input type="checkbox" id="ac-rem" checked> Recordarme en este dispositivo</label>
     <p class="err" id="ac-err" role="alert"></p>
     <button type="submit" class="btn prim full">Entrar</button>
+    <button type="button" class="ac-forgot" id="ac-forgot">¿Has olvidado la contraseña?</button>
     <div class="ac-links"><button type="button" id="ac-new">Crear cuenta</button><button type="button" class="muted" id="ac-guest">Entrar como invitado</button></div>
     <p class="ac-note">Las cuentas se guardan en este dispositivo.</p>`;
   // Siempre listo para probar con Javi
@@ -2455,20 +2457,49 @@ function renderAccess(mode) {
   if (rc) l.slice(-4).forEach(p => { const b = document.createElement('button'); b.type = 'button'; const av = document.createElement('span'); av.className = 'pav'; setAv(av, p); b.append(av, document.createTextNode(p.name.split(' ')[0])); b.onclick = () => { $('ac-user').value = userOf(p); $('ac-pass').focus(); }; rc.append(b); });
   $('ac-eye').onclick = () => { const i = $('ac-pass'), show = i.type === 'password'; i.type = show ? 'text' : 'password'; $('ac-eye').textContent = show ? 'Ocultar' : 'Ver'; };
   $('ac-new').onclick = () => editProfile(null);
+  $('ac-forgot').onclick = () => resetPass(normU($('ac-user').value));
   $('ac-guest').onclick = () => enterProfile(null);
   card.onsubmit = async e => {
     e.preventDefault();
     const u = normU($('ac-user').value), pw = $('ac-pass').value, err = $('ac-err');
     if (!u || !pw) { err.textContent = 'Escribe tu usuario y tu contraseña.'; return; }
     const acc = loadProfiles().find(p => userOf(p) === u);
+    if (!acc) { err.textContent = `No existe el usuario «${u}» en este dispositivo. Pulsa «Crear cuenta» o entra con javi / goal2026.`; return; }
     let ok = false;
     if (acc && acc.pass) ok = (await passHash(pw, acc.salt)).hash === acc.pass;
     else if (acc && acc.pin) ok = (await pinHash(pw)) === acc.pin;   // cuentas antiguas con PIN
     else if (acc && !acc.pin && !acc.pass) ok = true;
-    if (!ok) { err.textContent = 'Usuario o contraseña incorrectos.'; $('ac-pass').value = ''; $('ac-pass').focus(); card.animate && card.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(0)' }], { duration: 260 }); return; }
+    if (!ok) { err.textContent = 'Contraseña incorrecta. Si no la recuerdas, pulsa «¿Has olvidado la contraseña?».'; $('ac-pass').value = ''; $('ac-pass').focus(); card.animate && card.animate([{ transform: 'translateX(0)' }, { transform: 'translateX(-8px)' }, { transform: 'translateX(8px)' }, { transform: 'translateX(0)' }], { duration: 260 }); return; }
     try { if ($('ac-rem').checked) localStorage.setItem('gpz:session', JSON.stringify({ id: acc.id, exp: Date.now() + 30 * 864e5 })); else localStorage.removeItem('gpz:session'); } catch (e) {}
     enterProfile(acc.id);
   };
+}
+// Las cuentas solo viven en este dispositivo: quien tiene el dispositivo puede poner una contraseña nueva
+function resetPass(u) {
+  const l = loadProfiles();
+  $('pf-title').textContent = 'Nueva contraseña';
+  $('pf-body').innerHTML = `<p style="margin:0 0 12px;color:var(--dim)">Elige la cuenta y escribe una contraseña nueva. Las cuentas están guardadas en este dispositivo.</p>
+    <div class="field"><label for="rp-user">Cuenta</label><select id="rp-user">${l.map(p => `<option value="${p.id}">${p.name.replace(/</g, '')} (${userOf(p)})</option>`).join('')}</select></div>
+    <div class="row" style="margin-top:10px"><div class="field"><label for="rp-pass">Nueva contraseña</label><input id="rp-pass" type="password" autocomplete="new-password" autocapitalize="none"></div><div class="field"><label for="rp-pass2">Repetir</label><input id="rp-pass2" type="password" autocomplete="new-password" autocapitalize="none"></div></div>
+    <p class="err" id="rp-err" style="color:var(--danger);min-height:1.2em;margin:6px 0 0"></p>
+    <div style="display:grid;gap:8px;margin-top:8px"><button class="btn prim" id="rp-save">Guardar contraseña</button><button class="btn" id="rp-demo">Restablecer la cuenta de prueba (javi / goal2026)</button></div>`;
+  const me = l.find(p => userOf(p) === u); if (me) $('rp-user').value = me.id;
+  $('rp-save').onclick = async () => {
+    const a = $('rp-pass').value, b2 = $('rp-pass2').value;
+    if (a.length < 4) { $('rp-err').textContent = 'Mínimo 4 caracteres.'; return; }
+    if (a !== b2) { $('rp-err').textContent = 'Las dos contraseñas no coinciden.'; return; }
+    const L = loadProfiles(), acc = L.find(p => p.id === $('rp-user').value), h = await passHash(a);
+    Object.assign(acc, { pass: h.hash, salt: h.salt, user: userOf(acc) }); delete acc.pin; delete acc.demo; saveProfiles(L);
+    $('d-prof').close(); renderAccess('other'); $('ac-user').value = userOf(acc); $('ac-pass').focus(); toast('Contraseña cambiada: ya puedes entrar');
+  };
+  $('rp-demo').onclick = async () => {
+    const L = loadProfiles(), h = await passHash(DEMO.pass);
+    let acc = L.find(p => userOf(p) === DEMO.user);
+    if (!acc) { acc = { id: 'u' + uid(), name: 'Javi Meléndez', club: 'GoalProject', role: 'Primer entrenador', color: '#02ff8d', photo: '' }; L.push(acc); }
+    Object.assign(acc, { user: DEMO.user, pass: h.hash, salt: h.salt, demo: true }); delete acc.pin; saveProfiles(L);
+    $('d-prof').close(); renderAccess('other'); $('ac-user').value = DEMO.user; $('ac-pass').value = ''; $('ac-pass').focus(); toast('Cuenta de prueba lista: javi / goal2026');
+  };
+  $('d-prof').showModal();
 }
 const showWho = () => showAccess(false);
 function enterProfile(id) {
@@ -2642,6 +2673,8 @@ const DEMO = { user: 'javi', pass: 'goal2026' };
 (async () => {
   try {
     const l = loadProfiles();
+    const old = l.find(p => userOf(p) === DEMO.user);
+    if (old && !old.pass) { const h = await passHash(DEMO.pass); Object.assign(old, { user: DEMO.user, pass: h.hash, salt: h.salt, demo: true }); delete old.pin; saveProfiles(l); }
     if (!l.some(p => userOf(p) === DEMO.user)) {
       const h = await passHash(DEMO.pass);
       l.push({ id: 'u' + uid(), name: 'Javi Meléndez', user: DEMO.user, club: 'GoalProject', role: 'Primer entrenador', color: '#02ff8d', photo: '', pass: h.hash, salt: h.salt, demo: true });
