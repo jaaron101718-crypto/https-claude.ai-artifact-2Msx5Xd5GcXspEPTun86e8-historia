@@ -2425,10 +2425,12 @@ function renderAccess(mode) {
     card.innerHTML = `<h2>Bienvenido</h2><p class="sub">Tienes la sesión guardada en este dispositivo.</p>
       <div class="ac-me"><span class="pav" id="ac-meav"></span><div><b></b><small></small></div></div>
       <button type="submit" class="btn prim full">Continuar como ${me.name.split(' ')[0].replace(/</g, '')}</button>
+      ${userOf(me) !== DEMO.user && l.some(p => userOf(p) === DEMO.user) ? '<button type="button" class="btn full" id="ac-javi" style="margin-top:10px;background:transparent;color:#f2fff8;border-color:rgba(183,189,223,.3)">Entrar como Javi (prueba)</button>' : ''}
       <div class="ac-links"><button type="button" id="ac-other">Usar otra cuenta</button><button type="button" class="muted" id="ac-forget">Cerrar sesión</button></div>`;
     setAv($('ac-meav'), me); card.querySelector('.ac-me b').textContent = me.name; card.querySelector('.ac-me small').textContent = [me.role, me.club].filter(Boolean).join(' · ');
     card.onsubmit = e => { e.preventDefault(); enterProfile(me.id); };
     $('ac-other').onclick = () => renderAccess('other');
+    if ($('ac-javi')) $('ac-javi').onclick = () => { renderAccess('other'); setTimeout(() => $('ac-pass') && $('ac-pass').focus(), 50); };
     $('ac-forget').onclick = () => { try { localStorage.removeItem('gpz:session'); } catch (e) {} renderAccess('other'); };
     return;
   }
@@ -2441,8 +2443,14 @@ function renderAccess(mode) {
     <button type="submit" class="btn prim full">Entrar</button>
     <div class="ac-links"><button type="button" id="ac-new">Crear cuenta</button><button type="button" class="muted" id="ac-guest">Entrar como invitado</button></div>
     <p class="ac-note">Las cuentas se guardan en este dispositivo.</p>`;
-  const demo = l.find(p => p.demo && userOf(p) === DEMO.user);
-  if (demo) { $('ac-user').value = DEMO.user; const n = document.createElement('p'); n.className = 'ac-demo'; n.innerHTML = 'Cuenta de prueba: usuario <b>javi</b> · contraseña <b>goal2026</b>'; card.querySelector('.sub').after(n); }
+  // Siempre listo para probar con Javi
+  const javi = l.find(p => userOf(p) === DEMO.user);
+  if (javi) {
+    $('ac-user').value = DEMO.user;
+    const n = document.createElement('p'); n.className = 'ac-demo';
+    n.innerHTML = javi.demo ? 'Cuenta de prueba: usuario <b>javi</b> · contraseña <b>goal2026</b>' : 'Usuario de ejemplo: <b>javi</b>';
+    card.querySelector('.sub').after(n);
+  }
   const rc = $('ac-recent');
   if (rc) l.slice(-4).forEach(p => { const b = document.createElement('button'); b.type = 'button'; const av = document.createElement('span'); av.className = 'pav'; setAv(av, p); b.append(av, document.createTextNode(p.name.split(' ')[0])); b.onclick = () => { $('ac-user').value = userOf(p); $('ac-pass').focus(); }; rc.append(b); });
   $('ac-eye').onclick = () => { const i = $('ac-pass'), show = i.type === 'password'; i.type = show ? 'text' : 'password'; $('ac-eye').textContent = show ? 'Ocultar' : 'Ver'; };
@@ -2634,7 +2642,7 @@ const DEMO = { user: 'javi', pass: 'goal2026' };
 (async () => {
   try {
     const l = loadProfiles();
-    if (!localStorage.getItem('gpz:demo-seeded') && !l.some(p => userOf(p) === DEMO.user)) {
+    if (!l.some(p => userOf(p) === DEMO.user)) {
       const h = await passHash(DEMO.pass);
       l.push({ id: 'u' + uid(), name: 'Javi Meléndez', user: DEMO.user, club: 'GoalProject', role: 'Primer entrenador', color: '#02ff8d', photo: '', pass: h.hash, salt: h.salt, demo: true });
       saveProfiles(l);
