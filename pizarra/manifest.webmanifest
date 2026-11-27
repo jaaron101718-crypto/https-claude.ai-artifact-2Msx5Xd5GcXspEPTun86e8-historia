@@ -1,0 +1,17 @@
+{
+ "name": "Pizarra GoalProject",
+ "short_name": "Pizarra GP",
+ "lang": "es",
+ "description": "Pizarra táctica de GoalProject: diseña, anima, guarda y graba jugadas.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#03031c",
+ "theme_color": "#03031c",
+ "icons": [
+  { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+  { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+  { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+ ]
+}
