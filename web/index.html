@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="GoalProject: análisis, formación y pizarra táctica para entrenadores. Málaga.">
+<meta name="theme-color" content="#03031c">
+<link rel="icon" type="image/png" href="media/logo.png">
+<link rel="apple-touch-icon" href="media/logo.png">
+<title>GoalProject</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<style>
+/* Layout: sitio de varias páginas (rutas por #). Cabecera fija con pestañas, cabecera de página por sección,
+   contenido en rejilla, pie completo. Mundo visual único: marino y menta del logotipo; papel solo en lectura. */
+:root {
+  color-scheme: dark;
+  --night: #03031c;
+  --deep: #00003f;
+  --navy: #00006a;
+  --navy-2: #0a0a7a;
+  --mint: #02ff8d;
+  --mint-ink: #008f4e;
+  --ink: #f2fff8;
+  --dim: #b7bddf;
+  --faint: #8a90b8;
+  --line: rgba(2, 255, 141, .18);
+  --line-2: rgba(183, 189, 223, .14);
+  --paper: #f6f7fb;
+  --paper-ink: #15172e;
+  --paper-dim: #545a7d;
+  --f-display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --f-body: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-read: "Source Serif 4", Georgia, serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.645, 0.045, 0.355, 1);
+  --gut-l: max(20px, env(safe-area-inset-left, 0px));
+  --gut-r: max(20px, env(safe-area-inset-right, 0px));
+  --head-h: 72px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--night); color: var(--ink); font-family: var(--f-body); font-size: 17px; line-height: 1.6; font-synthesis: none; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+img, video { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
+p { margin: 0; }
+ul { margin: 0; padding: 0; list-style: none; }
+.wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding-left: var(--gut-l); padding-right: var(--gut-r); }
+.disp { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; letter-spacing: .005em; line-height: .96; }
+.mint { color: var(--mint); }
+.eyebrow { display: inline-flex; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 800; letter-spacing: .24em; text-transform: uppercase; color: var(--mint); }
+.eyebrow::before { content: ""; width: 22px; height: 2px; background: currentColor; }
+.lead { font-size: 20px; line-height: 1.55; color: var(--dim); max-width: 60ch; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* Botones */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; font: 700 16px var(--f-body); padding: 12px 24px; border-radius: 999px; border: 2px solid var(--mint); text-decoration: none; cursor: pointer; transition: transform 160ms var(--ease-out), background-color 150ms ease, color 150ms ease, border-color 150ms ease; -webkit-tap-highlight-color: transparent; }
+.btn:active { transform: scale(.97); }
+.btn.solid { background: var(--mint); color: var(--navy); }
+.btn.ghost { background: transparent; color: var(--mint); }
+.btn.dark { background: var(--navy); border-color: var(--navy); color: var(--mint); }
+.link-arrow { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; color: var(--mint); text-decoration: none; min-height: 44px; }
+.link-arrow svg { width: 18px; height: 18px; transition: transform 200ms var(--ease-out); }
+
+/* Cabecera */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--night); }
+header.top { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50; border-bottom: 1px solid var(--line-2); }
+/* El desenfoque va en una capa aparte: en el propio header crearía un contenedor que encierra el menú fijo del móvil */
+header.top::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(3, 3, 28, .84); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); }
+header.top .wrap { display: flex; align-items: center; gap: 24px; height: var(--head-h); }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; flex: none; min-height: 44px; }
+.brand img { width: 42px; height: 42px; border-radius: 50%; }
+.brand b { font-family: var(--f-display); font-weight: 400; font-size: 25px; letter-spacing: .02em; text-transform: uppercase; }
+.brand b span { color: var(--mint); }
+nav.tabs { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+nav.tabs a { position: relative; text-decoration: none; font-weight: 600; font-size: 15px; color: var(--dim); padding: 10px 14px; border-radius: 10px; transition: color 150ms ease, background-color 150ms ease; }
+nav.tabs a[aria-current="page"] { color: var(--ink); }
+nav.tabs a:not(.btn)::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 3px; height: 2px; border-radius: 2px; background: var(--mint); transform: scaleX(0); transition: transform 250ms var(--ease-out); }
+nav.tabs a[aria-current="page"]::after { transform: scaleX(1); }
+nav.tabs .btn { margin-left: 10px; min-height: 44px; padding: 8px 18px; font-size: 14.5px; color: var(--navy); }
+nav.tabs .btn[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: var(--navy); }
+.menu-btn { display: none; margin-left: auto; min-height: 44px; min-width: 44px; background: none; border: 1px solid var(--line-2); color: var(--ink); border-radius: 12px; padding: 8px 16px; font: 700 14px var(--f-body); cursor: pointer; }
+@media (max-width: 960px) {
+  .menu-btn { display: inline-flex; align-items: center; }
+  nav.tabs { display: none; position: fixed; inset: calc(var(--head-h) + env(safe-area-inset-top, 0px)) 0 0 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--night); padding: 12px var(--gut-r) 30px var(--gut-l); overflow-y: auto; }
+  nav.tabs.open { display: flex; animation: menu-in 220ms var(--ease-out); }
+  nav.tabs a { font-family: var(--f-display); text-transform: uppercase; font-size: 34px; line-height: 1.1; color: var(--ink); padding: 14px 0; border-radius: 0; border-bottom: 1px solid var(--line-2); }
+  nav.tabs a[aria-current="page"] { color: var(--mint); }
+  nav.tabs a:not(.btn)::after { display: none; }
+  nav.tabs .btn { margin: 24px 0 0; min-height: 54px; border-radius: 999px; font-family: var(--f-body); text-transform: none; font-size: 17px; border-bottom: 2px solid var(--mint); }
+}
+@keyframes menu-in { from { opacity: 0; transform: translateY(-8px); } }
+
+/* Páginas */
+.page { animation: page-in 300ms var(--ease-out); }
+.page[hidden] { display: none !important; }
+@keyframes page-in { from { opacity: 0; transform: translateY(12px); } }
+.page-head { position: relative; overflow: hidden; border-bottom: 1px solid var(--line-2); background: radial-gradient(ellipse at 85% 0%, #0b0b8c 0%, var(--navy) 35%, var(--deep) 75%, var(--night) 100%); }
+.page-head::after { content: ""; position: absolute; right: -120px; top: 50%; width: 520px; height: 520px; transform: translateY(-50%); border-radius: 50%; border: 2px solid rgba(2,255,141,.14); box-shadow: 0 0 0 90px rgba(2,255,141,.025), 0 0 0 180px rgba(2,255,141,.02); pointer-events: none; }
+.page-head .wrap { padding-block: 80px 64px; display: grid; gap: 18px; position: relative; z-index: 1; }
+.page-head h1 { font-size: clamp(52px, 8vw, 112px); }
+.crumbs { font-size: 13px; color: var(--faint); font-weight: 600; letter-spacing: .04em; }
+.crumbs a { color: var(--dim); text-decoration: none; }
+section.band { padding-block: 104px; }
+.band.alt { background: var(--deep); }
+.band.paper { background: var(--paper); color: var(--paper-ink); }
+.band.mint { background: var(--mint); color: var(--navy); }
+.sec-head { display: grid; gap: 16px; margin-bottom: 52px; max-width: 780px; }
+.sec-head h2 { font-size: clamp(40px, 5.2vw, 70px); }
+.sec-head.split { max-width: none; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 24px 60px; }
+@media (max-width: 860px) { .sec-head.split { grid-template-columns: 1fr; } section.band { padding-block: 76px; } .page-head .wrap { padding-block: 56px 48px; } }
+
+/* ----- Inicio: portada 3D ----- */
+.hero { position: relative; min-height: clamp(640px, 88vh, 900px); display: flex; flex-direction: column; isolation: isolate; overflow: hidden; background: radial-gradient(ellipse at 75% 40%, #00008c 0%, var(--navy) 38%, var(--deep) 80%, var(--night) 100%); }
+.hero-canvas { position: absolute; inset: 0; z-index: -2; }
+.c3d canvas { width: 100%; height: 100%; display: block; }
+.hero-scrim { position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, rgba(0,0,63,.94) 0%, rgba(0,0,63,.8) 34%, rgba(0,0,63,.12) 64%, rgba(0,0,63,0) 100%), linear-gradient(0deg, rgba(3,3,28,.9) 0%, rgba(3,3,28,0) 30%); }
+.hero-inner { flex: 1; display: flex; align-items: center; padding-block: 72px 24px; }
+.hero-copy { max-width: 620px; display: grid; gap: 22px; }
+.hero h1 { font-size: clamp(54px, 7.4vw, 100px); }
+.hero .cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; }
+.intro .hero-copy > * { animation: rise 600ms var(--ease-out) both; }
+.intro .hero-copy > :nth-child(2) { animation-delay: 70ms; }
+.intro .hero-copy > :nth-child(3) { animation-delay: 140ms; }
+.intro .hero-copy > :nth-child(4) { animation-delay: 210ms; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+.play-ui { display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: flex-end; justify-content: space-between; padding-block: 0 34px; }
+.play-cap { display: grid; gap: 4px; min-width: 0; max-width: 460px; }
+.play-name { font-family: var(--f-display); font-size: 28px; text-transform: uppercase; line-height: 1; }
+.play-step { color: var(--mint); font-weight: 700; font-size: 15px; min-height: 1.5em; }
+.play-bar { display: block; width: 220px; max-width: 100%; height: 3px; border-radius: 3px; background: rgba(2,255,141,.2); overflow: hidden; margin-top: 6px; }
+.play-bar i { display: block; height: 100%; width: 100%; background: var(--mint); transform-origin: left center; transform: scaleX(0); }
+.play-dots { display: flex; gap: 8px; flex-wrap: wrap; }
+.chip-btn { min-height: 44px; font: 700 14px var(--f-body); color: var(--ink); background: rgba(0,0,63,.6); border: 1px solid rgba(2,255,141,.35); border-radius: 999px; padding: 8px 16px; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease, transform 160ms var(--ease-out); }
+.chip-btn[aria-pressed="true"] { background: var(--mint); color: var(--navy); border-color: var(--mint); }
+.chip-btn:active { transform: scale(.97); }
+@media (max-width: 900px) {
+  .hero { min-height: 0; }
+  .hero-canvas { position: relative; inset: auto; order: 1; height: min(50vh, 420px); min-height: 300px; z-index: 0; }
+  .hero-scrim { display: none; }
+  .hero-inner { order: 3; padding-block: 28px 56px; }
+  .play-ui { order: 2; padding-block: 4px 8px; border-bottom: 1px solid var(--line-2); padding-bottom: 22px; }
+}
+.no3d .hero-scrim { background: none; }
+.no3d .c3d { display: none; }
+
+.ticker { background: var(--navy); border-block: 1px solid var(--line); overflow: hidden; white-space: nowrap; }
+.ticker-track { display: inline-flex; animation: tick 40s linear infinite; }
+.ticker span { font-family: var(--f-display); font-size: 24px; text-transform: uppercase; letter-spacing: .03em; color: var(--mint); padding-block: 14px; padding-right: .35em; }
+.ticker span:nth-child(even) { color: var(--ink); }
+@keyframes tick { to { transform: translateX(-50%); } }
+
+/* Cifras */
+.stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid var(--line-2); }
+.stat { padding: 34px 22px 30px; display: grid; gap: 6px; align-content: start; }
+.stat + .stat { border-left: 1px solid var(--line-2); }
+.stat b { font-family: var(--f-display); font-weight: 400; font-size: clamp(40px, 4.2vw, 58px); line-height: 1; color: var(--mint); }
+.stat span { font-size: 14.5px; color: var(--dim); line-height: 1.4; }
+@media (max-width: 960px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stat + .stat { border-left: 0; } .stat { border-bottom: 1px solid var(--line-2); } .stat:nth-child(odd) { border-right: 1px solid var(--line-2); } .stat:last-child { grid-column: 1 / -1; border-right: 0; border-bottom: 0; } }
+
+/* Manifiesto */
+.manifesto { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 64px; align-items: start; }
+.manifesto blockquote { margin: 0; font-family: var(--f-display); text-transform: uppercase; font-size: clamp(34px, 4vw, 54px); line-height: 1.04; }
+.manifesto blockquote em { font-style: normal; color: var(--mint); }
+.manifesto .side { display: grid; gap: 18px; color: var(--dim); font-size: 18px; }
+@media (max-width: 900px) { .manifesto { grid-template-columns: 1fr; gap: 28px; } }
+
+/* Pilares */
+.pillars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--line-2); border: 1px solid var(--line-2); border-radius: 18px; overflow: hidden; }
+.pillar { background: var(--deep); padding: 30px 26px; display: grid; gap: 12px; align-content: start; min-height: 210px; }
+.pillar .ic { width: 46px; height: 46px; border-radius: 12px; background: rgba(2,255,141,.1); color: var(--mint); display: grid; place-items: center; }
+.pillar .ic svg { width: 24px; height: 24px; }
+.pillar h3 { font-size: 19px; font-weight: 800; }
+.pillar p { font-size: 15px; color: var(--dim); }
+.pillar.feature { background: var(--mint); color: var(--navy); }
+.pillar.feature .ic { background: var(--navy); color: var(--mint); }
+.pillar.feature p { color: var(--navy); }
+@media (max-width: 960px) { .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .pillars { grid-template-columns: 1fr; } .pillar { min-height: 0; } }
+
+/* Accesos a secciones */
+.doors { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.door { position: relative; display: grid; gap: 14px; align-content: start; padding: 30px; border-radius: 18px; border: 1px solid var(--line-2); background: linear-gradient(160deg, rgba(10,10,122,.6), rgba(0,0,63,.6)); text-decoration: none; min-height: 250px; overflow: hidden; }
+.door .k { font-size: 12px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--faint); }
+.door h3 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: 38px; line-height: 1; }
+.door p { color: var(--dim); font-size: 16px; }
+.door .link-arrow { margin-top: auto; }
+@media (max-width: 900px) { .doors { grid-template-columns: 1fr; } .door { min-height: 0; } }
+
+.cta-band .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 30px; align-items: center; padding-block: 64px; }
+.cta-band h2 { font-size: clamp(38px, 5vw, 64px); }
+@media (max-width: 800px) { .cta-band .wrap { grid-template-columns: 1fr; } }
+
+/* ----- Equipo ----- */
+.story { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 64px; align-items: center; }
+.story .txt { display: grid; gap: 18px; font-size: 18px; color: var(--dim); max-width: 64ch; }
+.story .txt strong { color: var(--ink); }
+.coin3d { position: relative; height: 340px; touch-action: pan-y; cursor: grab; }
+.coin3d:active, .ball3d:active { cursor: grabbing; }
+.drag-hint { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); font-size: 11.5px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--mint); opacity: .7; pointer-events: none; white-space: nowrap; }
+@media (max-width: 900px) { .story { grid-template-columns: 1fr; gap: 20px; } .coin3d { height: 260px; } }
+
+.people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; perspective: 1400px; }
+.person { position: relative; display: grid; grid-template-rows: auto auto 1fr; border-radius: 20px; border: 1px solid var(--line-2); background: linear-gradient(180deg, var(--navy-2) 0%, var(--deep) 46%); overflow: hidden; transform-style: preserve-3d; }
+.person .photo { position: relative; padding: 34px 30px 0; display: flex; justify-content: center; }
+.person .photo img { width: 116px; height: 116px; border-radius: 50%; object-fit: cover; border: 3px solid var(--mint); background: var(--deep); flex: none; }
+.person .badge { font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; background: var(--mint); color: var(--navy); padding: 5px 10px; border-radius: 999px; margin-bottom: 8px; }
+.person .who { padding: 20px 30px 0; text-align: center; }
+.person h3 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: 36px; line-height: 1; }
+.person .role { color: var(--mint); font-weight: 700; font-size: 15px; margin-top: 6px; text-wrap: balance; }
+.person ul { padding: 20px 30px 30px; display: grid; gap: 10px; align-content: start; }
+.person li { display: grid; grid-template-columns: 16px 1fr; gap: 10px; font-size: 15px; color: var(--dim); line-height: 1.45; }
+.person li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--mint); margin-top: 8px; }
+.person li strong { color: var(--ink); font-weight: 700; }
+.glare { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity 200ms ease; background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgba(2,255,141,.15), transparent 50%); }
+@media (max-width: 960px) { .people { grid-template-columns: 1fr; max-width: 560px; } }
+
+.timeline { position: relative; display: grid; margin-left: 8px; }
+.timeline::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--mint), rgba(2,255,141,.1)); }
+.tl { position: relative; display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 24px; padding: 0 0 34px 40px; }
+.tl::before { content: ""; position: absolute; left: 0; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: var(--night); border: 3px solid var(--mint); }
+.tl .y { font-family: var(--f-display); font-size: 26px; line-height: 1.1; color: var(--mint); }
+.tl b { display: block; font-size: 19px; }
+.tl p { color: var(--dim); font-size: 15.5px; margin-top: 4px; }
+@media (max-width: 640px) { .tl { grid-template-columns: 1fr; gap: 4px; } }
+
+.books { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.book { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 26px; align-items: center; padding: 26px; border-radius: 18px; background: var(--night); border: 1px solid var(--line-2); }
+.book .cover { aspect-ratio: 2 / 3; border-radius: 4px 10px 10px 4px; background: linear-gradient(135deg, var(--mint), #00c26b); color: var(--navy); padding: 14px 12px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: inset 6px 0 0 rgba(0,0,0,.18), 0 20px 40px -18px rgba(0,0,0,.8); transform: perspective(600px) rotateY(-14deg); transition: transform 300ms var(--ease-out); }
+.book .cover b { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: 19px; line-height: 1; }
+.book .cover small { font-size: 9px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.book.alt .cover { background: linear-gradient(135deg, #f2fff8, #c9cde8); }
+.book h3 { font-size: 22px; font-weight: 800; }
+.book p { color: var(--dim); font-size: 15.5px; margin-top: 6px; }
+.book .meta { margin-top: 10px; font-size: 13px; font-weight: 700; color: var(--mint); letter-spacing: .04em; }
+@media (max-width: 860px) { .books { grid-template-columns: 1fr; } }
+@media (max-width: 460px) { .book { grid-template-columns: 90px minmax(0, 1fr); gap: 18px; padding: 20px; } }
+
+/* Libros en 3D: portada real + lomo con grosor según páginas */
+.book3d { position: relative; display: block; width: 150px; aspect-ratio: 210 / 300; transform-style: preserve-3d; transform: perspective(900px) rotateY(-28deg) rotateX(4deg); transition: transform 400ms var(--ease-out); }
+.book3d img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 2px 4px 4px 2px; transform: translateZ(calc(var(--t) / 2)); box-shadow: 22px 26px 44px -14px rgba(0,0,0,.75); }
+.book3d .spine { position: absolute; top: 0; left: 0; width: var(--t); height: 100%; transform-origin: left center; transform: translateZ(calc(var(--t) / -2)) rotateY(-90deg); background: linear-gradient(180deg, #f2a23a 0 58%, #23379a 58% 80%, #f2a23a 80%); filter: brightness(.78); }
+.trilogy { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; perspective: 1400px; }
+.tomo { display: grid; gap: 10px; align-content: start; padding: 34px 28px 26px; border-radius: 18px; background: var(--deep); border: 1px solid var(--line-2); text-decoration: none; }
+.tomo .book3d { margin: 0 auto 22px; }
+.vol { font-size: 12px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--mint); }
+.tomo h3 { font-size: 21px; font-weight: 800; line-height: 1.25; }
+.tomo p { color: var(--dim); font-size: 15.5px; }
+.tomo .meta { font-size: 13px; font-weight: 700; color: var(--faint); font-variant-numeric: tabular-nums; }
+.book-quote { margin: 56px auto 0; max-width: 820px; text-align: center; font-family: var(--f-read); font-style: italic; font-size: clamp(21px, 2.4vw, 28px); line-height: 1.45; }
+.book-quote cite { display: block; margin-top: 14px; font: 700 13px var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--mint); }
+.book-quote cite em { font-style: normal; }
+.books.one { grid-template-columns: 1fr; max-width: 640px; margin: 56px auto 0; }
+.hb-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 50px; align-items: center; }
+.shelf { display: flex; justify-content: center; gap: 30px; padding-block: 20px; }
+.shelf .book3d { width: 140px; }
+.shelf .book3d:nth-child(2) { transform: perspective(900px) rotateY(-22deg) translateY(-18px); }
+@media (max-width: 960px) { .trilogy { grid-template-columns: 1fr; max-width: 560px; } .hb-grid { grid-template-columns: 1fr; gap: 30px; } }
+@media (max-width: 520px) { .shelf { gap: 14px; } .shelf .book3d { width: 96px; } .shelf .book3d:nth-child(2) { transform: perspective(900px) rotateY(-22deg) translateY(-10px); } }
+
+/* ----- Servicios ----- */
+.services { display: grid; gap: 22px; perspective: 1600px; }
+.svc { position: relative; display: grid; grid-template-columns: 90px minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px; align-items: start; padding: 36px; border-radius: 20px; background: var(--deep); border: 1px solid var(--line-2); overflow: hidden; transform-style: preserve-3d; }
+.svc .n { font-family: var(--f-display); font-size: 64px; line-height: .9; color: transparent; -webkit-text-stroke: 1.5px var(--mint); }
+.svc h3 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: clamp(32px, 3.4vw, 44px); line-height: 1; }
+.svc .desc { color: var(--dim); margin-top: 14px; font-size: 17px; }
+.svc ul { display: grid; gap: 10px; }
+.svc li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; font-size: 15.5px; }
+.svc li svg { width: 20px; height: 20px; color: var(--mint); margin-top: 3px; }
+.svc .foot { grid-column: 2 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; align-items: center; border-top: 1px solid var(--line-2); padding-top: 20px; }
+.svc .pill { font-size: 12.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--mint); }
+@media (max-width: 900px) { .svc { grid-template-columns: 1fr; gap: 18px; padding: 28px; } .svc .foot { grid-column: auto; } .svc .n { font-size: 48px; } }
+
+.method { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; counter-reset: m; }
+.method > div { padding: 26px 0 0; border-top: 2px solid var(--mint); display: grid; gap: 10px; align-content: start; }
+.method > div::before { counter-increment: m; content: "0" counter(m); font-family: var(--f-display); font-size: 22px; color: var(--mint); }
+.method h3 { font-size: 20px; font-weight: 800; }
+.method p { color: var(--dim); font-size: 15.5px; }
+@media (max-width: 860px) { .method { grid-template-columns: 1fr; } }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 40px; }
+.tools span { font-weight: 700; font-size: 15px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: rgba(2,255,141,.06); }
+
+.app-split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 50px; align-items: center; }
+.app-split h2 { font-size: clamp(38px, 5vw, 62px); }
+.app-split p { font-size: 18px; margin-top: 16px; max-width: 52ch; font-weight: 500; }
+.app-split ul { margin-top: 22px; display: grid; gap: 10px; font-weight: 700; }
+.app-split li { display: flex; gap: 10px; align-items: center; }
+.app-split li::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--navy); flex: none; }
+.app-panel { background: var(--navy); color: var(--ink); border-radius: 22px; padding: 24px; display: grid; gap: 10px; }
+.bars3d { height: 280px; margin-inline: -8px; }
+.bar-legend { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; font-size: 13px; font-weight: 800; text-align: center; letter-spacing: .04em; }
+.bar-legend b { display: block; font-weight: 600; color: var(--dim); font-size: 11.5px; letter-spacing: 0; }
+@media (max-width: 900px) { .app-split { grid-template-columns: 1fr; } }
+
+/* ----- Cuadernos ----- */
+.feature { display: grid; grid-template-columns: minmax(0, .78fr) minmax(0, 1.22fr); gap: 56px; align-items: center; }
+.feature .cover { border-radius: 10px; overflow: hidden; box-shadow: 0 40px 70px -32px rgba(0, 0, 63, .6); cursor: zoom-in; border: 0; padding: 0; background: none; transition: transform 300ms var(--ease-out); }
+.feature .cover img { width: 100%; height: auto; }
+.meta-line { font-size: 12.5px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; color: var(--mint-ink); }
+.feature h3 { font-weight: 800; font-size: clamp(28px, 3.3vw, 42px); line-height: 1.12; color: var(--navy); margin-top: 14px; letter-spacing: -.01em; }
+.feature .dek { font-family: var(--f-read); font-style: italic; font-size: 20px; color: var(--paper-dim); margin-top: 14px; }
+.feature .excerpt { font-family: var(--f-read); font-size: 18px; line-height: 1.7; margin-top: 18px; max-width: 60ch; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.tags span { font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; background: var(--navy); color: var(--mint); padding: 5px 11px; border-radius: 99px; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+@media (max-width: 900px) { .feature { grid-template-columns: 1fr; gap: 30px; } .feature .cover { max-width: 420px; } }
+.list-head { margin-top: 80px; margin-bottom: 18px; font-size: 12.5px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--paper-dim); }
+.post-card { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; gap: 28px; align-items: center; padding: 26px 30px; border-radius: 16px; background: #fff; border: 1px solid #dfe2f0; text-decoration: none; color: inherit; transition: transform 200ms var(--ease-out), border-color 150ms ease, box-shadow 200ms ease; }
+.post-card .date { font-family: var(--f-display); font-size: 34px; color: var(--navy); line-height: 1; text-align: center; }
+.post-card .date small { display: block; font-family: var(--f-body); font-size: 11.5px; font-weight: 800; letter-spacing: .12em; color: var(--paper-dim); margin-top: 6px; }
+.post-card b { font-size: 21px; color: var(--navy); }
+.post-card p { font-family: var(--f-read); color: var(--paper-dim); font-size: 16.5px; margin-top: 4px; }
+.post-card .go { font-weight: 800; color: var(--navy); white-space: nowrap; }
+@media (max-width: 680px) { .post-card { grid-template-columns: 1fr; gap: 10px; padding: 22px; } .post-card .date { text-align: left; } }
+
+/* Artículo dentro del sitio */
+.article { max-width: 760px; margin: 0 auto; }
+.article .kicker { color: var(--mint-ink); font-weight: 800; letter-spacing: .16em; text-transform: uppercase; font-size: 12.5px; }
+.article h1 { font-weight: 800; color: var(--navy); font-size: clamp(34px, 5vw, 56px); line-height: 1.08; letter-spacing: -.015em; margin-top: 14px; }
+.article .by { margin-top: 18px; color: var(--paper-dim); font-size: 15px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.article .body { font-family: var(--f-read); font-size: 19px; line-height: 1.75; margin-top: 36px; display: grid; gap: 20px; }
+.article .body h2 { font-family: var(--f-body); font-weight: 800; color: var(--navy); font-size: 26px; margin-top: 16px; }
+.article .body .pull { font-family: var(--f-display); text-transform: uppercase; color: var(--navy); font-size: 32px; line-height: 1.1; border-left: 5px solid var(--mint); padding-left: 22px; }
+.article .keys { background: #fff; border: 1px solid #dfe2f0; border-radius: 14px; padding: 22px 26px; font-family: var(--f-body); font-size: 16px; }
+.article .keys b { display: block; color: var(--mint-ink); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 8px; }
+.article .keys li { padding: 6px 0; border-bottom: 1px solid #eef0f7; color: var(--navy); font-weight: 600; }
+.article .keys li:last-child { border-bottom: 0; }
+.back { display: inline-flex; align-items: center; gap: 8px; color: var(--navy); font-weight: 800; text-decoration: none; min-height: 44px; }
+
+.video-frame { border-radius: 18px; overflow: hidden; border: 1px solid var(--line); background: #000; aspect-ratio: 16 / 9; }
+.video-frame video { width: 100%; height: 100%; object-fit: cover; }
+
+.post-card .thumb { width: 160px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
+.post-card .meta-line { display: block; margin-bottom: 6px; }
+.post-card { grid-template-columns: 160px minmax(0, 1fr) auto; }
+.art-hero { margin: 32px 0 0; border-radius: 14px; overflow: hidden; }
+.art-hero img { width: 100%; height: auto; }
+.article .art-lead { font-size: 22px; color: var(--paper-dim); font-style: italic; }
+.art-fig { margin: 12px 0; }
+.art-fig .zoomable { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 12px; overflow: hidden; box-shadow: 0 24px 50px -30px rgba(0,0,63,.55); }
+.art-fig img { width: 100%; height: auto; transition: transform 300ms var(--ease-out); }
+.art-fig figcaption { display: flex; gap: 12px; align-items: baseline; margin-top: 10px; font: 600 14.5px/1.45 var(--f-body); color: var(--paper-dim); }
+.art-fig figcaption .num { font-weight: 800; color: var(--mint-ink); letter-spacing: .06em; }
+@media (min-width: 1000px) { .art-fig { margin-inline: -90px; } }
+.zoom { position: fixed; inset: 0; z-index: 85; background: var(--night); display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 10px; padding: calc(12px + env(safe-area-inset-top, 0px)) var(--gut-r) calc(12px + env(safe-area-inset-bottom, 0px)) var(--gut-l); animation: fade 200ms var(--ease-out); }
+.zoom[hidden] { display: none !important; }
+.zoom .bar, .zoom .nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 700; }
+.zoom .nav { justify-content: center; }
+.zoom .stage { display: grid; place-items: center; min-height: 0; }
+.zoom img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+.zoom button { min-height: 44px; font: 700 15px var(--f-body); background: var(--deep); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 10px 20px; cursor: pointer; }
+.zoom button:disabled { opacity: .35; cursor: default; }
+.zoom .cap { color: var(--dim); font-weight: 600; text-align: center; }
+@media (max-width: 680px) { .post-card { grid-template-columns: 1fr; } .post-card .thumb { width: 100%; } }
+
+/* Lo último en X */
+.xpost { max-width: 880px; margin: 0 auto; padding: 30px; border-radius: 22px; background: var(--night); border: 1px solid var(--line-2); display: grid; gap: 20px; }
+.xp-head { display: flex; align-items: center; gap: 14px; }
+.xp-head img { width: 48px; height: 48px; border-radius: 50%; }
+.xp-head b { display: block; font-size: 17px; }
+.xp-head span { font-size: 14.5px; color: var(--faint); }
+.xp-x { margin-left: auto; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; color: var(--ink); border: 1px solid var(--line-2); }
+.xp-x svg { width: 18px; height: 18px; }
+.xp-text { display: grid; gap: 12px; font-size: 19px; line-height: 1.55; }
+.xp-text strong { color: var(--mint); }
+.xp-media { position: relative; display: block; width: 100%; padding: 0; border: 1px solid var(--line-2); border-radius: 16px; overflow: hidden; background: #000; cursor: zoom-in; }
+.xp-media img { width: 100%; height: auto; transition: transform 300ms var(--ease-out); }
+.xp-hint { position: absolute; right: 12px; bottom: 12px; font: 800 12px var(--f-body); letter-spacing: .12em; text-transform: uppercase; background: rgba(3,3,28,.8); color: var(--mint); padding: 8px 12px; border-radius: 999px; }
+.xpost .actions { margin-top: 0; }
+@media (max-width: 560px) { .xpost { padding: 20px; } .xp-text { font-size: 17px; } }
+.xp-video { cursor: auto; aspect-ratio: 16 / 9; }
+.xp-video video { width: 100%; height: 100%; display: block; background: #000; }
+.xprev { max-width: 880px; margin: 18px auto 0; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 24px; align-items: center; padding: 18px; border-radius: 18px; border: 1px solid var(--line-2); background: rgba(3,3,28,.5); }
+.xprev .zoomable { padding: 0; border: 0; background: none; border-radius: 10px; overflow: hidden; cursor: zoom-in; }
+.xprev .zoomable img { width: 100%; height: auto; display: block; }
+.xprev b { display: block; font-size: 19px; margin-top: 6px; }
+.xprev p { color: var(--dim); font-size: 15px; margin-top: 2px; }
+@media (max-width: 600px) { .xprev { grid-template-columns: 1fr; gap: 14px; } }
+.x-strip { padding-block: 34px 0; }
+.xs-card { display: grid; grid-template-columns: 200px minmax(0, 1fr) auto; gap: 24px; align-items: center; padding: 16px 24px 16px 16px; border-radius: 18px; border: 1px solid var(--line); background: linear-gradient(120deg, rgba(2,255,141,.08), rgba(0,0,106,.35)); text-decoration: none; }
+.xs-card img { width: 200px; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 10px; }
+.xs-k { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--mint); }
+.xs-k svg { width: 13px; height: 13px; }
+.xs-card b { display: block; font-size: 21px; margin-top: 6px; }
+.xs-card p { color: var(--dim); font-size: 15.5px; margin-top: 2px; }
+@media (max-width: 760px) { .xs-card { grid-template-columns: 1fr; padding: 14px; gap: 14px; } .xs-card img { width: 100%; } .xs-card .link-arrow { display: none; } }
+
+/* ----- Contenido: carrusel 3D ----- */
+.flow { position: relative; height: clamp(270px, 40vw, 500px); perspective: 1400px; overflow: hidden; touch-action: pan-y; user-select: none; -webkit-user-select: none; outline-offset: 6px; }
+.flow-stage { position: absolute; inset: 0; transform-style: preserve-3d; }
+.flow-card { position: absolute; left: 50%; top: 50%; width: min(760px, 80vw); aspect-ratio: 16 / 9; margin: 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--navy); box-shadow: 0 50px 90px -34px rgba(0,0,0,.75); transition: transform 600ms var(--ease-in-out), opacity 600ms var(--ease-in-out), filter 600ms var(--ease-in-out); will-change: transform; cursor: pointer; }
+.flow-card img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+.flow-ctrl { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 22px; }
+.flow-title { min-width: 0; text-align: center; font-weight: 800; font-size: 18px; }
+.round { width: 50px; height: 50px; border-radius: 50%; border: 2px solid var(--mint); background: transparent; color: var(--mint); display: grid; place-items: center; cursor: pointer; flex: none; transition: background-color 150ms ease, color 150ms ease, transform 160ms var(--ease-out); }
+.round svg { width: 22px; height: 22px; }
+.round:active { transform: scale(.94); }
+.topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 56px; }
+.topic { min-height: 44px; padding: 18px 20px; border: 1px solid var(--line-2); border-radius: 14px; background: var(--deep); cursor: pointer; text-align: left; color: var(--ink); font: inherit; display: grid; gap: 2px; transition: border-color 150ms ease, background-color 150ms ease; }
+.topic b { font-size: 16.5px; }
+.topic span { font-size: 13.5px; color: var(--dim); }
+.topic[aria-current="true"] { border-color: var(--mint); background: rgba(2,255,141,.08); }
+@media (max-width: 860px) { .topics { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .topics { grid-template-columns: 1fr; } }
+
+/* ----- Contacto ----- */
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 56px; align-items: start; }
+.c-lines { display: grid; gap: 14px; }
+.c-line { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 20px 22px; border-radius: 16px; border: 1px solid var(--line-2); background: rgba(0, 0, 63, .55); }
+.c-line .k { font-size: 12px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--mint); width: 80px; }
+.c-line .v { font-size: clamp(17px, 2.2vw, 22px); font-weight: 700; flex: 1; min-width: 0; overflow-wrap: anywhere; text-decoration: none; }
+#mail { user-select: all; }
+.copy { min-height: 44px; min-width: 96px; font: 700 14px var(--f-body); background: var(--mint); color: var(--navy); border: 0; border-radius: 999px; padding: 9px 18px; cursor: pointer; transition: transform 160ms var(--ease-out), background-color 150ms ease; }
+.copy:active { transform: scale(.97); }
+.copy.done { background: var(--ink); }
+.ball3d { position: relative; height: 380px; touch-action: pan-y; cursor: grab; position: sticky; top: calc(var(--head-h) + 30px); }
+.form { display: grid; gap: 16px; margin-top: 30px; padding: 30px; border-radius: 20px; background: var(--deep); border: 1px solid var(--line-2); }
+.form h3 { font-size: 22px; font-weight: 800; }
+.form .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.field { display: grid; gap: 6px; min-width: 0; }
+.field label { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+.field input, .field select, .field textarea { width: 100%; font: 500 16px var(--f-body); color: var(--ink); background: var(--night); border: 1px solid var(--line-2); border-radius: 12px; padding: 13px 14px; transition: border-color 150ms ease, box-shadow 150ms ease; }
+.field textarea { min-height: 130px; resize: vertical; line-height: 1.5; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--mint); box-shadow: 0 0 0 3px rgba(2,255,141,.18); }
+.field [aria-invalid="true"] { border-color: #ff7a8a; }
+.form .note { font-size: 14px; color: var(--faint); }
+.form .ok { font-size: 15px; font-weight: 700; color: var(--mint); min-height: 1.4em; }
+.form .ok.err { color: #ff9aa6; }
+@media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; } .ball3d { height: 300px; position: relative; top: auto; } }
+@media (max-width: 560px) { .form .row2 { grid-template-columns: 1fr; } .form { padding: 22px; } .c-line .k { width: 100%; } }
+
+/* Pie */
+footer { background: var(--night); border-top: 1px solid var(--line-2); }
+footer .wrap { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); gap: 40px; padding-block: 64px 30px; }
+footer .brand { margin-bottom: 14px; }
+footer p { color: var(--dim); font-size: 15px; max-width: 34ch; }
+footer h4 { font-size: 12px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: var(--faint); margin-bottom: 10px; }
+footer li a { display: inline-flex; align-items: center; min-height: 40px; color: var(--dim); text-decoration: none; font-size: 15px; }
+footer .legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line-2); padding-top: 24px; font-size: 13.5px; color: var(--faint); }
+@media (max-width: 860px) { footer .wrap { grid-template-columns: 1fr 1fr; } footer .wrap > div:first-child { grid-column: 1 / -1; } }
+
+/* Lector */
+.reader { position: fixed; inset: 0; z-index: 80; background: rgba(3, 3, 28, .95); display: grid; grid-template-rows: auto minmax(0, 1fr) auto; padding: calc(12px + env(safe-area-inset-top, 0px)) var(--gut-r) calc(12px + env(safe-area-inset-bottom, 0px)) var(--gut-l); animation: fade 200ms var(--ease-out); }
+.reader[hidden] { display: none !important; }
+.reader .bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-weight: 700; position: relative; z-index: 2; }
+.reader .stage { display: grid; place-items: center; min-height: 0; overflow: hidden; padding-block: 12px; perspective: 1600px; }
+.reader .stage img { max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); max-width: 100%; width: auto; height: auto; border-radius: 6px; background: #fff; backface-visibility: hidden; }
+.reader .nav { display: flex; justify-content: center; gap: 12px; position: relative; z-index: 2; }
+.reader button { min-height: 44px; font: 700 15px var(--f-body); background: var(--deep); color: var(--ink); border: 1px solid var(--line); border-radius: 999px; padding: 10px 20px; cursor: pointer; }
+.reader button:disabled { opacity: .35; cursor: default; }
+@keyframes fade { from { opacity: 0; } }
+
+/* Aparición al hacer scroll (si el navegador lo admite) */
+@supports (animation-timeline: view()) {
+  .reveal { animation: reveal-up linear both; animation-timeline: view(); animation-range: entry 0% entry 55%; }
+  @keyframes reveal-up { from { opacity: 0; transform: translateY(36px); } }
+}
+
+/* Interacciones solo con ratón */
+@media (hover: hover) and (pointer: fine) {
+  nav.tabs a:not(.btn):hover { color: var(--ink); background: rgba(183, 189, 223, .06); }
+  .btn.ghost:hover { background-color: var(--mint); color: var(--navy); }
+  .btn.solid:hover, .btn.dark:hover { filter: brightness(1.07); }
+  .link-arrow:hover svg, .door:hover .link-arrow svg { transform: translateX(4px); }
+  .door { transition: border-color 150ms ease, transform 250ms var(--ease-out); }
+  .door:hover { border-color: rgba(2,255,141,.5); transform: translateY(-4px); }
+  .round:hover { background-color: var(--mint); color: var(--navy); }
+  .chip-btn:hover:not([aria-pressed="true"]) { border-color: var(--mint); }
+  .topic:hover { border-color: rgba(2,255,141,.5); }
+  .post-card:hover { border-color: var(--navy); transform: translateY(-2px); box-shadow: 0 18px 40px -24px rgba(0,0,63,.35); }
+  .feature .cover:hover { transform: translateY(-6px) rotate(-.6deg); }
+  .art-fig .zoomable:hover img, .xp-media:hover img { transform: scale(1.02); }
+  .xs-card { transition: border-color 150ms ease, transform 250ms var(--ease-out); }
+  .xs-card:hover { border-color: var(--mint); transform: translateY(-2px); }
+  .xs-card:hover .link-arrow svg, .xp-x:hover { color: var(--mint); }
+  .book:hover .cover { transform: perspective(600px) rotateY(-4deg) translateY(-4px); }
+  .tomo { transition: border-color 150ms ease; }
+  .tomo:hover { border-color: rgba(2,255,141,.5); }
+  .tomo:hover .book3d, .shelf .book3d:hover { transform: perspective(900px) rotateY(-10deg) translateY(-8px); }
+  footer li a:hover { color: var(--mint); }
+  .tilting .glare { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page, nav.tabs.open, .reader, .zoom, .ticker-track, .reveal, .intro .hero-copy > * { animation: none; }
+  .btn, .copy, .door, .round, .chip-btn, .topic, .post-card, .feature .cover, .art-fig img, .xp-media img, .xs-card, .book .cover, .book3d, .flow-card, .link-arrow svg, .glare, nav.tabs a::after { transition: none; }
+}
+
+/* Fichas del cuerpo técnico */
+.coach { grid-template-rows: auto auto auto 1fr auto; background: linear-gradient(180deg, #0b0b80 0%, var(--deep) 38%, #02022a 100%); border: 1px solid rgba(2,255,141,.22); box-shadow: 0 30px 60px -30px rgba(0,0,0,.8); }
+.coach .c-top { position: relative; height: 190px; display: grid; place-items: end center; background: radial-gradient(ellipse at 50% 0%, rgba(2,255,141,.25), transparent 70%), linear-gradient(160deg, #13139a, #00006a); overflow: visible; border-radius: 20px 20px 0 0; }
+.coach .c-pitch { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 20px 20px 0 0; color: rgba(2,255,141,.22); }
+.coach .c-chip { position: absolute; top: 14px; right: 14px; font-size: 11.5px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; background: var(--mint); color: var(--navy); padding: 6px 11px; border-radius: 999px; box-shadow: 0 6px 16px -6px rgba(2,255,141,.7); }
+.coach .c-photo { position: relative; width: 168px; height: 168px; margin-bottom: -58px; border-radius: 50%; padding: 5px; background: conic-gradient(from 210deg, var(--mint), #00b864, var(--mint), #5ee0ff, var(--mint)); box-shadow: 0 18px 40px -12px rgba(0,0,0,.8), 0 0 40px rgba(2,255,141,.3); z-index: 1; }
+.coach .c-photo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 4px solid #02022a; background: #02022a; transition: transform 400ms var(--ease-out); }
+.coach .c-id { text-align: center; padding: 70px 26px 0; }
+.coach .c-id h3 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: 38px; line-height: 1; letter-spacing: .01em; }
+.coach .c-role { margin-top: 8px; color: var(--mint); font-weight: 800; font-size: 14px; letter-spacing: .04em; }
+.coach .c-club { margin-top: 2px; color: var(--faint); font-weight: 600; font-size: 13.5px; }
+.coach .c-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 20px 22px 0; border: 1px solid var(--line-2); border-radius: 16px; overflow: hidden; background: rgba(255,255,255,.03); }
+.coach .c-stats > div { display: grid; gap: 4px; align-content: start; justify-items: center; text-align: center; padding: 14px 6px 12px; }
+.coach .c-stats > div + div { border-left: 1px solid var(--line-2); }
+.coach .c-stats b { font-family: var(--f-display); font-weight: 400; font-size: 28px; line-height: 1; color: var(--mint); }
+.coach .c-stats span { font-size: 11.5px; line-height: 1.3; color: var(--dim); font-weight: 600; }
+.coach .c-body { display: grid; gap: 16px; padding: 22px 26px 6px; align-content: start; }
+.coach .c-sec h4 { display: flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--ink); margin-bottom: 8px; }
+.coach .c-sec h4 svg { width: 28px; height: 28px; padding: 5px; border-radius: 9px; background: rgba(2,255,141,.12); color: var(--mint); flex: none; }
+.coach .c-sec ul { padding: 0 0 0 37px; display: grid; gap: 6px; }
+.coach .c-sec li { display: block; font-size: 14.5px; line-height: 1.45; color: var(--dim); position: relative; }
+.coach .c-sec li::before { content: ""; position: absolute; left: -15px; top: 8px; width: 6px; height: 6px; border-radius: 50%; background: var(--mint); margin: 0; }
+.coach .c-tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 16px 26px 26px; }
+.coach .c-tags span { font-size: 12px; font-weight: 700; padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(2,255,141,.35); color: var(--ink); background: rgba(2,255,141,.06); }
+@media (hover: hover) and (pointer: fine) { .coach:hover .c-photo img { transform: scale(1.06); } }
+@media (max-width: 960px) { .coach .c-top { height: 170px; } }
+</style>
+<style>[hidden]{display:none!important}</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="GoalProject, inicio"><img class="logo-src" alt="" width="42" height="42"><b>Goal<span>Project</span></b></a>
+    <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="tabs">Menú</button>
+    <nav class="tabs" id="tabs" aria-label="Páginas">
+      <a href="#inicio" data-route="inicio">Inicio</a>
+      <a href="#equipo" data-route="equipo">Equipo</a>
+      <a href="#servicios" data-route="servicios">Servicios</a>
+      <a href="#cuadernos" data-route="cuadernos">Cuadernos</a>
+      <a href="#contenido" data-route="contenido">Contenido</a>
+      <a class="btn solid" href="#contacto" data-route="contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= INICIO ================= -->
+<div class="page" data-page="inicio">
+  <section class="hero" id="hero" aria-label="Portada">
+    <div class="hero-canvas c3d" id="hero3d" aria-hidden="true"></div>
+    <div class="hero-scrim" aria-hidden="true"></div>
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow">Málaga · Análisis y formación en fútbol</span>
+        <h1 class="disp">Aventura solo apta para <span class="mint">apasionados del fútbol</span></h1>
+        <p class="lead">Tres entrenadores nacionales UEFA Pro, profesores del Centro de Formación de la RFAF, que analizan, reflexionan y comparten todo lo que pasa en este apasionante juego.</p>
+        <div class="cta"><a class="btn solid" href="#servicios">Ver servicios</a><a class="btn ghost" href="#equipo">Conoce al equipo</a></div>
+      </div>
+    </div>
+    <div class="wrap play-ui">
+      <div class="play-cap" aria-live="polite"><span class="play-name" id="play-name">Desmarque de ruptura</span><span class="play-step" id="play-step">Fijar: conducción hacia el central</span><span class="play-bar"><i id="play-progress"></i></span></div>
+      <div class="play-dots" role="group" aria-label="Elegir jugada">
+        <button type="button" class="chip-btn" data-play="0" aria-pressed="true">Ruptura</button>
+        <button type="button" class="chip-btn" data-play="1" aria-pressed="false">Tercer hombre</button>
+        <button type="button" class="chip-btn" data-play="2" aria-pressed="false">Presión</button>
+      </div>
+    </div>
+  </section>
+  <div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Táctica · Entrenamiento · Análisis · Microciclo · Fases del juego · Toma de decisiones · Videoanálisis · Formación de entrenadores · </span><span>Táctica · Entrenamiento · Análisis · Microciclo · Fases del juego · Toma de decisiones · Videoanálisis · Formación de entrenadores · </span></div></div>
+
+  <section aria-label="Cifras">
+    <div class="wrap">
+      <div class="stats">
+        <div class="stat"><b class="num">3</b><span>Entrenadores nacionales UEFA Pro</span></div>
+        <div class="stat"><b class="num">10</b><span>Temporadas en el Málaga CF</span></div>
+        <div class="stat"><b class="num">3</b><span>Libros como coautores: la trilogía <em>Desgranando el juego</em></span></div>
+        <div class="stat"><b class="num">2</b><span>Libros nuevos a punto de salir</span></div>
+        <div class="stat"><b class="num">+10.000</b><span>Seguidores en X</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="x-strip" aria-label="Lo último en X">
+    <div class="wrap">
+      <a class="xs-card" href="#contenido">
+        <img data-src="media/x/tecla.jpg" alt="" width="1280" height="720">
+        <div><span class="xs-k"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77zm-1.08 16.17h1.7L7.4 4.74H5.58z"/></svg> Lo último en X · 28 oct 2026</span><b>Saber tocar la tecla</b><p>¿Y si la tecla que tenemos que tocar no es la del jugador, sino la nuestra? Vídeo.</p></div>
+        <span class="link-arrow">Ver <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="manifesto reveal">
+        <blockquote>Un proyecto para <em>asesorar, reflexionar y compartir</em> todo lo que se produce en este apasionante juego que es el fútbol.</blockquote>
+        <div class="side">
+          <p>GoalProject nace de la pasión de tres entrenadores por este juego, compañeros del Centro de Formación de la RFAF (antiguo CEDIFA, Centro de Estudios, Desarrollo e Investigación del Fútbol Andaluz) y, sobre todo, <strong style="color:var(--ink)">amigos</strong>.</p>
+          <p>Hoy es una plataforma para difundir ideas, reflexiones, análisis y vivencias relacionadas con el juego, y un equipo que acompaña a entrenadores y clubes.</p>
+          <a class="link-arrow" href="#equipo">Nuestra historia <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <div class="sec-head split reveal"><div><span class="eyebrow">Cómo entendemos el fútbol</span><h2 class="disp" style="margin-top:16px">Nuestros <span class="mint">pilares</span></h2></div>
+        <p class="lead">Lo que nos define como cuerpo técnico y lo que llevamos a cada equipo y a cada formación.</p></div>
+      <div class="pillars reveal">
+        <div class="pillar feature"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7l3 2-1 4h-4l-1-4z"/></svg></div><h3>Tareas basadas en el juego</h3><p>Entrenamos situaciones del partido, sin limitar las soluciones del jugador.</p></div>
+        <div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg></div><h3>Análisis de partidos</h3><p>Leemos el juego propio y del rival para tomar mejores decisiones.</p></div>
+        <div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.6 7.1 18.2 8 12.7 4 8.8 9.5 8z"/></svg></div><h3>Metodologías activas</h3><p>El jugador protagoniza su aprendizaje: reconoce, decide y ejecuta.</p></div>
+        <div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg></div><h3>Comunicación con el jugador</h3><p>Explicar, escuchar y construir confianza dentro del grupo.</p></div>
+        <div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15l-8-4 8-4 8 4z"/><path d="M6 12v4c2 2 10 2 12 0v-4"/></svg></div><h3>Formación continua</h3><p>Profesores del Centro de Formación de la RFAF que no dejan de aprender.</p></div>
+        <div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div><h3>Élite en etapa juvenil</h3><p>Experiencia con jugadores de élite, como el Málaga CF campeón de España juvenil.</p></div>
+        <div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M3 10h3v4H3M21 10h-3v4h3"/></svg></div><h3>Fútbol senior</h3><p>Banquillo en 3.ª división y en clubes de fútbol base de Málaga.</p></div>
+        <div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/></svg></div><h3>Divulgación</h3><p>Libros, artículos y cuadernos de análisis para entrenadores.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band home-books">
+    <div class="wrap hb-grid">
+      <div class="reveal">
+        <span class="eyebrow">Nuestros libros</span>
+        <h2 class="disp" style="margin-top:16px;font-size:clamp(40px,5.2vw,70px)">Desgranando <span class="mint">el juego</span></h2>
+        <p class="lead" style="margin-top:18px">Tres tomos para construir la identidad de juego de un equipo: sin balón, con balón y en las transiciones. Escritos por José Antonio Cintado, Víctor Borrego y Javi Meléndez, con las aportaciones de Diego Gaona.</p>
+        <div class="actions"><a class="btn ghost" href="#equipo">Ver los libros</a></div>
+      </div>
+      <div class="shelf reveal" aria-label="Portadas de los tres tomos"><span class="book3d" style="--t:20px"><img data-src="media/desgranando-1.jpg" alt="Portada de Desgranando el juego, tomo I" width="210" height="300"><span class="spine" aria-hidden="true"></span></span><span class="book3d" style="--t:22px"><img data-src="media/desgranando-2.jpg" alt="Portada de Desgranando el juego, tomo II" width="210" height="300"><span class="spine" aria-hidden="true"></span></span><span class="book3d" style="--t:13px"><img data-src="media/desgranando-3.jpg" alt="Portada de Desgranando el juego, tomo III" width="210" height="300"><span class="spine" aria-hidden="true"></span></span></div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="eyebrow">Explora</span><h2 class="disp">Todo <span class="mint">GoalProject</span></h2></div>
+      <div class="doors">
+        <a class="door reveal" href="#equipo"><span class="k">Equipo</span><h3>Quiénes somos</h3><p>Víctor Borrego, Javi Meléndez y Diego Gaona: trayectoria, libros y experiencia.</p><span class="link-arrow">Conocernos <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="door reveal" href="#servicios"><span class="k">Servicios</span><h3>Trabajamos contigo</h3><p>Videoanálisis, consultoría y capacitaciones para entrenadores y clubes.</p><span class="link-arrow">Ver servicios <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+        <a class="door reveal" href="#cuadernos"><span class="k">Cuadernos</span><h3>Leer el juego</h3><p>Cucurella, la pizarra de Ancelotti y más análisis para entrenadores.</p><span class="link-arrow">Leer <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band mint cta-band" style="padding-block:0">
+    <div class="wrap"><h2 class="disp">¿Te unes a nuestra tribu?</h2><a class="btn dark" href="#contacto">Escríbenos</a></div>
+  </section>
+</div>
+
+<!-- ================= EQUIPO ================= -->
+<div class="page" data-page="equipo" hidden>
+  <header class="page-head">
+    <div class="wrap"><nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a> / Equipo</nav>
+      <h1 class="disp">Pasión y <span class="mint">experiencia</span></h1>
+      <p class="lead">Tres entrenadores nacionales UEFA Pro, profesores del Centro de Formación de la RFAF y, sobre todo, amigos, que decidieron poner en común lo que aprenden en los banquillos.</p></div>
+  </header>
+  <section class="band">
+    <div class="wrap story">
+      <div class="txt reveal">
+        <span class="eyebrow">Nuestra historia</span>
+        <p>Nuestro grupo de trabajo está compuesto por <strong>tres entrenadores nacionales de fútbol UEFA Pro</strong> y, a su vez, <strong>profesores del Centro de Formación de la RFAF</strong> (antiguo CEDIFA). Compañeros y, sobre todo, amigos.</p>
+        <p>Gracias a nuestra pasión tuvimos la fortuna de conocernos y, con el tiempo, crear <strong>GOAL PROJECT</strong>: una plataforma para difundir ideas, reflexiones, análisis y vivencias relacionadas con el juego del fútbol.</p>
+        <p>Hemos entrenado en diversos equipos y en la selección andaluza, tanto de fútbol base como de fútbol senior (3.ª división). Nos encanta compartir todo lo que observamos y aprender constantemente.</p>
+      </div>
+      <div class="coin3d c3d" id="coin3d" aria-hidden="true"><span class="drag-hint">Arrastra para girar</span></div>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="eyebrow">Cuerpo técnico</span><h2 class="disp">El <span class="mint">equipo</span></h2></div>
+      <div class="people">
+        <article class="person coach reveal">
+          <div class="c-top"><svg class="c-pitch" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><rect x="6" y="6" width="188" height="108"/><path d="M100 6v108"/><circle cx="100" cy="60" r="18"/><rect x="6" y="34" width="22" height="52"/><rect x="172" y="34" width="22" height="52"/></g></svg><span class="c-chip">UEFA Pro</span><div class="c-photo"><img data-src="media/victor-borrego.jpg" alt="Víctor Borrego" width="420" height="420" loading="lazy"></div></div>
+          <div class="c-id"><h3>Víctor Borrego</h3><p class="c-role">Entrenador Nacional de Fútbol</p><p class="c-club">Málaga CF · Selección andaluza</p></div>
+          <div class="c-stats"><div><b>10</b><span>temporadas en el Málaga CF</span></div><div><b>2003</b><span>campeón de España juvenil</span></div><div><b>4</b><span>libros como coautor</span></div></div>
+          <div class="c-body"><div class="c-sec"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M6 16l4-5 3 3 5-7"/></svg>Trayectoria</h4><ul><li><strong>10 temporadas en el Málaga CF</strong>, campeón de España juvenil en 2003.</li><li>Seleccionador andaluz sub-18.</li><li>Director deportivo 2 temporadas en el CDF Romeral.</li></ul></div><div class="c-sec"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 5-9 5-9-5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/></svg>Formación</h4><ul><li>Licenciado en Actividad Física y Deporte (US).</li><li>Diplomado en Educación Física (UHU).</li><li>Profesor del Centro de Formación de la RFAF.</li></ul></div><div class="c-sec"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg>Publicaciones y charlas</h4><ul><li>Coautor de la trilogía <em>Desgranando el juego</em> (MC Sports).</li><li>Coautor de <em>Creatividad en el fútbol</em>.</li><li>Charlas sobre metodología, liderazgo y desarrollo del talento.</li></ul></div></div>
+          <div class="c-tags"><span>Metodología</span><span>Liderazgo</span><span>Talento</span></div>
+        </article>
+        <article class="person coach reveal">
+          <div class="c-top"><svg class="c-pitch" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><rect x="6" y="6" width="188" height="108"/><path d="M100 6v108"/><circle cx="100" cy="60" r="18"/><rect x="6" y="34" width="22" height="52"/><rect x="172" y="34" width="22" height="52"/></g></svg><span class="c-chip">UEFA Pro</span><div class="c-photo"><img data-src="media/javi-melendez.jpg" alt="Javi Meléndez" width="420" height="420" loading="lazy"></div></div>
+          <div class="c-id"><h3>Javi Meléndez</h3><p class="c-role">Entrenador Nacional de Fútbol</p><p class="c-club">CD Rincón · Scouting RFAF</p></div>
+          <div class="c-stats"><div><b>3.ª</b><span>división con el CD Rincón</span></div><div><b>2017-20</b><span>scouting para la RFAF</span></div><div><b>3</b><span>libros como coautor</span></div></div>
+          <div class="c-body"><div class="c-sec"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M6 16l4-5 3 3 5-7"/></svg>Trayectoria</h4><ul><li><strong>3.ª división, grupo IX</strong>, en el CD Rincón (temporada 2018/19).</li><li>Fútbol base en Puerto Malagueño, Romeral y otros clubes.</li><li>Director deportivo y coordinador en el CDF Romeral.</li></ul></div><div class="c-sec"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M7 12l3-3 2 2 4-4"/></svg>Análisis y scouting</h4><ul><li>Scouting deportivo en el proyecto 2017-2020 del Área Deportiva de la Real Federación Andaluza de Fútbol.</li><li>Análisis de partidos con Metrica, LongoMatch y Klipdraw.</li></ul></div><div class="c-sec"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg>Publicaciones y docencia</h4><ul><li>Coautor de la trilogía <em>Desgranando el juego</em> (3 tomos, MC Sports).</li><li>Profesor del Centro de Formación de la RFAF.</li></ul></div></div>
+          <div class="c-tags"><span>Metrica</span><span>LongoMatch</span><span>Klipdraw</span></div>
+        </article>
+        <article class="person coach reveal">
+          <div class="c-top"><svg class="c-pitch" viewBox="0 0 200 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><rect x="6" y="6" width="188" height="108"/><path d="M100 6v108"/><circle cx="100" cy="60" r="18"/><rect x="6" y="34" width="22" height="52"/><rect x="172" y="34" width="22" height="52"/></g></svg><span class="c-chip">UEFA Pro</span><div class="c-photo"><img data-src="media/diego-gaona.jpg" alt="Diego Gaona" width="420" height="420" loading="lazy"></div></div>
+          <div class="c-id"><h3>Diego Gaona</h3><p class="c-role">Entrenador Nacional de Fútbol</p><p class="c-club">CD Rincón · Fútbol base</p></div>
+          <div class="c-stats"><div><b>3.ª</b><span>división con el CD Rincón</span></div><div><b>2009</b><span>entrenando en fútbol base</span></div><div><b>Barça</b><span>Coach Academy 2021</span></div></div>
+          <div class="c-body"><div class="c-sec"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M6 16l4-5 3 3 5-7"/></svg>Trayectoria</h4><ul><li><strong>3.ª división, grupo IX</strong>, en el CD Rincón (temporada 2018/19).</li><li>Fútbol base desde 2009 en Puerto Malagueño, Romeral y otros clubes.</li></ul></div><div class="c-sec"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4l9 5-9 5-9-5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/></svg>Formación</h4><ul><li>Licenciado en Ciencias de la Actividad Física y Deporte y diplomado en Educación Física (UMA).</li><li>Barça Coach Academy (2021).</li><li>Especialista en táctica y dirección de equipos (CESFUTBOL).</li><li>Inglés B2 (Trinity College London). Profesor del Centro de Formación de la RFAF.</li></ul></div><div class="c-sec"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v13a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v13a2 2 0 0 1 2-2h6z"/></svg>Publicaciones y análisis</h4><ul><li>Aportaciones a la trilogía <em>Desgranando el juego</em>.</li><li>Artículos en <em>Fútbol Training</em> y <em>Fútbol-táctico</em>.</li><li>Análisis con Metrica, LongoMatch y Klipdraw.</li></ul></div></div>
+          <div class="c-tags"><span>Táctica</span><span>Metrica</span><span>LongoMatch</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head split reveal"><div><span class="eyebrow">Publicaciones · MC Sports 2021</span><h2 class="disp" style="margin-top:16px">Desgranando <span class="mint">el juego</span></h2></div>
+        <p class="lead">Trilogía de José Antonio Cintado, Víctor Borrego y Javi Meléndez, con las aportaciones de Diego Gaona. Un manual para pasar de ver el juego a observarlo, de lo más general a lo más concreto.</p></div>
+      <div class="trilogy">
+        <a class="tomo reveal" href="https://www.libreriadeportiva.com/libro/desgranando-el-juego-i-construccion-de-identidad-del-juego-desde-la-fase-de-no-disposicion-del-balon_75070" target="_blank" rel="noopener">
+          <span class="book3d" style="--t:20px"><img data-src="media/desgranando-1.jpg" alt="Portada de Desgranando el juego, tomo I" width="210" height="300"><span class="spine" aria-hidden="true"></span></span>
+          <span class="vol">Tomo I · Sin balón</span>
+          <h3>Fase de no disposición del balón</h3>
+          <p>La identidad de juego, fases y momentos, zonas y carriles, sistemas complejos y formas de organización defensiva.</p>
+          <span class="meta">308 páginas · ISBN 978-84-123128-9-8</span>
+          <span class="link-arrow">Ver en Librería Deportiva <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="tomo reveal" href="https://www.libreriadeportiva.com/libro/desgranando-el-juego-ii-construccion-de-identidad-de-juego-desde-la-fase-de-disposicion-del-balon_75071" target="_blank" rel="noopener">
+          <span class="book3d" style="--t:22px"><img data-src="media/desgranando-2.jpg" alt="Portada de Desgranando el juego, tomo II" width="210" height="300"><span class="spine" aria-hidden="true"></span></span>
+          <span class="vol">Tomo II · Con balón</span>
+          <h3>Fase de disposición del balón</h3>
+          <p>Estilos de juego, intencionalidad de la circulación y patrones de orden para construir desde el ataque.</p>
+          <span class="meta">333 páginas · ISBN 978-84-124280-0-1</span>
+          <span class="link-arrow">Ver en Librería Deportiva <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+        <a class="tomo reveal" href="https://www.libreriadeportiva.com/libro/desgranando-el-juego-iii-construccion-de-identidad-de-juego-desde-las-transiciones_75072" target="_blank" rel="noopener">
+          <span class="book3d" style="--t:13px"><img data-src="media/desgranando-3.jpg" alt="Portada de Desgranando el juego, tomo III" width="210" height="300"><span class="spine" aria-hidden="true"></span></span>
+          <span class="vol">Tomo III · Transiciones</span>
+          <h3>Construcción desde las transiciones</h3>
+          <p>Transición ataque-defensa y defensa-ataque: estilos y momentos de pre, durante y post pérdida o recuperación.</p>
+          <span class="meta">186 páginas · ISBN 978-84-124280-1-8</span>
+          <span class="link-arrow">Ver en Librería Deportiva <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </a>
+      </div>
+      <blockquote class="book-quote reveal">«Desgranar el juego no es más que darle valor a todo lo que acontece en el mismo, pasar de ver el juego a observarlo.»<cite>De la sinopsis de <em>Desgranando el juego</em></cite></blockquote>
+      <div class="books one">
+        <div class="book alt reveal"><div class="cover"><small>Fútbol de Libro · 2021</small><b>Creatividad en el fútbol</b><small>V. Borrego</small></div><div><span class="vol">Además, de Víctor Borrego</span><h3>Creatividad en el fútbol</h3><p>Coautoría de Víctor Borrego. Y pronto, dos libros nuevos del equipo.</p><div class="meta">Fútbol de Libro · 2021</div></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= SERVICIOS ================= -->
+<div class="page" data-page="servicios" hidden>
+  <header class="page-head">
+    <div class="wrap"><nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a> / Servicios</nav>
+      <h1 class="disp">Trabajamos <span class="mint">contigo</span></h1>
+      <p class="lead">Para entrenadores, cuerpos técnicos y clubes. Escríbenos, te contamos cómo lo planteamos y te pasamos el precio.</p></div>
+  </header>
+  <section class="band">
+    <div class="wrap services">
+      <article class="svc reveal">
+        <span class="n">01</span>
+        <div><h3>Videoanálisis</h3><p class="desc">Analizamos en vídeo los partidos de tu equipo o del rival y te entregamos clips y conclusiones listas para tu cuerpo técnico.</p></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Comportamientos colectivos por fases del juego</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Situaciones clave y balón parado</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Con Metrica, LongoMatch y Klipdraw</li>
+        </ul>
+        <div class="foot"><span class="pill">Entrega: 1 día</span><a class="link-arrow" href="#contacto" data-subject="Videoanálisis">Pedir videoanálisis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </article>
+      <article class="svc reveal">
+        <span class="n">02</span>
+        <div><h3>Consultoría y asesoramiento</h3><p class="desc">Una sesión para trabajar sobre tu modelo de juego, la planificación de la semana o las tareas que estás diseñando.</p></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Modelo de juego y principios</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Microciclo y diseño de tareas</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Dirección de equipo y comunicación</li>
+        </ul>
+        <div class="foot"><span class="pill">Sesión: 1 hora</span><a class="link-arrow" href="#contacto" data-subject="Consultoría">Reservar sesión <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </article>
+      <article class="svc reveal">
+        <span class="n">03</span>
+        <div><h3>Capacitaciones grupales</h3><p class="desc">Formación para grupos de entrenadores y clubes, adaptada al nivel del grupo. Somos profesores del Centro de Formación de la RFAF.</p></div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Análisis del juego y metodología</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Liderazgo y desarrollo del talento</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Charlas y talleres prácticos</li>
+        </ul>
+        <div class="foot"><span class="pill">Formato a medida</span><a class="link-arrow" href="#contacto" data-subject="Capacitación">Pedir información <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </article>
+    </div>
+  </section>
+  <section class="band alt">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="eyebrow">Método</span><h2 class="disp">Del juego al entrenamiento, <span class="mint">del entrenamiento al juego</span></h2></div>
+      <div class="method reveal">
+        <div><h3>Partimos del partido</h3><p>Lo que pasa en el campo marca lo que entrenamos durante la semana.</p></div>
+        <div><h3>Tareas con decisión</h3><p>Situaciones reales en las que el jugador reconoce, decide y ejecuta.</p></div>
+        <div><h3>Revisamos y ajustamos</h3><p>Analizamos los resultados y adaptamos la propuesta a tus jugadores.</p></div>
+      </div>
+      <div class="tools reveal" aria-label="Herramientas de análisis"><span>Metrica</span><span>LongoMatch</span><span>Klipdraw</span><span>Pizarra GoalProject</span></div>
+    </div>
+  </section>
+  <section class="band mint">
+    <div class="wrap app-split">
+      <div class="reveal">
+        <span class="eyebrow" style="color:var(--navy)">Herramienta para el cuerpo técnico</span>
+        <h2 class="disp" style="margin-top:16px">La app de GoalProject</h2>
+        <p>Nuestra herramienta de trabajo para analizar partidos y preparar la semana.</p>
+        <ul><li>Pizarra táctica con jugadas animadas</li><li>Microciclo: la semana día a día hasta el partido</li><li>Análisis de partido, xG y pronóstico</li><li>Foro de entrenadores</li></ul>
+        <div style="margin-top:28px"><a class="btn dark" href="https://jaaron101718-crypto.github.io/https-claude.ai-artifact-2Msx5Xd5GcXspEPTun86e8-historia/" target="_blank" rel="noopener">Abrir la app</a> <a class="btn dark" href="https://jaaron101718-crypto.github.io/https-claude.ai-artifact-2Msx5Xd5GcXspEPTun86e8-historia/pizarra/" target="_blank" rel="noopener" style="margin-left:8px">Abrir la pizarra</a></div>
+      </div>
+      <div class="app-panel reveal" aria-label="Semana tipo: MD+1 recuperación, MD-4 fuerza, MD-3 resistencia, MD-2 velocidad, MD-1 activación, MD partido">
+        <span class="eyebrow">Semana tipo · carga relativa</span>
+        <div class="bars3d c3d" id="bars3d" aria-hidden="true"></div>
+        <div class="bar-legend"><span>MD+1<b>Recup.</b></span><span>MD-4<b>Fuerza</b></span><span>MD-3<b>Resist.</b></span><span>MD-2<b>Veloc.</b></span><span>MD-1<b>Activ.</b></span><span>MD<b>Partido</b></span></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= CUADERNOS ================= -->
+<div class="page" data-page="cuadernos" hidden>
+  <header class="page-head">
+    <div class="wrap"><nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a> / Cuadernos</nav>
+      <h1 class="disp">Leer el <span class="mint">juego</span></h1>
+      <p class="lead">Cuadernos de análisis y artículos para entender lo que pasa en el campo, más allá de las estadísticas.</p></div>
+  </header>
+  <section class="band paper">
+    <div class="wrap">
+      <div class="feature reveal">
+        <button class="cover" type="button" id="open-reader" aria-label="Abrir el cuaderno"><img id="cover-img" alt="Portada del cuaderno: ¿Ha cambiado Cucurella o han cambiado las relaciones que le permiten ser Cucurella?" width="1100" height="1555"></button>
+        <div>
+          <div class="meta-line">Cuaderno de análisis · 26 de octubre de 2026</div>
+          <h3>¿Ha cambiado Cucurella o han cambiado las relaciones que le permiten ser Cucurella?</h3>
+          <p class="dek">La estructura socioafectiva: esa dimensión del juego que apenas aparece en las estadísticas individuales.</p>
+          <p class="excerpt">El Clásico entre Barcelona y Real Madrid nos dejó una actuación sobresaliente de Marc Cucurella frente a Lamine Yamal. Pero por delante de él no estaba Vinícius, sino Yan Diomandé. ¿Es el mismo Cucurella cuando juega con Vinícius que cuando lo hace con Diomandé?</p>
+          <div class="tags"><span>Cucurella</span><span>Relaciones</span><span>Confianza</span><span>Juego</span></div>
+          <div class="actions"><button class="btn dark" type="button" id="open-reader-2">Leer el cuaderno · 5 páginas</button></div>
+        </div>
+      </div>
+      <div class="list-head">Más análisis</div>
+      <a class="post-card reveal" href="#cuaderno-ancelotti">
+        <img class="thumb" data-src="media/ancelotti/01.jpg" alt="" width="1000" height="563">
+        <div><span class="meta-line">18 mar 2024 · Análisis de partido</span><b>La pizarra de Ancelotti: Osasuna vs Real Madrid</b><p>4 alturas en ataque, sobrecarga de la banda izquierda, la sociedad Kroos-Brahim e intercambio de posiciones. 17 pizarras del partido.</p></div>
+        <span class="go">Leer →</span>
+      </a>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="eyebrow">Presentación</span><h2 class="disp">Del juego al entrenamiento. <span class="mint">Del entrenamiento al juego.</span></h2></div>
+      <div class="video-frame reveal"><video id="promo" controls preload="none" playsinline aria-label="Vídeo de presentación de GoalProject"></video></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= ARTÍCULO: ANCELOTTI ================= -->
+<div class="page" data-page="cuaderno-ancelotti" data-nav="cuadernos" hidden>
+  <section class="band paper">
+    <article class="wrap article">
+      <a class="back" href="#cuadernos">← Cuadernos</a>
+      <div class="kicker" style="margin-top:18px">Análisis de partido · LaLiga</div>
+      <h1>La pizarra de Ancelotti: Osasuna vs Real Madrid</h1>
+      <div class="by"><span>GoalProject</span><span>·</span><span>18 de marzo de 2024</span><span>·</span><span>4 min de lectura</span></div>
+      <figure class="art-hero"><img data-src="media/ancelotti/01.jpg" alt="Carlo Ancelotti ante el Osasuna – Real Madrid" width="1000" height="563"></figure>
+      <div class="body" data-zoom data-zoom-label="Pizarra">
+        <p class="art-lead">Análisis del conjunto blanco para dar respuesta a algunas cuestiones sobre el juego del Real Madrid.</p>
+        <div class="keys"><b>Claves del análisis</b><ul><li>4 alturas en ataque</li><li>Sobrecarga banda izquierda</li><li>Micro-sociedades: Kroos - Brahim</li><li>Intercambio de posiciones en ataque</li></ul></div>
+        <p>Comenzaremos hablando de los esquemas, dibujos, formaciones... llámenle como quieran.</p>
+        <p>En ataque, el Real Madrid presentó un 4-2-2-2 con el que buscó generar superioridades por dentro ante un Osasuna con sistema 5-3-2.</p>
+        <figure class="art-fig"><button type="button" class="zoomable" aria-label="Ampliar imagen: El 4-2-2-2 del Real Madrid en ataque."><img data-src="media/ancelotti/02.jpg" alt="El 4-2-2-2 del Real Madrid en ataque." width="1400" height="780" loading="lazy"></button><figcaption><span class="num">01</span>El 4-2-2-2 del Real Madrid en ataque.</figcaption></figure>
+        <p>Como vemos en las imágenes, el RM acumulaba muchos jugadores en la banda izquierda para juntar pases y cambiar la orientación del juego con Kroos hacia Rodrygo o Carvajal.</p>
+        <figure class="art-fig"><button type="button" class="zoomable" aria-label="Ampliar imagen: Cambio de orientación de Kroos hacia el costado derecho."><img data-src="media/ancelotti/03.jpg" alt="Cambio de orientación de Kroos hacia el costado derecho." width="1400" height="780" loading="lazy"></button><figcaption><span class="num">02</span>Cambio de orientación de Kroos hacia el costado derecho.</figcaption></figure>
+        <p>Volvamos al porqué del dibujo de los de Carletto. En lugar de recurrir a copiar el esquema rival (cosa que hacen algunos entrenadores que se enfrentan a rivales con 5 atrás), optó por meter a muchos jugadores por dentro a 4 alturas diferentes dejando los costados únicamente para los laterales (ubicados muy altos). Esto provocó las superioridades numéricas (y no solo numéricas) que vemos en las imágenes. Todo ello, unido a la sobrecarga del sector izquierdo (ver imagen posiciones medias de los jugs. del RM) hizo que el partido se le hiciera cuesta arriba a Osasuna.</p>
+        <figure class="art-fig"><button type="button" class="zoomable" aria-label="Ampliar imagen: Jugadores por dentro a 4 alturas: superioridad 4 vs 3 ante el 5-3-2."><img data-src="media/ancelotti/04.jpg" alt="Jugadores por dentro a 4 alturas: superioridad 4 vs 3 ante el 5-3-2." width="1400" height="780" loading="lazy"></button><figcaption><span class="num">03</span>Jugadores por dentro a 4 alturas: superioridad 4 vs 3 ante el 5-3-2.</figcaption></figure>
+        <p>Antes de seguir con el ataque del RM, hablemos de la defensa, ya que este fue el origen del primer gol del RM.</p>
+        <p>Esquema 4-4-2 (por momentos 4-4-1-1) con predominancia a defender en bloque medio y sin problemas a la hora de defender en bloque bajo.</p>
+        <figure class="art-fig"><button type="button" class="zoomable" aria-label="Ampliar imagen: Defensa en 4-4-2, con predominio del bloque medio."><img data-src="media/ancelotti/05.jpg" alt="Defensa en 4-4-2, con predominio del bloque medio." width="1400" height="780" loading="lazy"></button><figcaption><span class="num">04</span>Defensa en 4-4-2, con predominio del bloque medio.</figcaption></figure>
+        <p>En la siguiente imagen, podemos ver cómo llegó el primer gol del RM. Osasuna apenas tenía opciones de progresión. Herrando pasa el balón a Catena, quien ante la presión de Vinicius pierde el balón para que el delantero del RM haga el 0-1.</p>
+        <figure class="art-fig"><button type="button" class="zoomable" aria-label="Ampliar imagen: Origen del 0-1: presión de Vinícius sobre Catena."><img data-src="media/ancelotti/06.jpg" alt="Origen del 0-1: presión de Vinícius sobre Catena." width="1400" height="780" loading="lazy"></button><figcaption><span class="num">05</span>Origen del 0-1: presión de Vinícius sobre Catena.</figcaption></figure>
+        <p>A veces, bloque bajo sí, ¿por qué no? Esto permite sacar a relucir otro arma del RM: los contraataques.</p>
+        <p>Estos fueron llevados a cabo por el trío Rodrygo - Brahim (llegando desde 2ª línea) - Vinicius.</p>
+        <figure class="art-fig"><button type="button" class="zoomable" aria-label="Ampliar imagen: 4-4-2 en bloque bajo."><img data-src="media/ancelotti/07.jpg" alt="4-4-2 en bloque bajo." width="1400" height="780" loading="lazy"></button><figcaption><span class="num">06</span>4-4-2 en bloque bajo.</figcaption></figure>
+        <p>En esta otra imagen correspondiente a otro momento del partido, podemos comprobar lo que decíamos de los contraataques y sus ejecutores: el trío Rodrygo-Brahim-Vinicius.</p>
+        <figure class="art-fig"><button type="button" class="zoomable" aria-label="Ampliar imagen: Trío de contraataque: Rodrygo, Brahim y Vinícius."><img data-src="media/ancelotti/08.jpg" alt="Trío de contraataque: Rodrygo, Brahim y Vinícius." width="1400" height="780" loading="lazy"></button><figcaption><span class="num">07</span>Trío de contraataque: Rodrygo, Brahim y Vinícius.</figcaption></figure>
+        <p>Osasuna intentaba atacar con envíos aéreos, ya que el fútbol asociativo a ras de césped no es lo suyo, pero el Real Madrid no sufría, ya que en su línea defensiva contaba con jugadores muy potentes por en lo que al juego aéreo se refiere (Tchouameni, Rudiger, Mendy).</p>
+        <figure class="art-fig"><button type="button" class="zoomable" aria-label="Ampliar imagen: 3 vs 3 en balones aéreos: Tchouaméni, Rüdiger y Mendy."><img data-src="media/ancelotti/09.jpg" alt="3 vs 3 en balones aéreos: Tchouaméni, Rüdiger y Mendy." width="1400" height="780" loading="lazy"></button><figcaption><span class="num">08</span>3 vs 3 en balones aéreos: Tchouaméni, Rüdiger y Mendy.</figcaption></figure>
+        <h2>¡Hablemos de Toni Kroos!</h2>
+        <p>Hablemos de Toni Kroos! Es la brújula del Real Madrid. Para que el RM ataque con pausa, necesita encontrar al alemán, asi de simple. De lo contrario, solo puede basar su juego en correr (argumento que, pese a que a veces le sirva, no puede ser el único registro de un club de la talla del Real Madrid).</p>
+        <p>A la hora de iniciar el ataque, Kroos se ubica entre centrales (salida Lavolpiana) o se lateraliza hacia el costado izquierdo. A partir de ahí, el Real Madrid comienza a carburar, acumula pases y permite que sus jugadores se muevan con inteligencia.</p>
+        <figure class="art-fig"><button type="button" class="zoomable" aria-label="Ampliar imagen: Kroos inicia entre centrales o lateralizado a la izquierda."><img data-src="media/ancelotti/10.jpg" alt="Kroos inicia entre centrales o lateralizado a la izquierda." width="1400" height="780" loading="lazy"></button><figcaption><span class="num">09</span>Kroos inicia entre centrales o lateralizado a la izquierda.</figcaption></figure>
+        <p>En esta imagen que se expone a continuación podemos ver cómo los delanteros de Osasuna discuten sobre cómo presionar la elaboración de juego del RM ya que no llegan nunca a la presión y el alemán dirige a los blancos a su antojo.</p>
+        <figure class="art-fig"><button type="button" class="zoomable" aria-label="Ampliar imagen: Ni Moncayola ni Arnáiz pueden saltar a Kroos."><img data-src="media/ancelotti/11.jpg" alt="Ni Moncayola ni Arnáiz pueden saltar a Kroos." width="1400" height="780" loading="lazy"></button><figcaption><span class="num">10</span>Ni Moncayola ni Arnáiz pueden saltar a Kroos.</figcaption></figure>
+        <p class="pull">Brahim – Kroos: ¡el fútbol son interacciones!</p>
+        <p>En el costado izquierdo se encontraban, jugada tras jugada, dos jugadores de un talento superior.</p>
+        <p>Además, el RM sobrecargó el sector izquierdo para acumular pases y penetrar o cambiar la orientación del juego si fuese necesario.</p>
+        <figure class="art-fig"><button type="button" class="zoomable" aria-label="Ampliar imagen: Sobrecarga izquierda: Brahim y Kroos."><img data-src="media/ancelotti/12.jpg" alt="Sobrecarga izquierda: Brahim y Kroos." width="1400" height="780" loading="lazy"></button><figcaption><span class="num">11</span>Sobrecarga izquierda: Brahim y Kroos.</figcaption></figure>
+        <p>Otro aspecto a resaltar es la altura a la que jugaban los laterales del RM. Tanto Mendy, como Carvajal se ubicaban a gran altura en campo contrario. Esto servía para que, sus pares, los carrileros de Osasuna, tuvieran que seguirlos y, de esta manera, hundir a Osasuna en su propio campo.</p>
+        <figure class="art-fig"><button type="button" class="zoomable" aria-label="Ampliar imagen: Laterales a mucha altura."><img data-src="media/ancelotti/13.jpg" alt="Laterales a mucha altura." width="1400" height="780" loading="lazy"></button><figcaption><span class="num">12</span>Laterales a mucha altura.</figcaption></figure>
+        <h2>El Real Madrid vuelve a ponerse por delante</h2>
+        <p>El 1-2 a favor de los blancos vino de la sobrecarga en banda izquierda de la que hablamos. Jugada muy interesante dónde generan superioridad posicional y aclarados para acabar encontrando a Carvajal que llega de lado débil para hacer gol.</p>
+        <figure class="art-fig"><button type="button" class="zoomable" aria-label="Ampliar imagen: Sobrecarga en banda izquierda: 5 vs 5 en la zona activa."><img data-src="media/ancelotti/14.jpg" alt="Sobrecarga en banda izquierda: 5 vs 5 en la zona activa." width="1400" height="780" loading="lazy"></button><figcaption><span class="num">13</span>Sobrecarga en banda izquierda: 5 vs 5 en la zona activa.</figcaption></figure>
+        <p>En esta imagen podemos apreciar muchos detalles que se traducen en el segundo gol blanco.</p>
+        <p>Pese a existir una igualdad numérica en la zona activa, el RM genera una superioridad posicional ya que Valverde consigue un espacio desde el que sacará un centro para que anote Carvajal. Este espacio es creado por el movimiento de arrastre de Vinicius que se lleva a su par hacia el carril central.</p>
+        <figure class="art-fig"><button type="button" class="zoomable" aria-label="Ampliar imagen: El arrastre de Vinícius abre el espacio para el centro de Valverde."><img data-src="media/ancelotti/15.jpg" alt="El arrastre de Vinícius abre el espacio para el centro de Valverde." width="1400" height="780" loading="lazy"></button><figcaption><span class="num">14</span>El arrastre de Vinícius abre el espacio para el centro de Valverde.</figcaption></figure>
+        <p>Más ejemplos de cómo esta sobrecarga en el sector izquierdo, posibilitaba cambios de orientación para generar 1 vs 1 en sector derecho.</p>
+        <figure class="art-fig"><button type="button" class="zoomable" aria-label="Ampliar imagen: Cambio de orientación de Kroos a Carvajal para el 1 vs 1."><img data-src="media/ancelotti/16.jpg" alt="Cambio de orientación de Kroos a Carvajal para el 1 vs 1." width="1400" height="780" loading="lazy"></button><figcaption><span class="num">15</span>Cambio de orientación de Kroos a Carvajal para el 1 vs 1.</figcaption></figure>
+        <h2>¿La sobrecarga tan solo sirve para atacar? ¡No!</h2>
+        <p>Esta acumulación de jugadores hace que, en caso de pérdida, estén todos tan próximos que puedan realizar las presión rápidamente y volver a recuperar el balón. A continuación exponemos un ejemplo.</p>
+        <p>Si la presión tras pérdida fallase, el RM no tiene problemas, como dijimos anteriormente, de replegar a un bloque medio, e incluso si hiciera falta, a un bloque bajo (le permite usar el arma de los contraataques).</p>
+        <figure class="art-fig"><button type="button" class="zoomable" aria-label="Ampliar imagen: La acumulación en la izquierda favorece la presión tras pérdida."><img data-src="media/ancelotti/17.jpg" alt="La acumulación en la izquierda favorece la presión tras pérdida." width="1400" height="780" loading="lazy"></button><figcaption><span class="num">16</span>La acumulación en la izquierda favorece la presión tras pérdida.</figcaption></figure>
+        <h2>¡Intercambio de posiciones!</h2>
+        <p>Muchos dicen que el Real Madrid no juega a nada porque su &quot;esquema&quot; no obedece a un &quot;dibujo&quot; estático o fácil de descifrar. Entonces, al no poder reconocerlo, es más cómodo decir que no juegan a nada.</p>
+        <p>En cambio, los jugadores del Real Madrid saben intercambiar posiciones/funciones entre sí, generando un gran desorden-desconcierto en el rival mediante un &quot;desorden ordenado&quot;.</p>
+        <p>Dani Carvajal suele ser uno de los protagonistas en esos intercambios de posiciones. Pese a que su ubicación natural es la banda, no rehúye a pisar carriles interiores e incluso carril central.</p>
+        <figure class="art-fig"><button type="button" class="zoomable" aria-label="Ampliar imagen: Intercambio de posiciones: Carvajal y Valverde."><img data-src="media/ancelotti/18.jpg" alt="Intercambio de posiciones: Carvajal y Valverde." width="1400" height="780" loading="lazy"></button><figcaption><span class="num">17</span>Intercambio de posiciones: Carvajal y Valverde.</figcaption></figure>
+        <p>En definitiva, con este análisis desmontamos el mito de que el Real Madrid no juega a nada o que solo depende de sus estrellas.</p>
+        <p>Como hemos podido comprobar, hay ciertos patrones de juego que se repiten y que llevan implícito una serie de argumentos futbolísticos que están relacionados con el buen hacer dentro de un terreno de juego.</p>
+        <p>Esperamos que lo hayáis disfrutado y si es así, agradeceríamos que le dieseis difusión.</p>
+        <p>¡Hasta la próxima!</p>
+      </div>
+      <div class="actions"><a class="btn dark" href="#cuadernos">Más cuadernos</a><a class="btn ghost" style="color:var(--navy);border-color:var(--navy)" href="https://goalprojectinfo.wixsite.com/goalproject/post/la-pizarra-de-ancelotti-osasuna-vs-real-madrid" target="_blank" rel="noopener">Ver el original</a></div>
+    </article>
+  </section>
+</div>
+
+<!-- ================= CONTENIDO ================= -->
+<div class="page" data-page="contenido" hidden>
+  <header class="page-head">
+    <div class="wrap"><nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a> / Contenido</nav>
+      <h1 class="disp">Pizarras para <span class="mint">entrenadores</span></h1>
+      <p class="lead">Conceptos del juego explicados en una imagen. Los publicamos en X para más de 10.000 seguidores.</p></div>
+  </header>
+  <section class="band alt x-band">
+    <div class="wrap">
+      <div class="sec-head split reveal"><div><span class="eyebrow">Lo último en X</span><h2 class="disp" style="margin-top:16px">Saber tocar <span class="mint">la tecla</span></h2></div>
+        <p class="lead">Nuestra última publicación en @goalproject_es: la relación entre el entrenador y el futbolista.</p></div>
+      <article class="xpost reveal">
+        <header class="xp-head"><img class="logo-src" alt="" width="48" height="48"><div><b>GoalProject</b><span>@goalproject_es · 28 oct 2026</span></div><a class="xp-x" href="https://x.com/goalproject_es/status/2115526884729721255" target="_blank" rel="noopener" aria-label="Ver la publicación en X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77zm-1.08 16.17h1.7L7.4 4.74H5.58z"/></svg></a></header>
+        <div class="xp-text">
+          <p>Saber tocar la tecla no debería consistir en descubrir cómo conseguir que un futbolista haga lo que queremos, sino en comprender quién es, qué necesita, cómo relacionarnos con él y qué puede aportar al equipo.</p>
+          <p><strong>¿Y si la tecla que tenemos que tocar no es la del jugador, sino la nuestra?</strong></p>
+        </div>
+        <div class="xp-media xp-video"><video controls preload="none" playsinline data-src="media/x/tecla.mp4" data-poster="media/x/tecla.jpg" width="1280" height="720" aria-label="Vídeo de la publicación: saber tocar la tecla"></video></div>
+        <div class="actions"><a class="btn solid" href="https://x.com/goalproject_es/status/2115526884729721255" target="_blank" rel="noopener">Ver en X</a><a class="btn ghost" href="https://x.com/goalproject_es" target="_blank" rel="noopener">Seguir a @goalproject_es</a></div>
+      </article>
+      <div class="xprev reveal" data-zoom data-zoom-label="Imagen">
+        <button type="button" class="zoomable" aria-label="Ampliar la infografía Del juego al entrenamiento"><img data-src="media/x/ultimo.jpg" alt="Infografía de GoalProject: Del juego al entrenamiento. Diseñar contextos de aprendizaje desde la lógica interna del juego" width="2048" height="1169" loading="lazy"></button>
+        <div><span class="xs-k"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77zm-1.08 16.17h1.7L7.4 4.74H5.58z"/></svg> Anterior · 23 oct 2026</span><b>Del juego al entrenamiento</b><p>La cuestión no es reproducir comportamientos, sino favorecer que los futbolistas aprendan jugando.</p><a class="link-arrow" href="https://x.com/goalproject_es/status/2113639328027148797" target="_blank" rel="noopener">Ver en X <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="eyebrow">Archivo</span><h2 class="disp">Más <span class="mint">pizarras</span></h2></div>
+      <div class="flow" id="flow" role="region" aria-roledescription="carrusel" aria-label="Pizarras para entrenadores"><div class="flow-stage" id="flow-stage"></div></div>
+      <div class="flow-ctrl">
+        <button type="button" class="round" id="flow-prev" aria-label="Pizarra anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span class="flow-title" id="flow-title" aria-live="polite"></span>
+        <button type="button" class="round" id="flow-next" aria-label="Pizarra siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="topics" id="topics" role="group" aria-label="Elegir pizarra"></div>
+      <div class="actions" style="justify-content:center;margin-top:48px"><a class="btn solid" href="https://x.com/goalproject_es" target="_blank" rel="noopener">Síguenos en X · @goalproject_es</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- ================= CONTACTO ================= -->
+<div class="page" data-page="contacto" hidden>
+  <header class="page-head">
+    <div class="wrap"><nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a> / Contacto</nav>
+      <h1 class="disp">¿Te unes a <span class="mint">nuestra tribu?</span></h1>
+      <p class="lead">Cuéntanos qué necesitas: videoanálisis, una consultoría o una formación para tu club.</p></div>
+  </header>
+  <section class="band">
+    <div class="wrap contact-grid">
+      <div>
+        <div class="c-lines">
+          <div class="c-line"><span class="k">Email</span><span class="v" id="mail">goalproject.info@gmail.com</span><button class="copy" type="button" data-copy="goalproject.info@gmail.com">Copiar</button></div>
+          <div class="c-line"><span class="k">X</span><a class="v" href="https://x.com/goalproject_es" target="_blank" rel="noopener">@goalproject_es</a></div>
+          <div class="c-line"><span class="k">Dónde</span><span class="v">Málaga, España</span></div>
+        </div>
+        <form class="form" id="msg-form" novalidate>
+          <h3>Prepara tu mensaje</h3>
+          <div class="row2">
+            <div class="field"><label for="f-name">Nombre</label><input id="f-name" name="name" autocomplete="name" required></div>
+            <div class="field"><label for="f-club">Club o equipo</label><input id="f-club" name="club" autocomplete="organization"></div>
+          </div>
+          <div class="field"><label for="f-topic">Me interesa</label>
+            <select id="f-topic" name="topic"><option>Videoanálisis</option><option>Consultoría</option><option>Capacitación</option><option>Otra cosa</option></select></div>
+          <div class="field"><label for="f-msg">Mensaje</label><textarea id="f-msg" name="msg" placeholder="Categoría, nivel, qué te gustaría trabajar…" required></textarea></div>
+          <button class="btn solid" type="submit">Copiar mensaje</button>
+          <p class="ok" id="f-ok" aria-live="polite"></p>
+          <p class="note">Copiamos el texto para que lo pegues en un correo a goalproject.info@gmail.com o en un mensaje directo en X.</p>
+        </form>
+      </div>
+      <div class="ball3d c3d" id="ball3d" aria-hidden="true"><span class="drag-hint">Dale un toque</span></div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><a class="brand" href="#inicio"><img class="logo-src" alt="" width="42" height="42"><b>Goal<span>Project</span></b></a><p>Asesorar, reflexionar y compartir todo lo que se produce en este apasionante juego que es el fútbol.</p></div>
+    <div><h4>Proyecto</h4><ul><li><a href="#equipo">Equipo</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+    <div><h4>Contenido</h4><ul><li><a href="#cuadernos">Cuadernos</a></li><li><a href="#contenido">Pizarras</a></li><li><a href="https://jaaron101718-crypto.github.io/https-claude.ai-artifact-2Msx5Xd5GcXspEPTun86e8-historia/pizarra/" target="_blank" rel="noopener">Pizarra táctica</a></li><li><a href="https://jaaron101718-crypto.github.io/https-claude.ai-artifact-2Msx5Xd5GcXspEPTun86e8-historia/" target="_blank" rel="noopener">App</a></li></ul></div>
+    <div><h4>Síguenos</h4><ul><li><a href="https://x.com/goalproject_es" target="_blank" rel="noopener">X · @goalproject_es</a></li><li><a href="#contacto">Escríbenos</a></li></ul></div>
+    <div class="legal"><span>© 2026 GoalProject · Málaga</span><span>Del juego al entrenamiento, del entrenamiento al juego</span></div>
+  </div>
+</footer>
+
+<div class="reader" id="reader" hidden role="dialog" aria-modal="true" aria-label="Cuaderno de análisis">
+  <div class="bar"><span id="reader-count">Página 1 de 5</span><button type="button" id="reader-close">Cerrar</button></div>
+  <div class="stage"><img id="reader-img" alt=""></div>
+  <div class="nav"><button type="button" id="reader-prev">Anterior</button><button type="button" id="reader-next">Siguiente</button></div>
+</div>
+
+<div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+  <div class="bar"><span id="zoom-count"></span><button type="button" id="zoom-close">Cerrar</button></div>
+  <div class="stage"><img id="zoom-img" alt=""></div>
+  <p class="cap" id="zoom-cap"></p>
+  <div class="nav"><button type="button" id="zoom-prev">Anterior</button><button type="button" id="zoom-next">Siguiente</button></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
