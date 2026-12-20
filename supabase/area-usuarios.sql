@@ -1,5 +1,5 @@
 -- =====================================================================
---  GoalProject · Área de usuarios
+--  GoalProject · Área de usuarios (cuentas por rol)
 --  Pega TODO este archivo en Supabase → SQL Editor → New query → Run.
 --  Se puede ejecutar más de una vez sin romper nada.
 -- =====================================================================
@@ -13,6 +13,7 @@ create table if not exists public.clientes (
   id        uuid primary key default gen_random_uuid(),
   user_id   uuid unique references auth.users(id) on delete set null,
   usuario   text not null unique check (usuario ~ '^[a-z0-9][a-z0-9.]{2,23}$'),
+  rol       text not null default 'usuario',
   nombre    text not null,
   email     text not null,
   club      text,
@@ -21,10 +22,16 @@ create table if not exists public.clientes (
   activo    boolean not null default true,
   creado    timestamptz not null default now()
 );
+alter table public.clientes add column if not exists rol text not null default 'usuario';
+alter table public.clientes drop constraint if exists clientes_rol_check;
+alter table public.clientes add constraint clientes_rol_check
+  check (rol in ('direccion','entrenador','profesor','alumno','jugador','usuario'));
 
+-- Cada material va a UNA cuenta (cliente_id) o a TODO un rol (rol)
 create table if not exists public.items (
   id          bigint generated always as identity primary key,
-  cliente_id  uuid not null references public.clientes(id) on delete cascade,
+  cliente_id  uuid references public.clientes(id) on delete cascade,
+  rol         text,
   tipo        text not null check (tipo in ('video','pdf','enlace','nota')),
   titulo      text not null,
   descripcion text,
@@ -32,15 +39,27 @@ create table if not exists public.items (
   url         text,   -- o un enlace externo (YouTube, Vimeo, Drive…)
   creado      timestamptz not null default now()
 );
+alter table public.items alter column cliente_id drop not null;
+alter table public.items add column if not exists rol text;
+alter table public.items drop constraint if exists items_destino_check;
+alter table public.items add constraint items_destino_check
+  check (cliente_id is not null or rol in ('direccion','entrenador','profesor','alumno','jugador','usuario'));
 create index if not exists items_cliente_idx on public.items(cliente_id, creado desc);
+create index if not exists items_rol_idx on public.items(rol, creado desc);
 
--- 2) ¿Es administrador quien hace la petición? ---------------------------
+-- 2) Funciones de apoyo ---------------------------------------------------
 create or replace function public.is_admin() returns boolean
 language sql stable security definer set search_path = public as $$
   select exists (select 1 from public.admins where user_id = auth.uid());
 $$;
 
--- 3) Entrar con «usuario» en vez de email --------------------------------
+-- Ficha activa de quien hace la petición
+create or replace function public.mi_rol() returns text
+language sql stable security definer set search_path = public as $$
+  select rol from public.clientes where user_id = auth.uid() and activo limit 1;
+$$;
+
+-- Entrar con «usuario» en vez de email
 create or replace function public.email_de_usuario(u text) returns text
 language sql stable security definer set search_path = public as $$
   select email from public.clientes where usuario = lower(trim(u)) and activo limit 1;
@@ -48,7 +67,7 @@ $$;
 revoke all on function public.email_de_usuario(text) from public;
 grant execute on function public.email_de_usuario(text) to anon, authenticated;
 
--- 4) Seguridad por filas (cada cliente solo ve lo suyo) ------------------
+-- 3) Seguridad por filas (cada cuenta solo ve lo suyo y lo de su rol) ----
 alter table public.admins   enable row level security;
 alter table public.clientes enable row level security;
 alter table public.items    enable row level security;
@@ -73,9 +92,11 @@ drop policy if exists "items: ver los propios" on public.items;
 create policy "items: ver los propios" on public.items
   for select to authenticated using (
     exists (select 1 from public.clientes c
-            where c.id = items.cliente_id and c.user_id = auth.uid() and c.activo));
+            where c.id = items.cliente_id and c.user_id = auth.uid() and c.activo)
+    or (items.rol is not null and items.rol = public.mi_rol()));
 
--- 5) Almacén privado de archivos ----------------------------------------
+-- 4) Almacén privado de archivos ----------------------------------------
+--  Carpetas: «<id de la cuenta>/…» para una persona, «rol-<rol>/…» para todo un rol
 insert into storage.buckets (id, name, public)
 values ('clientes', 'clientes', false)
 on conflict (id) do nothing;
@@ -90,13 +111,15 @@ drop policy if exists "archivos: el cliente ve los suyos" on storage.objects;
 create policy "archivos: el cliente ve los suyos" on storage.objects
   for select to authenticated using (
     bucket_id = 'clientes'
-    and (storage.foldername(name))[1] in (
-      select c.id::text from public.clientes c where c.user_id = auth.uid() and c.activo));
+    and (
+      (storage.foldername(name))[1] in (
+        select c.id::text from public.clientes c where c.user_id = auth.uid() and c.activo)
+      or (storage.foldername(name))[1] = 'rol-' || public.mi_rol()));
 
--- 6) Administradores ------------------------------------------------------
--- Primero crea vuestras cuentas en Authentication → Users → Add user
--- (email + contraseña, marcando «Auto Confirm User»). Después cambia los
--- emails de abajo por los vuestros y ejecuta solo estas líneas:
+-- 5) Administradores (GoalProject) ---------------------------------------
+-- Crea vuestras cuentas en Authentication → Users → Add user (email +
+-- contraseña, marcando «Auto Confirm User»). Cambia el email de abajo por
+-- los vuestros y ejecuta solo estas líneas:
 --
 -- insert into public.admins (user_id)
 -- select id from auth.users

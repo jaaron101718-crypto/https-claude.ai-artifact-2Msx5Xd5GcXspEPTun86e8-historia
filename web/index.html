@@ -987,7 +987,8 @@ footer .legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-con
 .ar-who { display: flex; gap: 16px; align-items: center; min-width: 0; }
 .ar-who h2 { font-size: clamp(26px, 3.4vw, 38px); font-weight: 800; line-height: 1.1; overflow-wrap: anywhere; }
 .ar-sub { color: var(--dim); margin-top: 4px; overflow-wrap: anywhere; }
-.ar-av { width: 58px; height: 58px; flex: none; border-radius: 50%; display: grid; place-items: center; font: 400 22px var(--f-display); letter-spacing: .04em; color: var(--navy); background: linear-gradient(135deg, var(--mint), #7dffc4); }
+.ar-av { width: 58px; height: 58px; flex: none; border-radius: 50%; display: grid; place-items: center; font: 400 22px var(--f-display); letter-spacing: .04em; color: var(--navy); background: linear-gradient(135deg, var(--rc, var(--mint)), color-mix(in srgb, var(--rc, var(--mint)) 55%, #fff)); }
+.ar-av .ar-ico { width: 26px; height: 26px; }
 .ar-av.ar-adm { background: var(--ink); }
 .ar-note { display: flex; gap: 14px; padding: 18px 20px; border-radius: 16px; background: rgba(2,255,141,.08); border: 1px solid rgba(2,255,141,.3); margin-bottom: 24px; }
 .ar-note .ar-ico { color: var(--mint); margin-top: 2px; }
@@ -1063,11 +1064,52 @@ footer .legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-con
   .ar-top > .ar-row { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { #ar-root.ar-in > * { animation: none; } .ar-spin { animation-duration: 2s; } .ar-tab, .ar-seg, .ar-user, .ar-play .ar-ico { transition: none; } }
+.ar-rol { display: inline-flex; gap: 6px; align-items: center; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--rc); padding: 4px 10px 4px 8px; border-radius: 999px; background: color-mix(in srgb, var(--rc) 12%, transparent); border: 1px solid color-mix(in srgb, var(--rc) 40%, transparent); margin-bottom: 6px; flex: none; }
+.ar-rol .ar-ico { width: 14px; height: 14px; }
+.ar-pp { margin: -10px 0 22px; }
+.ar-pp b { color: var(--mint); }
+.ar-roles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.ar-rtile { display: flex; gap: 12px; align-items: flex-start; text-align: left; padding: 14px; border-radius: 16px; background: rgba(0,0,63,.5); border: 1px solid var(--line-2); color: var(--ink); font: inherit; min-width: 0; position: relative; }
+button.ar-rtile { cursor: pointer; transition: border-color 150ms ease, transform 160ms var(--ease-out); }
+button.ar-rtile:active { transform: scale(.98); }
+.ar-ri { width: 42px; height: 42px; flex: none; border-radius: 12px; display: grid; place-items: center; color: var(--rc); background: color-mix(in srgb, var(--rc) 14%, transparent); }
+.ar-ri .ar-ico { width: 22px; height: 22px; }
+.ar-rt { display: grid; gap: 3px; min-width: 0; }
+.ar-rt b { font-size: 16px; }
+.ar-rt > span { color: var(--dim); font-size: 13.5px; line-height: 1.4; }
+.ar-try { position: absolute; top: 12px; right: 12px; font-size: 11.5px; font-weight: 800; color: var(--navy); background: var(--mint); border-radius: 999px; padding: 3px 9px; }
+button.ar-rtile .ar-rt { padding-right: 52px; }
+.ar-hello { padding: 26px; border-radius: 22px; margin-bottom: 24px; border: 1px solid color-mix(in srgb, var(--rc) 30%, transparent); background: radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--rc) 16%, transparent), transparent 60%), var(--deep); }
+.ar-hello .ar-top { margin-bottom: 14px; }
+.ar-intro { color: var(--dim); line-height: 1.5; max-width: 640px; }
+.ar-qlinks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.ar-qlink { display: inline-flex; gap: 8px; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--rc) 45%, transparent); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 14.5px; transition: background-color 150ms ease; }
+.ar-qlink span { color: var(--rc); }
+.ar-para { justify-self: start; font-size: 12.5px; font-weight: 700; color: var(--dim); background: rgba(183,189,223,.1); border-radius: 999px; padding: 3px 10px; }
+.ar-demo { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 12px 18px; border-radius: 14px; background: rgba(255,209,102,.07); border: 1px solid rgba(255,209,102,.35); margin-bottom: 26px; }
+.ar-demo > .ar-ico { color: #ffd166; }
+.ar-demo p { flex: 1 1 300px; color: var(--dim); font-size: 14.5px; line-height: 1.45; }
+.ar-demo p b { color: #ffd166; }
+.ar-demo .ar-link { color: #ffd166; text-decoration-color: rgba(255,209,102,.4); padding: 0; }
+.ar-rolcard { display: flex; gap: 14px; align-items: center; width: 100%; text-align: left; padding: 16px; margin-bottom: 18px; border-radius: 16px; border: 1px dashed color-mix(in srgb, var(--rc) 55%, transparent); background: color-mix(in srgb, var(--rc) 6%, var(--deep)); color: var(--ink); font: inherit; cursor: pointer; transition: transform 160ms var(--ease-out); }
+.ar-rolcard:active { transform: scale(.99); }
+.ar-arrow { margin-left: auto; font-size: 24px; color: var(--rc); }
+.ar-rolpick { border: 0; padding: 0; margin: 0; min-width: 0; }
+.ar-rolpick legend { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; padding: 0; }
+.ar-segs6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+label.ar-seg { position: relative; }
+.ar-seg input { position: absolute; opacity: 0; pointer-events: none; }
+label.ar-seg:has(input:checked) { border-color: var(--rc); color: var(--rc); background: color-mix(in srgb, var(--rc) 10%, transparent); }
+label.ar-seg:has(input:focus-visible) { outline: 2px solid var(--mint); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { button.ar-rtile:hover { border-color: var(--rc); } .ar-qlink:hover { background: color-mix(in srgb, var(--rc) 10%, transparent); } }
+@media (max-width: 960px) { .ar-split .ar-login { order: -1; } }
+@media (max-width: 560px) { .ar-rt > span { display: none; } .ar-rtile { align-items: center; padding: 12px; } button.ar-rtile .ar-rt { padding-right: 0; } .ar-try { position: static; margin-left: auto; } .ar-user .ar-rol { display: none; } .ar-hello { padding: 20px; } }
+@media (prefers-reduced-motion: reduce) { button.ar-rtile, .ar-rolcard, .ar-qlink { transition: none; } }
 </style>
   <header class="page-head">
     <div class="wrap"><nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a> / Área de usuarios</nav>
       <h1 class="disp">Área de <span class="mint">usuarios</span></h1>
-      <p class="lead">Tu espacio privado con GoalProject: videoanálisis, informes y todo lo que preparamos para tu equipo.</p></div>
+      <p class="lead">Cuentas para dirección, entrenadores, profesores, alumnos y jugadores: cada uno entra con su usuario y ve su material.</p></div>
   </header>
   <section class="band">
     <div class="wrap" id="ar-root" aria-live="polite"></div>
