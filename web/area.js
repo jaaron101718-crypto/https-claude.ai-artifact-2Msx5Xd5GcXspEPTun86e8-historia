@@ -121,17 +121,14 @@
   }
 
   // ---------- Acceso ----------
-  function roleTiles() {
-    const t = k => `<div class="ar-rtile"><span class="ar-ri" style="--rc:${R(k).c}">${ico(R(k).icon)}</span><span class="ar-rt"><b>${R(k).one}</b><span>${esc(R(k).intro)}</span></span></div>`;
-    const demo = DEMO ? `<div class="ar-demoacc"><b>Cuentas de prueba</b><p>Escríbelas en el acceso. Todas tienen la contraseña <code>${DEMO_PASS}</code>.</p>
-      <dl>${[['goalproject', 'Administración (GoalProject)'], ...ROL_KEYS.map(k => [k, R(k).one])].map(([u, l]) => `<div><dt>${esc(l)}</dt><dd>${esc(u)}</dd></div>`).join('')}</dl></div>` : '';
-    return `<div class="ar-pitch"><p class="kicker">Un acceso para cada perfil</p><h2 class="disp">Tu cuenta, <span class="mint">tu material</span></h2>
-      <p class="ar-p ar-pp">Entras con tu usuario y tu contraseña. El tipo de cuenta lo asigna GoalProject al crearla, y con él el área te enseña tu material.</p>
-      <div class="ar-roles">${ROL_KEYS.map(t).join('')}</div>${demo}</div>`;
+  function demoAccounts() {
+    if (!DEMO) return '';
+    return `<div class="ar-demoacc"><b>Cuentas de prueba</b><p>Todas tienen la contraseña <code>${DEMO_PASS}</code>.</p>
+      <dl>${[['goalproject', 'Administración'], ...ROL_KEYS.map(k => [k, R(k).one])].map(([u, l]) => `<div><dt>${esc(l)}</dt><dd>${esc(u)}</dd></div>`).join('')}</dl></div>`;
   }
 
   function renderLogin() {
-    show(`<div class="ar-split">${roleTiles()}<form class="ar-card ar-login" id="ar-login" novalidate>
+    show(`<div class="ar-solo"><form class="ar-card ar-login" id="ar-login" novalidate>
       <span class="ar-badge">${ico(P.lock)}</span>
       <h2>Entra en tu área</h2><p class="ar-p">Usa el usuario y la contraseña que te ha dado GoalProject.</p>
       <div class="field"><label for="ar-u">Usuario o email</label><input id="ar-u" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></div>
@@ -140,7 +137,7 @@
       <p class="ar-msg" role="alert"></p>
       <button type="button" class="ar-link" id="ar-forgot">¿Has olvidado la contraseña?</button>
       <p class="ar-foot">¿Aún no tienes acceso? <a href="#contacto">Escríbenos</a></p>
-    </form></div>`);
+    </form>${demoAccounts()}</div>`);
     eye();
     const f = $('#ar-login');
     f.onsubmit = async e => {

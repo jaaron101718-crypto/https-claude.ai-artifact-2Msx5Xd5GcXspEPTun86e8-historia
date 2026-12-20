@@ -1061,6 +1061,7 @@ footer .legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-con
   .ar-top > .ar-row { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { #ar-root.ar-in > * { animation: none; } .ar-spin { animation-duration: 2s; } .ar-tab, .ar-seg, .ar-user, .ar-play .ar-ico { transition: none; } }
+.ar-solo { max-width: 480px; margin: 0 auto; display: grid; gap: 18px; }
 .ar-demoacc { margin-top: 18px; padding: 16px 18px; border-radius: 16px; border: 1px dashed rgba(255,209,102,.45); background: rgba(255,209,102,.05); }
 .ar-demoacc > b { color: #ffd166; font-size: 15px; }
 .ar-demoacc p { color: var(--dim); font-size: 14px; margin: 4px 0 10px; }
@@ -1115,7 +1116,7 @@ label.ar-seg:has(input:focus-visible) { outline: 2px solid var(--mint); outline-
   <header class="page-head">
     <div class="wrap"><nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a> / Área de usuarios</nav>
       <h1 class="disp">Área de <span class="mint">usuarios</span></h1>
-      <p class="lead">Cuentas para dirección, entrenadores, profesores, alumnos y jugadores: cada uno entra con su usuario y ve su material.</p></div>
+      <p class="lead">Entra con el usuario y la contraseña que te ha dado GoalProject y encontrarás todo tu material.</p></div>
   </header>
   <section class="band">
     <div class="wrap" id="ar-root" aria-live="polite"></div>
@@ -1182,8 +1183,8 @@ label.ar-seg:has(input:focus-visible) { outline: 2px solid var(--mint); outline-
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="app.js?v=7"></script>
-<script src="area-config.js?v=7"></script>
-<script src="area.js?v=7"></script>
+<script src="app.js?v=8"></script>
+<script src="area-config.js?v=8"></script>
+<script src="area.js?v=8"></script>
 </body>
 </html>
