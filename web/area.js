@@ -228,8 +228,10 @@
     if (a.data) return listAdmin();
     const c = await sb.from('clientes').select('*').eq('user_id', user.id).maybeSingle();
     if (!c.data) {
-      show(`<div class="ar-card ar-narrow"><h2>Tu acceso no está activo</h2><p class="ar-p">Tu cuenta existe, pero ahora mismo está en pausa. Escríbenos y lo revisamos.</p>
-        <div class="ar-row"><a class="btn solid" href="#contacto">Contactar</a><button class="btn ghost" type="button" id="ar-out">Salir</button></div></div>`);
+      show(`<div class="ar-card ar-narrow"><h2>Esta cuenta no tiene área asignada</h2>
+        <p class="ar-p">Has entrado como <b>${esc(user.email || '')}</b>, pero esta cuenta no es de administración ni tiene una ficha activa (Dirección, Entrenador, Profesor…).</p>
+        <p class="ar-hint">Si eres de GoalProject, falta añadir este email a la lista de administradores en Supabase. Si eres cliente, puede que tu acceso esté en pausa: escríbenos y lo revisamos.</p>
+        <div class="ar-row"><button class="btn solid" type="button" id="ar-out">Salir</button><a class="btn ghost" href="#contacto">Contactar</a></div></div>`);
       $('#ar-out').onclick = salir; return;
     }
     cliente = c.data; filtro = 'todo';
