@@ -1,0 +1,104 @@
+-- =====================================================================
+--  GoalProject · Área de usuarios
+--  Pega TODO este archivo en Supabase → SQL Editor → New query → Run.
+--  Se puede ejecutar más de una vez sin romper nada.
+-- =====================================================================
+
+-- 1) Tablas --------------------------------------------------------------
+create table if not exists public.admins (
+  user_id uuid primary key references auth.users(id) on delete cascade
+);
+
+create table if not exists public.clientes (
+  id        uuid primary key default gen_random_uuid(),
+  user_id   uuid unique references auth.users(id) on delete set null,
+  usuario   text not null unique check (usuario ~ '^[a-z0-9][a-z0-9.]{2,23}$'),
+  nombre    text not null,
+  email     text not null,
+  club      text,
+  servicio  text,
+  mensaje   text,
+  activo    boolean not null default true,
+  creado    timestamptz not null default now()
+);
+
+create table if not exists public.items (
+  id          bigint generated always as identity primary key,
+  cliente_id  uuid not null references public.clientes(id) on delete cascade,
+  tipo        text not null check (tipo in ('video','pdf','enlace','nota')),
+  titulo      text not null,
+  descripcion text,
+  ruta        text,   -- archivo dentro del almacén «clientes»
+  url         text,   -- o un enlace externo (YouTube, Vimeo, Drive…)
+  creado      timestamptz not null default now()
+);
+create index if not exists items_cliente_idx on public.items(cliente_id, creado desc);
+
+-- 2) ¿Es administrador quien hace la petición? ---------------------------
+create or replace function public.is_admin() returns boolean
+language sql stable security definer set search_path = public as $$
+  select exists (select 1 from public.admins where user_id = auth.uid());
+$$;
+
+-- 3) Entrar con «usuario» en vez de email --------------------------------
+create or replace function public.email_de_usuario(u text) returns text
+language sql stable security definer set search_path = public as $$
+  select email from public.clientes where usuario = lower(trim(u)) and activo limit 1;
+$$;
+revoke all on function public.email_de_usuario(text) from public;
+grant execute on function public.email_de_usuario(text) to anon, authenticated;
+
+-- 4) Seguridad por filas (cada cliente solo ve lo suyo) ------------------
+alter table public.admins   enable row level security;
+alter table public.clientes enable row level security;
+alter table public.items    enable row level security;
+
+drop policy if exists "admins: ver la propia fila" on public.admins;
+create policy "admins: ver la propia fila" on public.admins
+  for select to authenticated using (user_id = auth.uid());
+
+drop policy if exists "clientes: admin todo" on public.clientes;
+create policy "clientes: admin todo" on public.clientes
+  for all to authenticated using (public.is_admin()) with check (public.is_admin());
+
+drop policy if exists "clientes: ver la propia ficha" on public.clientes;
+create policy "clientes: ver la propia ficha" on public.clientes
+  for select to authenticated using (user_id = auth.uid() and activo);
+
+drop policy if exists "items: admin todo" on public.items;
+create policy "items: admin todo" on public.items
+  for all to authenticated using (public.is_admin()) with check (public.is_admin());
+
+drop policy if exists "items: ver los propios" on public.items;
+create policy "items: ver los propios" on public.items
+  for select to authenticated using (
+    exists (select 1 from public.clientes c
+            where c.id = items.cliente_id and c.user_id = auth.uid() and c.activo));
+
+-- 5) Almacén privado de archivos ----------------------------------------
+insert into storage.buckets (id, name, public)
+values ('clientes', 'clientes', false)
+on conflict (id) do nothing;
+
+drop policy if exists "archivos: admin todo" on storage.objects;
+create policy "archivos: admin todo" on storage.objects
+  for all to authenticated
+  using (bucket_id = 'clientes' and public.is_admin())
+  with check (bucket_id = 'clientes' and public.is_admin());
+
+drop policy if exists "archivos: el cliente ve los suyos" on storage.objects;
+create policy "archivos: el cliente ve los suyos" on storage.objects
+  for select to authenticated using (
+    bucket_id = 'clientes'
+    and (storage.foldername(name))[1] in (
+      select c.id::text from public.clientes c where c.user_id = auth.uid() and c.activo));
+
+-- 6) Administradores ------------------------------------------------------
+-- Primero crea vuestras cuentas en Authentication → Users → Add user
+-- (email + contraseña, marcando «Auto Confirm User»). Después cambia los
+-- emails de abajo por los vuestros y ejecuta solo estas líneas:
+--
+-- insert into public.admins (user_id)
+-- select id from auth.users
+-- where email in ('goalproject.info@gmail.com')
+-- on conflict do nothing;

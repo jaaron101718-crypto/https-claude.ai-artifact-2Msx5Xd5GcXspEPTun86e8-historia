@@ -527,6 +527,7 @@ footer .legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-con
       <a href="#servicios" data-route="servicios">Servicios</a>
       <a href="#cuadernos" data-route="cuadernos">Cuadernos</a>
       <a href="#contenido" data-route="contenido">Contenido</a>
+      <a href="#area" data-route="area" class="nav-area">Área de usuarios</a>
       <a class="btn solid" href="#contacto" data-route="contacto">Contacto</a>
     </nav>
   </div>
@@ -941,6 +942,138 @@ footer .legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-con
   </section>
 </div>
 
+<!-- ================= ÁREA DE USUARIOS ================= -->
+<div class="page" data-page="area" hidden>
+<style>
+#ar-root [hidden] { display: none !important; }
+#ar-root.ar-in > * { animation: arIn 260ms var(--ease-out) both; }
+@keyframes arIn { from { opacity: 0; transform: translateY(8px); } }
+.ar-ico { width: 20px; height: 20px; flex: none; }
+.ar-split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
+.ar-pitch h2 { font-size: clamp(36px, 4.6vw, 60px); margin: 10px 0 30px; }
+.ar-feats { list-style: none; display: grid; gap: 14px; padding: 0; margin: 0; }
+.ar-feats li { display: flex; gap: 16px; align-items: flex-start; padding: 16px 18px; border-radius: 16px; background: rgba(0,0,63,.5); border: 1px solid var(--line-2); }
+.ar-feats .ar-ico { width: 40px; height: 40px; padding: 9px; border-radius: 12px; background: rgba(2,255,141,.12); color: var(--mint); }
+.ar-feats b { display: block; font-size: 17px; margin-bottom: 2px; }
+.ar-feats span { color: var(--dim); font-size: 15px; line-height: 1.45; }
+.ar-card { display: grid; gap: 16px; padding: 32px; border-radius: 22px; background: var(--deep); border: 1px solid var(--line-2); box-shadow: 0 30px 80px -40px rgba(0,0,0,.8); min-width: 0; align-content: start; }
+.ar-card h2 { font-size: 28px; font-weight: 800; }
+.ar-card h3 { font-size: 20px; font-weight: 800; }
+.ar-narrow { max-width: 460px; margin: 0 auto; width: 100%; }
+.ar-mid { max-width: 680px; margin: 0 auto; width: 100%; }
+.ar-p { color: var(--dim); line-height: 1.5; margin: -6px 0 4px; }
+.ar-badge { width: 54px; height: 54px; border-radius: 16px; display: grid; place-items: center; background: rgba(2,255,141,.12); color: var(--mint); }
+.ar-badge .ar-ico { width: 28px; height: 28px; }
+.ar-badge.ok { background: var(--mint); color: var(--navy); }
+.ar-wide { width: 100%; }
+.ar-sm { min-height: 44px; padding: 8px 18px; font-size: 15px; }
+.ar-pass { position: relative; }
+.ar-pass input { padding-right: 92px; }
+.ar-eye { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); min-height: 40px; min-width: 76px; border: 0; border-radius: 9px; background: rgba(183,189,223,.1); color: var(--ink); font: 700 13px var(--f-body); cursor: pointer; }
+.ar-msg { min-height: 1.3em; font-weight: 700; color: var(--mint); font-size: 15px; line-height: 1.4; }
+.ar-msg:empty { min-height: 0; margin-top: -10px; }
+.ar-msg.bad { color: #ff9aa6; }
+.ar-link { background: none; border: 0; padding: 10px 0; min-height: 44px; font: 700 15px var(--f-body); color: var(--mint); cursor: pointer; text-align: left; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(2,255,141,.4); justify-self: start; }
+.ar-link.ar-del { color: #ff9aa6; text-decoration-color: rgba(255,154,166,.4); }
+.ar-foot { color: var(--faint); font-size: 15px; border-top: 1px solid var(--line-2); padding-top: 16px; }
+.ar-foot a { color: var(--mint); font-weight: 700; }
+.ar-hint { color: var(--faint); font-size: 14px; line-height: 1.45; }
+.ar-center { text-align: center; margin-top: 10px; }
+.ar-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ar-load { display: flex; gap: 12px; align-items: center; justify-content: center; padding: 80px 0; color: var(--dim); font-weight: 700; }
+.ar-spin { width: 22px; height: 22px; border-radius: 50%; border: 3px solid rgba(2,255,141,.2); border-top-color: var(--mint); animation: arSpin 800ms linear infinite; }
+@keyframes arSpin { to { transform: rotate(360deg); } }
+.ar-top { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between; margin-bottom: 26px; }
+.ar-who { display: flex; gap: 16px; align-items: center; min-width: 0; }
+.ar-who h2 { font-size: clamp(26px, 3.4vw, 38px); font-weight: 800; line-height: 1.1; overflow-wrap: anywhere; }
+.ar-sub { color: var(--dim); margin-top: 4px; overflow-wrap: anywhere; }
+.ar-av { width: 58px; height: 58px; flex: none; border-radius: 50%; display: grid; place-items: center; font: 400 22px var(--f-display); letter-spacing: .04em; color: var(--navy); background: linear-gradient(135deg, var(--mint), #7dffc4); }
+.ar-av.ar-adm { background: var(--ink); }
+.ar-note { display: flex; gap: 14px; padding: 18px 20px; border-radius: 16px; background: rgba(2,255,141,.08); border: 1px solid rgba(2,255,141,.3); margin-bottom: 24px; }
+.ar-note .ar-ico { color: var(--mint); margin-top: 2px; }
+.ar-note p { color: var(--ink); margin-top: 4px; line-height: 1.5; white-space: pre-wrap; }
+.ar-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 20px; scrollbar-width: none; }
+.ar-tab { flex: none; min-height: 44px; display: inline-flex; gap: 8px; align-items: center; padding: 8px 16px; border-radius: 999px; font: 700 14.5px var(--f-body); color: var(--ink); background: transparent; border: 1px solid var(--line-2); cursor: pointer; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease; }
+.ar-tab span { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: rgba(183,189,223,.12); }
+.ar-tab[aria-selected="true"] { background: var(--mint); color: var(--navy); border-color: var(--mint); }
+.ar-tab[aria-selected="true"] span { background: rgba(0,0,106,.15); }
+.ar-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+.ar-g2 { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.ar-item { border-radius: 18px; background: var(--deep); border: 1px solid var(--line-2); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.ar-media { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; background: #000; }
+.ar-play { display: grid; place-items: center; cursor: pointer; color: var(--navy); background: radial-gradient(circle at 50% 50%, #0b0b8c, var(--night)); }
+.ar-play .ar-ico { width: 64px; height: 64px; padding: 16px 14px 16px 18px; border-radius: 50%; background: var(--mint); fill: currentColor; stroke: none; transition: transform 160ms var(--ease-out); }
+.ar-play:active .ar-ico { transform: scale(.94); }
+.ar-ib { padding: 18px 20px 20px; display: grid; gap: 8px; }
+.ar-ib h3 { font-size: 18px; font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+.ar-meta { display: flex; gap: 8px; align-items: center; font-size: 12.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--mint); }
+.ar-meta .ar-ico { width: 16px; height: 16px; }
+.ar-desc { color: var(--dim); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ar-item[data-t="nota"] .ar-desc { color: var(--ink); }
+.ar-ib .ar-row { margin-top: 6px; }
+.ar-empty { grid-column: 1 / -1; display: grid; gap: 6px; justify-items: center; text-align: center; padding: 56px 20px; border: 1px dashed var(--line-2); border-radius: 18px; color: var(--dim); }
+.ar-empty .ar-ico { width: 40px; height: 40px; color: var(--mint); margin-bottom: 6px; }
+.ar-empty b { color: var(--ink); font-size: 18px; }
+.ar-tools { display: flex; gap: 16px; align-items: end; justify-content: space-between; flex-wrap: wrap; margin-bottom: 16px; }
+.ar-tools .field { flex: 1 1 280px; max-width: 420px; }
+.ar-count { color: var(--faint); font-weight: 700; padding-bottom: 12px; }
+.ar-list { display: grid; gap: 10px; }
+.ar-user { display: flex; gap: 14px; align-items: center; width: 100%; text-align: left; padding: 12px 16px; min-height: 76px; border-radius: 16px; background: var(--deep); border: 1px solid var(--line-2); color: var(--ink); font: inherit; cursor: pointer; transition: border-color 150ms ease, transform 160ms var(--ease-out); }
+.ar-user:active { transform: scale(.99); }
+.ar-user .ar-av { width: 46px; height: 46px; font-size: 18px; }
+.ar-uinfo { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.ar-uinfo b { font-size: 17px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ar-uinfo span { color: var(--dim); font-size: 14.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ar-tag { font-size: 13px; font-weight: 700; color: var(--dim); }
+.ar-state { font-size: 12.5px; font-weight: 800; padding: 6px 11px; border-radius: 999px; color: #ffc9cf; background: rgba(255,122,138,.12); border: 1px solid rgba(255,122,138,.3); flex: none; }
+.ar-state.on { color: var(--mint); background: rgba(2,255,141,.08); border-color: rgba(2,255,141,.35); }
+.ar-backlink { margin-bottom: 10px; text-decoration: none; }
+.ar-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.ar-cred { display: grid; gap: 0; border-radius: 14px; border: 1px solid var(--line-2); background: var(--night); }
+.ar-cred div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 10px; padding: 13px 16px; }
+.ar-cred div + div { border-top: 1px solid var(--line-2); }
+.ar-cred dt { font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); padding-top: 3px; }
+.ar-cred dd { margin: 0; font: 700 16px ui-monospace, "SF Mono", Menlo, monospace; overflow-wrap: anywhere; user-select: all; }
+.ar-cols { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px; align-items: start; }
+.ar-colmain { display: grid; gap: 22px; min-width: 0; }
+.ar-side { position: sticky; top: calc(var(--head-h) + 20px); padding: 26px; }
+.ar-h3 { font-size: 20px; font-weight: 800; display: flex; gap: 10px; align-items: center; }
+.ar-h3 span { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: rgba(183,189,223,.12); }
+.ar-segs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.ar-seg { min-height: 64px; display: grid; justify-items: center; align-content: center; gap: 5px; padding: 8px 4px; border-radius: 14px; border: 1px solid var(--line-2); background: var(--night); color: var(--dim); font: 700 13px var(--f-body); cursor: pointer; transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease; }
+.ar-seg[aria-checked="true"] { border-color: var(--mint); color: var(--mint); background: rgba(2,255,141,.08); }
+.ar-check { display: flex; gap: 12px; align-items: center; min-height: 44px; font-weight: 700; cursor: pointer; }
+.ar-check input { width: 22px; height: 22px; accent-color: var(--mint); }
+.ar-sep { height: 1px; background: var(--line-2); margin: 4px 0 -6px; }
+.ar-card input[type=file] { padding: 10px; font-size: 15px; }
+@media (hover: hover) and (pointer: fine) {
+  .ar-user:hover { border-color: rgba(2,255,141,.5); }
+  .ar-tab:hover:not([aria-selected="true"]), .ar-seg:hover:not([aria-checked="true"]) { border-color: var(--mint); }
+  .ar-play:hover .ar-ico { transform: scale(1.06); }
+  .ar-eye:hover { background: rgba(183,189,223,.18); }
+}
+@media (max-width: 960px) { .ar-cols { grid-template-columns: 1fr; } .ar-side { position: static; } .ar-split { grid-template-columns: 1fr; gap: 36px; } .ar-pitch h2 { margin-bottom: 20px; } }
+@media (max-width: 560px) {
+  .ar-card { padding: 22px; border-radius: 18px; }
+  .ar-2 { grid-template-columns: 1fr; }
+  .ar-tag { display: none; }
+  .ar-segs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ar-cred div { grid-template-columns: 1fr; gap: 2px; }
+  .ar-feats li { padding: 14px; }
+  .ar-top > .ar-row { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { #ar-root.ar-in > * { animation: none; } .ar-spin { animation-duration: 2s; } .ar-tab, .ar-seg, .ar-user, .ar-play .ar-ico { transition: none; } }
+</style>
+  <header class="page-head">
+    <div class="wrap"><nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a> / Área de usuarios</nav>
+      <h1 class="disp">Área de <span class="mint">usuarios</span></h1>
+      <p class="lead">Tu espacio privado con GoalProject: videoanálisis, informes y todo lo que preparamos para tu equipo.</p></div>
+  </header>
+  <section class="band">
+    <div class="wrap" id="ar-root" aria-live="polite"></div>
+  </section>
+</div>
+
 <!-- ================= CONTACTO ================= -->
 <div class="page" data-page="contacto" hidden>
   <header class="page-head">
@@ -980,7 +1113,7 @@ footer .legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-con
 <footer>
   <div class="wrap">
     <div><a class="brand" href="#inicio"><img class="logo-src" alt="" width="42" height="42"><b>Goal<span>Project</span></b></a><p>Asesorar, reflexionar y compartir todo lo que se produce en este apasionante juego que es el fútbol.</p></div>
-    <div><h4>Proyecto</h4><ul><li><a href="#equipo">Equipo</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#contacto">Contacto</a></li></ul></div>
+    <div><h4>Proyecto</h4><ul><li><a href="#equipo">Equipo</a></li><li><a href="#servicios">Servicios</a></li><li><a href="#contacto">Contacto</a></li><li><a href="#area">Área de usuarios</a></li></ul></div>
     <div><h4>Contenido</h4><ul><li><a href="#cuadernos">Cuadernos</a></li><li><a href="#contenido">Pizarras</a></li><li><a href="https://jaaron101718-crypto.github.io/https-claude.ai-artifact-2Msx5Xd5GcXspEPTun86e8-historia/pizarra/" target="_blank" rel="noopener">Pizarra táctica</a></li><li><a href="https://jaaron101718-crypto.github.io/https-claude.ai-artifact-2Msx5Xd5GcXspEPTun86e8-historia/" target="_blank" rel="noopener">App</a></li></ul></div>
     <div><h4>Síguenos</h4><ul><li><a href="https://x.com/goalproject_es" target="_blank" rel="noopener">X · @goalproject_es</a></li><li><a href="#contacto">Escríbenos</a></li></ul></div>
     <div class="legal"><span>© 2026 GoalProject · Málaga</span><span>Del juego al entrenamiento, del entrenamiento al juego</span></div>
@@ -1002,5 +1135,7 @@ footer .legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-con
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="app.js"></script>
+<script src="area-config.js"></script>
+<script src="area.js"></script>
 </body>
 </html>
