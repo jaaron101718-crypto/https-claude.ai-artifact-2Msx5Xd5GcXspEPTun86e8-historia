@@ -10,6 +10,9 @@
   const MAX_MB = 50;
   const BASE = 'https://jaaron101718-crypto.github.io/https-claude.ai-artifact-2Msx5Xd5GcXspEPTun86e8-historia/';
   const DEMO_PASS = 'goal2026';
+  // Cuentas sin email: dirección interna con el «+» de vuestro propio correo (la persona nunca la ve)
+  const INTERNO = u => `goalproject.info+${u}@gmail.com`;
+  const esInterno = e => /^goalproject\.info\+.*@gmail\.com$/i.test(e || '');
 
   const P = {
     video: '<path d="M4 6h11a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm12 4 5-3v10l-5-3"/>',
@@ -356,11 +359,11 @@
       <div class="ar-2"><div class="field"><label for="n-nom">Nombre y apellidos</label><input id="n-nom" required autocomplete="off"></div>
       <div class="field"><label for="n-club">Club, equipo o curso</label><input id="n-club" autocomplete="off"></div></div>
       <div class="ar-2"><div class="field"><label for="n-user">Usuario</label><input id="n-user" required autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off"></div>
-      <div class="field"><label for="n-mail">Email</label><input id="n-mail" type="email" required autocapitalize="none" autocomplete="off"></div></div>
+      <div class="field"><label for="n-mail">Email <span class="ar-opt">(opcional)</span></label><input id="n-mail" type="email" autocapitalize="none" autocomplete="off" placeholder="No hace falta"></div></div>
       <div class="ar-2"><div class="field"><label for="n-serv">Servicio</label><select id="n-serv">${opts}</select></div>
       <div class="field"><label for="n-pass">Contraseña</label><div class="ar-pass"><input id="n-pass" value="${genPass()}" autocomplete="off" spellcheck="false"><button type="button" class="ar-eye" id="n-gen" aria-label="Generar otra contraseña">Otra</button></div></div></div>
       <button class="btn solid ar-wide" type="submit">Crear la cuenta</button><p class="ar-msg" role="alert"></p>
-      <p class="ar-hint">Entra con el usuario. El email sirve para que pueda recuperar la contraseña si la olvida.</p></form>`);
+      <p class="ar-hint">Entrará con el usuario y la contraseña que pongas aquí. El email no hace falta: si la olvida, se la cambiáis desde su ficha.</p></form>`);
     $('#ar-back').onclick = listAdmin;
     $('#n-gen').onclick = () => { $('#n-pass').value = genPass(); };
     let touched = false;
@@ -375,7 +378,8 @@
       const bad = (id, t) => { $(id).setAttribute('aria-invalid', 'true'); $(id).focus(); msg(out, t); };
       if (!v.nombre) return bad('#n-nom', 'Escribe el nombre.');
       if (v.usuario.length < 3) return bad('#n-user', 'El usuario debe tener al menos 3 letras o números.');
-      if (!/^\S+@\S+\.\S+$/.test(v.email)) return bad('#n-mail', 'Escribe un email válido.');
+      if (v.email && !/^\S+@\S+\.\S+$/.test(v.email)) return bad('#n-mail', 'Ese email no es válido. Puedes dejarlo vacío.');
+      if (!v.email) v.email = INTERNO(v.usuario);
       if (pass.length < 8) return bad('#n-pass', 'La contraseña debe tener al menos 8 caracteres.');
       $('#n-user').value = v.usuario;
       busy(b, true, 'Creando…'); msg(out, '', false);
@@ -418,7 +422,7 @@
     const seg = (k, on) => `<button type="button" class="ar-seg" role="radio" aria-checked="${on}" data-k="${k}">${ico(TIPOS[k].icon)}${TIPOS[k].one}</button>`;
     const head = isRol
       ? `<div class="ar-top"><div class="ar-who"><span class="ar-av" aria-hidden="true" style="--rc:${rr.c}">${ico(P.group)}</span><div>${rolTag(c.rolOnly)}<h2>Material para ${esc(rr.todos)}</h2><p class="ar-sub">Lo verán todas las cuentas de ${esc(rr.one.toLowerCase())}, además de su material personal.</p></div></div></div>`
-      : `<div class="ar-top"><div class="ar-who"><span class="ar-av" aria-hidden="true" style="--rc:${rr.c}">${esc(iniciales(c.nombre))}</span><div>${rolTag(c.rol)}<h2>${esc(c.nombre)}</h2><p class="ar-sub">@${esc(c.usuario)} · ${esc(c.email)}</p></div></div>
+      : `<div class="ar-top"><div class="ar-who"><span class="ar-av" aria-hidden="true" style="--rc:${rr.c}">${esc(iniciales(c.nombre))}</span><div>${rolTag(c.rol)}<h2>${esc(c.nombre)}</h2><p class="ar-sub">Usuario: <b>${esc(c.usuario)}</b>${esInterno(c.email) ? '' : ' · ' + esc(c.email)}</p></div></div>
         <span class="ar-state ${c.activo ? 'on' : ''}">${c.activo ? 'Activa' : 'Pausada'}</span></div>`;
     const ficha = isRol ? '' : `<form class="ar-card ar-side" id="ar-ed" novalidate><h3>Ficha</h3>
           <div class="field"><label for="e-rol">Tipo de cuenta</label><select id="e-rol">${rolOpts(c.rol)}</select></div>
@@ -429,7 +433,9 @@
           <label class="ar-check"><input type="checkbox" id="e-act" ${c.activo ? 'checked' : ''}><span>Acceso activo</span></label>
           <button class="btn solid ar-wide" type="submit">Guardar</button><p class="ar-msg" role="alert"></p>
           <div class="ar-sep"></div>
-          <button type="button" class="ar-link" id="e-reset">Enviarle un email para cambiar la contraseña</button>
+          <div class="ar-newpass"><b>¿Ha olvidado la contraseña?</b><p class="ar-hint">Ponle una nueva y pásasela.</p>
+            <div class="field"><div class="ar-pass"><input id="e-np" aria-label="Contraseña nueva" value="${genPass()}" autocomplete="off" spellcheck="false"><button type="button" class="ar-eye" id="e-gen" aria-label="Generar otra contraseña">Otra</button></div></div>
+            <button type="button" class="btn ghost ar-sm ar-wide" id="e-reset">Cambiar su contraseña</button><p class="ar-msg" id="e-np-msg" role="alert"></p></div>
           <button type="button" class="ar-link ar-del" id="e-del">Eliminar esta cuenta</button>
         </form>`;
     show(`<button type="button" class="ar-link ar-backlink" id="ar-back">← Cuentas</button>${head}
@@ -464,17 +470,24 @@
         const st = root.querySelector('.ar-top .ar-state'); st.textContent = c.activo ? 'Activa' : 'Pausada'; st.classList.toggle('on', c.activo);
         root.querySelector('.ar-top h2').textContent = c.nombre;
       };
-      $('#e-reset').onclick = async () => {
-        const out = $('#ar-ed .ar-msg');
-        if (DEMO) return msg(out, 'En el modo demostración no se envían emails.', false);
-        const { error } = await sb.auth.resetPasswordForEmail(c.email, { redirectTo: location.origin + location.pathname });
-        msg(out, error ? errText(error) : `Enviado a ${c.email}.`, !!error);
+      $('#e-gen').onclick = () => { $('#e-np').value = genPass(); };
+      $('#e-reset').onclick = async e => {
+        const out = $('#e-np-msg'), np = $('#e-np').value.trim(), b = e.currentTarget;
+        if (np.length < 8) return msg(out, 'Usa al menos 8 caracteres.');
+        busy(b, true, 'Cambiando…');
+        const { error } = await sb.rpc('cambiar_contrasena', { cuenta: c.id, nueva: np });
+        busy(b, false);
+        if (error) return msg(out, /cambiar_contrasena|schema cache/.test(error.message || '') ? 'Falta activar esta función en Supabase (ver instrucciones).' : errText(error));
+        const text = `Hola ${c.nombre.split(' ')[0]}, tu nueva contraseña del Área de usuarios de GoalProject.\n\nEntra en: ${LINK()}\nUsuario: ${c.usuario}\nContraseña: ${np}`;
+        msg(out, `Hecho. Nueva contraseña: ${np}`, false);
+        b.textContent = 'Copiar para enviársela'; b.onclick = () => copy(text, b);
       };
       $('#e-del').onclick = async () => {
         if (!confirm(`¿Eliminar la cuenta de ${c.nombre} y todo su material? No se puede deshacer.`)) return;
         const files = items.filter(i => i.ruta).map(i => i.ruta);
         if (files.length) await sb.storage.from(BUCKET).remove(files);
-        const { error } = await sb.from('clientes').delete().eq('id', c.id);
+        const r1 = await sb.rpc('borrar_cuenta', { cuenta: c.id });
+        const { error } = r1.error ? await sb.from('clientes').delete().eq('id', c.id) : { error: null };
         if (error) return msg($('#ar-ed .ar-msg'), errText(error));
         listAdmin();
       };
@@ -622,7 +635,12 @@
           async resetPasswordForEmail() { return { error: null }; }
         },
         from: q,
-        async rpc(n, { u }) { await wait(); const c = DB.clientes.find(y => y.usuario === u && y.activo); const a = DB.users.find(y => y.usuario === u); return { data: c ? c.email : a ? a.email : null, error: null }; },
+        async rpc(n, args) {
+          await wait();
+          if (n === 'cambiar_contrasena') { const c = DB.clientes.find(y => y.id === args.cuenta); const x = c && DB.users.find(y => y.id === c.user_id); if (x) { x.password = args.nueva; demoSave(); } return { data: null, error: x ? null : { message: 'no existe' } }; }
+          if (n === 'borrar_cuenta') { const c = DB.clientes.find(y => y.id === args.cuenta); if (c) { DB.users = DB.users.filter(y => y.id !== c.user_id); DB.clientes = DB.clientes.filter(y => y !== c); DB.items = DB.items.filter(i => i.cliente_id !== c.id); demoSave(); } return { data: null, error: null }; }
+          const u = args.u; const c = DB.clientes.find(y => y.usuario === u && y.activo); const a = DB.users.find(y => y.usuario === u); return { data: c ? c.email : a ? a.email : null, error: null };
+        },
         storage: { from() { return {
           upload(p, f) {
             return new Promise(res => {

@@ -1061,6 +1061,11 @@ footer .legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-con
   .ar-top > .ar-row { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { #ar-root.ar-in > * { animation: none; } .ar-spin { animation-duration: 2s; } .ar-tab, .ar-seg, .ar-user, .ar-play .ar-ico { transition: none; } }
+.ar-opt { text-transform: none; letter-spacing: 0; font-weight: 600; color: var(--faint); }
+.ar-newpass { display: grid; gap: 8px; }
+.ar-newpass b { font-size: 15px; }
+.ar-newpass .ar-hint { margin-top: -4px; }
+.ar-newpass input { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
 .ar-solo { max-width: 480px; margin: 0 auto; display: grid; gap: 18px; }
 .ar-demoacc { margin-top: 18px; padding: 16px 18px; border-radius: 16px; border: 1px dashed rgba(255,209,102,.45); background: rgba(255,209,102,.05); }
 .ar-demoacc > b { color: #ffd166; font-size: 15px; }
@@ -1183,8 +1188,8 @@ label.ar-seg:has(input:focus-visible) { outline: 2px solid var(--mint); outline-
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="app.js?v=9"></script>
-<script src="area-config.js?v=9"></script>
-<script src="area.js?v=9"></script>
+<script src="app.js?v=10"></script>
+<script src="area-config.js?v=10"></script>
+<script src="area.js?v=10"></script>
 </body>
 </html>
