@@ -122,14 +122,12 @@
 
   // ---------- Acceso ----------
   function roleTiles() {
-    const t = (k, admin) => {
-      const r = admin ? { one: 'GoalProject', c: '#ffffff', icon: P.shield, intro: 'Administración: crea cuentas y sube el material.' } : R(k);
-      const inner = `<span class="ar-ri" style="--rc:${r.c}">${ico(r.icon)}</span><span class="ar-rt"><b>${admin ? 'Administración' : r.one}</b><span>${esc(r.intro)}</span></span>`;
-      return DEMO ? `<button type="button" class="ar-rtile" data-demo="${admin ? 'goalproject' : k}">${inner}<span class="ar-try">Probar</span></button>` : `<div class="ar-rtile">${inner}</div>`;
-    };
+    const t = k => `<div class="ar-rtile"><span class="ar-ri" style="--rc:${R(k).c}">${ico(R(k).icon)}</span><span class="ar-rt"><b>${R(k).one}</b><span>${esc(R(k).intro)}</span></span></div>`;
+    const demo = DEMO ? `<div class="ar-demoacc"><b>Cuentas de prueba</b><p>Escríbelas en el acceso. Todas tienen la contraseña <code>${DEMO_PASS}</code>.</p>
+      <dl>${[['goalproject', 'Administración (GoalProject)'], ...ROL_KEYS.map(k => [k, R(k).one])].map(([u, l]) => `<div><dt>${esc(l)}</dt><dd>${esc(u)}</dd></div>`).join('')}</dl></div>` : '';
     return `<div class="ar-pitch"><p class="kicker">Un acceso para cada perfil</p><h2 class="disp">Tu cuenta, <span class="mint">tu material</span></h2>
-      <p class="ar-p ar-pp">${DEMO ? 'Pulsa un perfil para entrar con su cuenta de prueba, o escribe el usuario y la contraseña. Todas las cuentas de prueba usan la contraseña <b>' + DEMO_PASS + '</b>.' : 'Cada cuenta ve el material que preparamos para su perfil y lo que enviamos solo para ella.'}</p>
-      <div class="ar-roles">${ROL_KEYS.map(k => t(k)).join('')}${DEMO ? t(null, true) : ''}</div></div>`;
+      <p class="ar-p ar-pp">Entras con tu usuario y tu contraseña. El tipo de cuenta lo asigna GoalProject al crearla, y con él el área te enseña tu material.</p>
+      <div class="ar-roles">${ROL_KEYS.map(t).join('')}</div>${demo}</div>`;
   }
 
   function renderLogin() {
@@ -166,7 +164,6 @@
       } catch (err) { busy(b, false); msg(out, errText(err)); $('#ar-p').select(); }
     };
     $('#ar-forgot').onclick = () => renderForgot($('#ar-u').value.trim());
-    $$('.ar-rtile[data-demo]').forEach(t => t.onclick = () => { $('#ar-u').value = t.dataset.demo; $('#ar-p').value = DEMO_PASS; f.requestSubmit(); });
     const rs = $('#ar-demo-reset');
     if (rs) rs.onclick = () => { if (confirm('¿Borrar las cuentas y el material de la demo de este dispositivo?')) { demoReset(); renderLogin(); } };
   }
