@@ -5,7 +5,7 @@
   const root = document.getElementById('ar-root');
   if (!root) return;
   const CFG = window.GP_AREA || {};
-  const SDK = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+  const SDK = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.50.0/dist/umd/supabase.min.js';
   const BUCKET = 'clientes';
   const MAX_MB = 50;
   const BASE = 'https://jaaron101718-crypto.github.io/https-claude.ai-artifact-2Msx5Xd5GcXspEPTun86e8-historia/';
