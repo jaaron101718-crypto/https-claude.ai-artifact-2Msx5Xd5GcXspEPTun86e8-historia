@@ -406,6 +406,26 @@
     x.beginPath(); x.arc(11 * PX, 34 * PX, 9.15 * PX, -Math.PI * .295, Math.PI * .295); x.stroke();
     x.fillStyle = 'rgba(2,255,141,.9)'; [[11, 34], [94, 34], [52.5, 34]].forEach(([a, b]) => { x.beginPath(); x.arc(a * PX, b * PX, 6, 0, 7); x.fill(); });
     const tex = new T3.CanvasTexture(cv); tex.encoding = T3.sRGBEncoding; tex.anisotropy = r.capabilities.getMaxAnisotropy();
+    // Escudo en el círculo central: silueta del logo, del color de las líneas y difuminada (como en la Pizarra)
+    const crest = new Image();
+    crest.onload = () => {
+      try {
+        const N = 512, a = document.createElement('canvas'); a.width = a.height = N; const g = a.getContext('2d');
+        g.drawImage(crest, 0, 0, N, N);
+        const im = g.getImageData(0, 0, N, N), px = im.data;
+        for (let i = 0; i < px.length; i += 4) { const l = (.2126 * px[i] + .7152 * px[i + 1] + .0722 * px[i + 2]) / 255; px[i + 3] = Math.max(0, Math.min(1, (.5 - l) / .28)) * px[i + 3]; px[i] = 2; px[i + 1] = 255; px[i + 2] = 141; }
+        g.putImageData(im, 0, 0);
+        const sm = document.createElement('canvas'); sm.width = sm.height = 150; sm.getContext('2d').drawImage(a, 0, 0, 150, 150);
+        const m = document.createElement('canvas'); m.width = m.height = N; const gm = m.getContext('2d');
+        gm.drawImage(sm, 0, 0, N, N); gm.globalAlpha = .55; gm.drawImage(a, 0, 0); gm.globalAlpha = 1;
+        const rg = gm.createRadialGradient(N / 2, N / 2, N * .22, N / 2, N / 2, N * .5); rg.addColorStop(0, '#000'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+        gm.globalCompositeOperation = 'destination-in'; gm.fillStyle = rg; gm.fillRect(0, 0, N, N);
+        const d = 9.15 * 2 * .9 * PX;
+        x.save(); x.globalAlpha = .42; x.translate(52.5 * PX, 34 * PX); x.rotate(Math.PI / 2); x.drawImage(m, -d / 2, -d / 2, d, d); x.restore();
+        tex.needsUpdate = true;
+      } catch (e) {}
+    };
+    crest.src = 'media/logo.png';
     const pitch = new T3.Mesh(new T3.PlaneGeometry(105, 68), new T3.MeshStandardMaterial({ map: tex, roughness: .95 }));
     pitch.rotation.x = -Math.PI / 2; scene.add(pitch);
     const apron = new T3.Mesh(new T3.PlaneGeometry(500, 400), new T3.MeshBasicMaterial({ color: 0x00005a }));
