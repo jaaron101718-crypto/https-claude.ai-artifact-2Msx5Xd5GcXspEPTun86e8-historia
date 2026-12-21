@@ -5,7 +5,9 @@
   const root = document.getElementById('ar-root');
   if (!root) return;
   const CFG = window.GP_AREA || {};
-  const SDK = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.50.0/dist/umd/supabase.min.js';
+  // supabase-js 2.50.0 guardado en la propia web (no depende de CDN externos, que caen con los bloqueos del fútbol)
+  const SDK = 'vendor/supabase.min.js?v=2.50.0';
+  const SDK_CDN = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.50.0/dist/umd/supabase.min.js';
   const BUCKET = 'clientes';
   const MAX_MB = 50;
   const BASE = 'https://jaaron101718-crypto.github.io/https-claude.ai-artifact-2Msx5Xd5GcXspEPTun86e8-historia/';
@@ -98,7 +100,7 @@
     if (/already registered|already exists/i.test(m)) return 'Ese email ya tiene una cuenta.';
     if (/password.*(6|short|least)/i.test(m)) return 'La contraseña debe tener al menos 8 caracteres.';
     if (/rate limit|too many/i.test(m)) return 'Demasiados intentos. Espera un minuto y vuelve a probar.';
-    if (/fetch|network|failed to/i.test(m)) return 'No hay conexión con el servidor. Revisa tu internet.';
+    if (/fetch|network|failed to|load failed/i.test(m)) return 'No hay conexión con el servidor. Si hay fútbol, puede ser por los bloqueos de LaLiga: prueba con los datos del móvil o pasado el partido.';
     if (/payload too large|exceeded|maximum allowed size|quota/i.test(m)) return `El archivo es demasiado grande (máximo ${MAX_MB} MB).`;
     return 'Algo ha fallado: ' + m;
   };
@@ -119,7 +121,8 @@
 
   function loadSDK() {
     if (DEMO || window.__mockSupabase || window.supabase) return Promise.resolve();
-    return new Promise((ok, ko) => { const s = document.createElement('script'); s.src = SDK; s.onload = ok; s.onerror = () => ko(new Error('sdk')); document.head.appendChild(s); });
+    const add = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => { s.remove(); ko(new Error('sdk')); }; document.head.appendChild(s); });
+    return add(SDK).catch(() => add(SDK_CDN));
   }
   const loading = (t = 'Cargando…') => `<div class="ar-load" role="status"><span class="ar-spin" aria-hidden="true"></span>${esc(t)}</div>`;
 
