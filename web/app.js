@@ -450,7 +450,7 @@
       d.fillStyle = fg; d.font = '800 70px Archivo, sans-serif'; d.textAlign = 'center'; d.textBaseline = 'middle'; d.fillText(txt, 64, 68);
       const t = new T3.CanvasTexture(c); t.encoding = T3.sRGBEncoding; t.anisotropy = 4; t.center.set(.5, .5); t.rotation = -Math.PI / 2; return t;
     };
-    let tokN = 0;
+    let tokN = 0; const TOK = .8, GAP = 2 * 1.9 * TOK + .35; // tamaño de ficha y distancia mínima entre fichas
     const NUMS = ['9', '11', '7', '8', '6', '4', '3', '5', '2', '10', '1'];
     const token = (color, rim) => {
       const g = new T3.Group();
@@ -462,7 +462,7 @@
       const top = new T3.Mesh(new T3.TorusGeometry(1.3, .16, 10, 40), new T3.MeshStandardMaterial({ color: rim, roughness: .5 }));
       top.rotation.x = Math.PI / 2; top.position.y = 1.52;
       const sh = new T3.Mesh(new T3.CircleGeometry(2.2, 32), shadowM); sh.rotation.x = -Math.PI / 2; sh.position.set(.35, .02, .35);
-      g.add(sh, body, top); scene.add(g); return g;
+      g.add(sh, body, top); g.scale.setScalar(TOK); scene.add(g); return g;
     };
     const M3 = PLAYS[0].mates.map(() => token(MINT, 0x00003f));
     const R3 = PLAYS[0].rivals.map(() => token(RIVAL, 0xf2fff8));
@@ -475,7 +475,7 @@
     const bShadow = new T3.Mesh(new T3.CircleGeometry(.9, 24), new T3.MeshBasicMaterial({ color: 0x000020, transparent: true, opacity: .5 }));
     bShadow.rotation.x = -Math.PI / 2; bShadow.position.y = .03; scene.add(bShadow);
     // Anillo bajo el poseedor
-    const ring = new T3.Mesh(new T3.RingGeometry(2.4, 2.9, 48), new T3.MeshBasicMaterial({ color: MINT, transparent: true, opacity: .8, side: T3.DoubleSide }));
+    const ring = new T3.Mesh(new T3.RingGeometry(1.95, 2.35, 48), new T3.MeshBasicMaterial({ color: MINT, transparent: true, opacity: .8, side: T3.DoubleSide }));
     ring.rotation.x = -Math.PI / 2; ring.position.y = .05; scene.add(ring);
     // Estelas de los jugadores
     const TRAIL = 34;
@@ -525,6 +525,14 @@
       const place = (o, p, from) => { const q = from ? [lerp(from[0], p[0], k), lerp(from[1], p[1], k)] : p; const w = W(q); o.position.set(w[0], 0, w[1]); };
       M3.forEach((o, i) => place(o, posM(P, i, tt), trans > 0 && transFrom ? transFrom.m[i] : null));
       R3.forEach((o, i) => place(o, posR(P, i, tt), trans > 0 && transFrom ? transFrom.r[i] : null));
+      // Que las fichas no se monten: los rivales se apartan de los compañeros y entre sí (el balón va con los compañeros)
+      for (let it = 0; it < 3; it++) {
+        R3.forEach((o, i) => {
+          M3.forEach(m => { const dx = o.position.x - m.position.x, dz = o.position.z - m.position.z, d = Math.hypot(dx, dz) || .001; if (d < GAP) { o.position.x += dx / d * (GAP - d); o.position.z += dz / d * (GAP - d); } });
+          R3.forEach((q, j) => { if (j <= i) return; const dx = o.position.x - q.position.x, dz = o.position.z - q.position.z, d = Math.hypot(dx, dz) || .001; if (d < GAP) { const k = (GAP - d) / 2; o.position.x += dx / d * k; o.position.z += dz / d * k; q.position.x -= dx / d * k; q.position.z -= dz / d * k; } });
+        });
+        for (let i = 0; i < M3.length; i++) for (let j = i + 1; j < M3.length; j++) { const o = M3[i], q = M3[j], dx = o.position.x - q.position.x, dz = o.position.z - q.position.z, d = Math.hypot(dx, dz) || .001; if (d < GAP) { const k = (GAP - d) / 2; o.position.x += dx / d * k; o.position.z += dz / d * k; q.position.x -= dx / d * k; q.position.z -= dz / d * k; } }
+      }
       const B = ballAt(P, tt);
       const bp = trans > 0 && transFrom ? [lerp(transFrom.b[0], B.p[0], k), lerp(transFrom.b[1], B.p[1], k)] : B.p;
       const bw = W(bp); ball.position.set(bw[0], .75 + B.h * (trans > 0 ? 0 : 1), bw[1]);
