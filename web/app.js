@@ -273,6 +273,59 @@
     };
   }
 
+  // Estadio: gradas, vallas LED con la marca, torres de focos y su luz
+  function stadium(T3, scene, o) {
+    const ox = o.ox || 0, oz = o.oz || 0, L = 105, Wd = 68, navy = o.navy || 0x0a0a52, g = new T3.Group();
+    g.position.set(ox, 0, oz); scene.add(g);
+    // Vallas LED
+    const lc = document.createElement('canvas'); lc.width = 1024; lc.height = 64; const lx = lc.getContext('2d');
+    lx.fillStyle = '#00003f'; lx.fillRect(0, 0, 1024, 64);
+    lx.font = '400 46px Anton, Impact, sans-serif'; lx.textBaseline = 'middle';
+    for (let i = 0; i < 2; i++) { const w1 = lx.measureText('GOAL').width, w2 = lx.measureText('PROJECT').width, x0 = i * 512 + (512 - w1 - w2) / 2; lx.fillStyle = '#f2fff8'; lx.fillText('GOAL', x0, 34); lx.fillStyle = '#02ff8d'; lx.fillText('PROJECT', x0 + w1, 34); }
+    const ledTex = (len) => { const t = new T3.CanvasTexture(lc); t.encoding = T3.sRGBEncoding; t.wrapS = T3.RepeatWrapping; t.repeat.set(Math.max(1, Math.round(len / 26)), 1); return t; };
+    const board = (len, x, z, ry) => {
+      const m = new T3.Mesh(new T3.BoxGeometry(len, .9, .18), [0, 0, 0, 0, 1, 1].map(k => k ? new T3.MeshBasicMaterial({ map: ledTex(len) }) : new T3.MeshStandardMaterial({ color: 0x05052a })));
+      m.position.set(x, .45, z); m.rotation.y = ry; g.add(m);
+    };
+    board(L + 8, 0, -(Wd / 2 + 4), 0); board(L + 8, 0, Wd / 2 + 4, Math.PI);
+    board(24, -(L / 2 + 5.5), -22, Math.PI / 2); board(24, -(L / 2 + 5.5), 22, Math.PI / 2);
+    board(24, L / 2 + 5.5, -22, -Math.PI / 2); board(24, L / 2 + 5.5, 22, -Math.PI / 2);
+    // Gradas escalonadas
+    const seat = new T3.MeshLambertMaterial({ color: navy }), edge = new T3.MeshBasicMaterial({ color: 0x02ff8d, transparent: true, opacity: .35 });
+    const stand = (len, d0, horiz) => {
+      for (let s = 0; s < 7; s++) {
+        const h = 1.4 + s * 1.5, d = d0 + s * 2.2;
+        const geo = new T3.BoxGeometry(horiz ? len : 2.2, h, horiz ? 2.2 : len);
+        [1, -1].forEach(sg => {
+          const m = new T3.Mesh(geo, seat); if (horiz) m.position.set(0, h / 2, sg * d); else m.position.set(sg * d, h / 2, 0); g.add(m);
+          if (s % 2 === 0) { const ln = new T3.Mesh(new T3.BoxGeometry(horiz ? len : .08, .08, horiz ? .08 : len), edge); if (horiz) ln.position.set(0, h + .02, sg * (d - 1.1)); else ln.position.set(sg * (d - 1.1), h + .02, 0); g.add(ln); }
+        });
+      }
+    };
+    stand(L + 14, Wd / 2 + 8, true); stand(Wd + 6, L / 2 + 10, false);
+    // Torres de focos
+    const gc = document.createElement('canvas'); gc.width = gc.height = 128; const gx = gc.getContext('2d');
+    const gr = gx.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(.25, 'rgba(220,255,240,.6)'); gr.addColorStop(1, 'rgba(2,255,141,0)');
+    gx.fillStyle = gr; gx.fillRect(0, 0, 128, 128);
+    const glowTex = new T3.CanvasTexture(gc);
+    const pole = new T3.MeshStandardMaterial({ color: 0x1a1a5c, roughness: .6 });
+    const lamps = [];
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([sx, sz]) => {
+      const x = sx * (L / 2 + 14), z = sz * (Wd / 2 + 16), H = 34;
+      const tw = new T3.Mesh(new T3.CylinderGeometry(.35, .6, H, 10), pole); tw.position.set(x, H / 2, z); g.add(tw);
+      const head = new T3.Mesh(new T3.BoxGeometry(6, 3.2, .6), new T3.MeshStandardMaterial({ color: 0xeafff6, emissive: 0xeafff6, emissiveIntensity: 1.2 }));
+      head.position.set(x, H + 1.4, z); head.lookAt(0, 0, 0); g.add(head);
+      const sp = new T3.Sprite(new T3.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: T3.AdditiveBlending, opacity: .9 }));
+      sp.scale.set(22, 22, 1); sp.position.set(x, H + 1.4, z); g.add(sp); lamps.push(sp);
+      // haz de luz
+      const len = Math.hypot(x, H, z) * .9, cone = new T3.Mesh(new T3.ConeGeometry(7, len, 24, 1, true), new T3.MeshBasicMaterial({ color: 0xdffff0, transparent: true, opacity: o.beam == null ? .05 : o.beam, blending: T3.AdditiveBlending, depthWrite: false, side: T3.DoubleSide }));
+      const from = new T3.Vector3(x, H, z), to = new T3.Vector3(x * .15, 0, z * .15), dir = to.clone().sub(from).normalize();
+      cone.position.copy(from.clone().add(dir.clone().multiplyScalar(len / 2)));
+      cone.quaternion.setFromUnitVectors(new T3.Vector3(0, -1, 0), dir); g.add(cone);
+    });
+    return { group: g, lamps };
+  }
+
   const MINT = 0x02ff8d, NAVY = 0x00006a, RIVAL = 0x5b5bff;
 
   // ---------- Portada: campo 3D con tres jugadas ----------
@@ -325,7 +378,7 @@
       if (t < a) break;
       const k = Math.min(1, (t - a) / (b - a));
       if (s.f) { if (t <= b) return { p: follow(s.f, t), h: 0 }; cur = follow(s.f, b); }
-      else if (s.to) { if (t <= b) { const e = easeO(k); return { p: [lerp(cur[0], s.to[0], e), lerp(cur[1], s.to[1], e)], h: Math.sin(Math.PI * k) * s.arc, pass: [cur, s.to] }; } cur = s.to; }
+      else if (s.to) { if (t <= b) { const e = easeO(k); return { p: [lerp(cur[0], s.to[0], e), lerp(cur[1], s.to[1], e)], h: Math.sin(Math.PI * k) * s.arc, pass: [cur, s.to], arc: s.arc }; } cur = s.to; }
       else if (t <= b) return { p: cur, h: 0 };
     }
     return { p: cur, h: 0 };
@@ -357,6 +410,7 @@
     pitch.rotation.x = -Math.PI / 2; scene.add(pitch);
     const apron = new T3.Mesh(new T3.PlaneGeometry(500, 400), new T3.MeshBasicMaterial({ color: 0x00005a }));
     apron.rotation.x = -Math.PI / 2; apron.position.y = -.03; scene.add(apron);
+    const STAD = stadium(T3, scene, { navy: 0x05053a, beam: .018 });
     // Porterías
     const postM = new T3.MeshStandardMaterial({ color: 0xf2fff8, roughness: .35 });
     [52.5, -52.5].forEach(gx => {
@@ -370,8 +424,19 @@
     const glow = new T3.PointLight(MINT, 1.2, 26); glow.position.y = 5; scene.add(glow);
     // Fichas
     const shadowM = new T3.MeshBasicMaterial({ color: 0x000020, transparent: true, opacity: .45 });
+    const decal = (txt, bg, fg) => {
+      const c = document.createElement('canvas'); c.width = c.height = 128; const d = c.getContext('2d');
+      d.fillStyle = bg; d.beginPath(); d.arc(64, 64, 64, 0, 7); d.fill();
+      d.fillStyle = fg; d.font = '800 70px Archivo, sans-serif'; d.textAlign = 'center'; d.textBaseline = 'middle'; d.fillText(txt, 64, 68);
+      const t = new T3.CanvasTexture(c); t.encoding = T3.sRGBEncoding; t.anisotropy = 4; t.center.set(.5, .5); t.rotation = -Math.PI / 2; return t;
+    };
+    let tokN = 0;
+    const NUMS = ['9', '11', '7', '8', '6', '4', '3', '5', '2', '10', '1'];
     const token = (color, rim) => {
       const g = new T3.Group();
+      const isM = color === MINT, lab = isM ? NUMS[tokN++ % NUMS.length] : String(2 + (tokN++ % 9));
+      const face = new T3.Mesh(new T3.CircleGeometry(1.22, 32), new T3.MeshBasicMaterial({ map: decal(lab, isM ? '#02ff8d' : '#5b5bff', isM ? '#00003f' : '#f2fff8') }));
+      face.rotation.x = -Math.PI / 2; face.position.y = 1.505; g.add(face);
       const body = new T3.Mesh(new T3.CylinderGeometry(1.75, 1.9, 1.5, 32), new T3.MeshStandardMaterial({ color, roughness: .45, emissive: color, emissiveIntensity: .08 }));
       body.position.y = .75;
       const top = new T3.Mesh(new T3.TorusGeometry(1.3, .16, 10, 40), new T3.MeshStandardMaterial({ color: rim, roughness: .5 }));
@@ -381,7 +446,11 @@
     };
     const M3 = PLAYS[0].mates.map(() => token(MINT, 0x00003f));
     const R3 = PLAYS[0].rivals.map(() => token(RIVAL, 0xf2fff8));
-    const ball = new T3.Mesh(new T3.SphereGeometry(.75, 24, 16), new T3.MeshStandardMaterial({ color: 0xffffff, roughness: .3, emissive: 0xffffff, emissiveIntensity: .15 }));
+    const btc = document.createElement('canvas'); btc.width = 256; btc.height = 128; const bg2 = btc.getContext('2d');
+    bg2.fillStyle = '#fff'; bg2.fillRect(0, 0, 256, 128); bg2.fillStyle = '#15172e';
+    for (let i = 0; i < 8; i++) for (let j = 0; j < 3; j++) { bg2.beginPath(); const cx = i * 32 + (j & 1) * 16 + 8, cy = 20 + j * 44; for (let a = 0; a < 5; a++) { const q = a / 5 * Math.PI * 2; bg2.lineTo(cx + Math.cos(q) * 9, cy + Math.sin(q) * 9); } bg2.fill(); }
+    const btx = new T3.CanvasTexture(btc); btx.encoding = T3.sRGBEncoding;
+    const ball = new T3.Mesh(new T3.SphereGeometry(.75, 24, 16), new T3.MeshStandardMaterial({ map: btx, roughness: .3, emissive: 0xffffff, emissiveIntensity: .12 }));
     scene.add(ball);
     const bShadow = new T3.Mesh(new T3.CircleGeometry(.9, 24), new T3.MeshBasicMaterial({ color: 0x000020, transparent: true, opacity: .5 }));
     bShadow.rotation.x = -Math.PI / 2; bShadow.position.y = .03; scene.add(bShadow);
@@ -404,7 +473,9 @@
       pos.needsUpdate = true; col.needsUpdate = true; tr.ln.geometry.setDrawRange(0, n);
     };
     // Línea de pase
-    const passGeo = new T3.BufferGeometry(); passGeo.setAttribute('position', new T3.Float32BufferAttribute(new Float32Array(6), 3));
+    const PSEG = 28, passGeo = new T3.BufferGeometry(); passGeo.setAttribute('position', new T3.Float32BufferAttribute(new Float32Array(PSEG * 3), 3));
+    const land = new T3.Mesh(new T3.RingGeometry(1.2, 1.6, 40), new T3.MeshBasicMaterial({ color: 0xf2fff8, transparent: true, opacity: .9, side: T3.DoubleSide }));
+    land.rotation.x = -Math.PI / 2; land.position.y = .06; scene.add(land);
     const pass = new T3.Line(passGeo, new T3.LineDashedMaterial({ color: 0xf2fff8, dashSize: 1.2, gapSize: .9, transparent: true, opacity: .85 }));
     pass.frustumCulled = false; scene.add(pass);
     // Polvo de tiza
@@ -440,9 +511,13 @@
       bShadow.position.set(bw[0] + .3, .03, bw[1] + .3); bShadow.scale.setScalar(1 / (1 + B.h * .25)); bShadow.material.opacity = .5 / (1 + B.h * .4);
       // Línea de pase
       if (B.pass && trans === 0) {
-        const a = W(B.pass[0]), b2 = W(B.pass[1]), pa = passGeo.attributes.position;
-        pa.setXYZ(0, a[0], .1, a[1]); pa.setXYZ(1, b2[0], .1, b2[1]); pa.needsUpdate = true; pass.computeLineDistances(); pass.visible = true;
-      } else pass.visible = false;
+        const a = W(B.pass[0]), b2 = W(B.pass[1]), pa = passGeo.attributes.position, arc = Math.max(.25, B.arc || 0);
+        for (let i = 0; i < PSEG; i++) { const u = i / (PSEG - 1); pa.setXYZ(i, lerp(a[0], b2[0], u), .1 + Math.sin(Math.PI * u) * arc * 1.3, lerp(a[1], b2[1], u)); }
+        pa.needsUpdate = true; pass.computeLineDistances(); pass.visible = true;
+        land.visible = true; land.position.x = b2[0]; land.position.z = b2[1]; const ls = 1 + (Math.sin(t / 140) + 1) * .18; land.scale.set(ls, ls, ls);
+      } else { pass.visible = false; land.visible = false; }
+      ball.rotation.z = -ball.position.x / .75; ball.rotation.x = ball.position.z / .75;
+      STAD.lamps.forEach((l, i) => { l.material.opacity = .82 + Math.sin(t / 900 + i) * .08; });
       // Poseedor
       let carrier = null, cd = 3;
       if (B.h < .2) M3.forEach(o => { const d = Math.hypot(o.position.x - bw[0], o.position.z - bw[1]); if (d < cd) { cd = d; carrier = o; } });
