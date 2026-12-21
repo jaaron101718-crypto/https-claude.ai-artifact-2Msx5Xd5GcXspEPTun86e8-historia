@@ -81,7 +81,7 @@ nav.tabs a[aria-current="page"]::after { transform: scaleX(1); }
 nav.tabs .btn { margin-left: 10px; min-height: 44px; padding: 8px 18px; font-size: 14.5px; color: var(--navy); }
 nav.tabs .btn[aria-current="page"] { background: var(--ink); border-color: var(--ink); color: var(--navy); }
 .menu-btn { display: none; margin-left: auto; min-height: 44px; min-width: 44px; background: none; border: 1px solid var(--line-2); color: var(--ink); border-radius: 12px; padding: 8px 16px; font: 700 14px var(--f-body); cursor: pointer; }
-@media (max-width: 960px) {
+@media (max-width: 1120px) {
   .menu-btn { display: inline-flex; align-items: center; }
   nav.tabs { display: none; position: fixed; inset: calc(var(--head-h) + env(safe-area-inset-top, 0px)) 0 0 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--night); padding: 12px var(--gut-r) 30px var(--gut-l); overflow-y: auto; }
   nav.tabs.open { display: flex; animation: menu-in 220ms var(--ease-out); }
@@ -525,6 +525,7 @@ footer .legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-con
       <a href="#inicio" data-route="inicio">Inicio</a>
       <a href="#equipo" data-route="equipo">Equipo</a>
       <a href="#servicios" data-route="servicios">Servicios</a>
+      <a href="#planes" data-route="planes">Planes</a>
       <a href="#cuadernos" data-route="cuadernos">Cuadernos</a>
       <a href="#contenido" data-route="contenido">Contenido</a>
       <a href="#libro" data-route="libro">Libro</a>
@@ -746,7 +747,8 @@ footer .legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-con
   <header class="page-head">
     <div class="wrap"><nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a> / Servicios</nav>
       <h1 class="disp">Trabajamos <span class="mint">contigo</span></h1>
-      <p class="lead">Para entrenadores, cuerpos técnicos y clubes. Escríbenos, te contamos cómo lo planteamos y te pasamos el precio.</p></div>
+      <p class="lead">Para entrenadores, cuerpos técnicos y clubes. Escríbenos, te contamos cómo lo planteamos y te pasamos el precio.</p>
+      <div class="actions" style="margin-top:4px"><a class="btn solid" href="#planes">Ver planes</a></div></div>
   </header>
   <section class="band">
     <div class="wrap services">
@@ -809,6 +811,118 @@ footer .legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-con
       </div>
     </div>
   </section>
+</div>
+
+<!-- ================= PLANES ================= -->
+<div class="page" data-page="planes" hidden>
+<style>
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}
+.pl-card{display:flex;flex-direction:column;padding:32px 28px;border-radius:22px;background:var(--deep);border:1px solid var(--line-2)}
+.pl-card.star{background:var(--mint);border-color:var(--mint);color:var(--navy);transform:translateY(-10px);box-shadow:0 30px 60px -30px rgba(2,255,141,.55)}
+.pl-tag{font-size:12.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--mint)}
+.star .pl-tag{color:var(--navy)}
+.pl-name{font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:clamp(44px,4.6vw,62px);line-height:1.16;margin-top:8px}
+.pl-for{color:var(--dim);margin-top:6px;font-size:16px;min-height:3em}
+.star .pl-for{color:#10125a}
+.pl-price{margin-top:22px;font-size:15px;color:var(--dim);font-variant-numeric:tabular-nums}
+.pl-price b{display:block;font-size:30px;font-weight:800;color:var(--ink)}
+.pl-price b small{font-size:16px;font-weight:600;color:var(--dim)}
+.star .pl-price,.star .pl-price b small{color:#10125a}.star .pl-price b{color:var(--navy)}
+.pl-cta{margin-top:20px;width:100%}
+.pl-feats{display:grid;gap:12px;margin-top:26px;padding-top:22px;border-top:1px solid var(--line-2)}
+.star .pl-feats{border-top-color:rgba(0,0,106,.25)}
+.pl-feats li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:15.5px;font-weight:600}
+.pl-feats svg{width:20px;height:20px;color:var(--mint);margin-top:2px}
+.star .pl-feats svg{color:var(--navy)}
+.pl-tablewrap{overflow-x:auto;border-radius:18px;border:1px solid var(--line-2);margin-top:34px}
+.pl-table{width:100%;min-width:640px;border-collapse:collapse;font-size:15.5px}
+.pl-table th,.pl-table td{padding:16px 18px;text-align:center;border-bottom:1px solid var(--line-2)}
+.pl-table thead th{font-family:var(--f-display);font-weight:400;text-transform:uppercase;font-size:22px;letter-spacing:.02em;background:var(--deep)}
+.pl-table th[scope=row]{text-align:left;font-weight:700}
+.pl-table td:nth-child(3),.pl-table thead th:nth-child(3){background:rgba(2,255,141,.08)}
+.pl-table .y{color:var(--mint);font-weight:800}.pl-table .n{color:var(--faint)}
+.pl-table tr:last-child th,.pl-table tr:last-child td{border-bottom:0}
+.pl-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:34px}
+.pl-steps div{border-top:2px solid var(--mint);padding-top:20px;display:grid;gap:8px}
+.pl-steps b{font-family:var(--f-display);font-weight:400;font-size:40px;color:var(--mint);line-height:1}
+.pl-steps h3{font-size:20px;font-weight:800}.pl-steps p{color:var(--dim)}
+.pl-faq{display:grid;gap:12px;margin-top:30px;max-width:860px}
+.pl-faq details{border:1px solid var(--line-2);border-radius:16px;background:var(--deep);padding:0 22px}
+.pl-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;min-height:60px;font-weight:700;font-size:17px}
+.pl-faq summary::-webkit-details-marker{display:none}
+.pl-faq summary::after{content:"+";font-size:26px;color:var(--mint);transition:transform 200ms var(--ease-out)}
+.pl-faq details[open] summary::after{transform:rotate(45deg)}
+.pl-faq details p{color:var(--dim);padding-bottom:20px;max-width:70ch}
+.pl-note{margin-top:22px;color:var(--dim);font-size:14.5px}
+@media (max-width:960px){.pl-grid,.pl-steps{grid-template-columns:1fr}.pl-card.star{transform:none}.pl-for{min-height:0}}
+@media (prefers-reduced-motion:reduce){.pl-faq summary::after{transition:none}}
+</style>
+  <header class="page-head">
+    <div class="wrap"><nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a> / Planes</nav>
+      <h1 class="disp">Elige tu <span class="mint">plan</span></h1>
+      <p class="lead">Tres formas de trabajar con GoalProject: para el entrenador que empieza a analizar, para el cuerpo técnico que compite cada semana y para clubes y escuelas.</p></div>
+  </header>
+  <section class="band">
+    <div class="wrap">
+      <div class="pl-grid"><article class="pl-card reveal" data-plan="basico">
+          <p class="pl-tag">Para empezar</p><h2 class="pl-name">Básico</h2><p class="pl-for">Para el entrenador que empieza a analizar su equipo.</p>
+          <p class="pl-price" data-price="basico"><b>Precio a consultar</b></p>
+          <a class="btn solid pl-cta" data-cta="basico" href="#contacto" data-subject="Plan Básico">Lo quiero</a>
+          <ul class="pl-feats"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>1 videoanálisis de partido al mes: informe en PDF y clips</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Área de usuarios con 1 cuenta</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Cuadernos de análisis y contenido</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Pizarra táctica y app GoalProject</span></li></ul>
+        </article><article class="pl-card star reveal" data-plan="pro">
+          <p class="pl-tag">Recomendado</p><h2 class="pl-name">Pro</h2><p class="pl-for">Para el cuerpo técnico que compite cada semana.</p>
+          <p class="pl-price" data-price="pro"><b>Precio a consultar</b></p>
+          <a class="btn dark pl-cta" data-cta="pro" href="#contacto" data-subject="Plan Pro">Lo quiero</a>
+          <ul class="pl-feats"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Todo lo del plan Básico</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Análisis de cada partido y del próximo rival</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Clips individuales por jugador</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>1 sesión de consultoría al mes (1 hora)</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Cuentas para el cuerpo técnico</span></li></ul>
+        </article><article class="pl-card reveal" data-plan="premium">
+          <p class="pl-tag">Clubes</p><h2 class="pl-name">Premium</h2><p class="pl-for">Para clubes y escuelas que quieren una metodología común.</p>
+          <p class="pl-price" data-price="premium"><b>Precio a consultar</b></p>
+          <a class="btn solid pl-cta" data-cta="premium" href="#contacto" data-subject="Plan Premium">Lo quiero</a>
+          <ul class="pl-feats"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Todo lo del plan Pro</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Consultoría metodológica para el club</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Formación para los entrenadores de la cantera</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Cuentas por rol: dirección, entrenadores, profesores, alumnos y jugadores</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Pizarra táctica 3D para dirección y seguimiento semanal</span></li></ul>
+        </article></div>
+      <p class="pl-note" id="pl-note">Escríbenos con el plan que te interesa y te contamos el precio y cómo empezamos.</p>
+    </div>
+  </section>
+  <section class="band alt">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="eyebrow">Comparativa</span><h2 class="disp">Qué incluye <span class="mint">cada plan</span></h2></div>
+      <div class="pl-tablewrap" tabindex="0" role="region" aria-label="Comparativa de planes"><table class="pl-table"><thead><tr><th scope="col"><span class="sr-only">Servicio</span></th><th scope="col">Básico</th><th scope="col">Pro</th><th scope="col">Premium</th></tr></thead><tbody><tr><th scope="row">Videoanálisis de partido</th><td>1 al mes</td><td>Cada partido</td><td>Cada partido</td></tr><tr><th scope="row">Análisis del próximo rival</th><td class="n">—</td><td class="y">Sí</td><td class="y">Sí</td></tr><tr><th scope="row">Clips por jugador</th><td class="n">—</td><td class="y">Sí</td><td class="y">Sí</td></tr><tr><th scope="row">Consultoría</th><td class="n">—</td><td>1 h al mes</td><td>Metodológica</td></tr><tr><th scope="row">Formación de entrenadores</th><td class="n">—</td><td class="n">—</td><td class="y">Sí</td></tr><tr><th scope="row">Cuentas en el Área de usuarios</th><td>1</td><td>Cuerpo técnico</td><td>Por rol</td></tr><tr><th scope="row">Pizarra táctica 3D para dirección</th><td class="n">—</td><td class="n">—</td><td class="y">Sí</td></tr><tr><th scope="row">Cuadernos, pizarra y app</th><td class="y">Sí</td><td class="y">Sí</td><td class="y">Sí</td></tr></tbody></table></div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="eyebrow">Cómo funciona</span><h2 class="disp">Empezar es <span class="mint">fácil</span></h2></div>
+      <div class="pl-steps">
+        <div class="reveal"><b>01</b><h3>Elige tu plan</h3><p>Pulsa «Lo quiero» en el plan que mejor encaje con tu equipo o tu club.</p></div>
+        <div class="reveal"><b>02</b><h3>Hablamos y pagas</h3><p id="pl-step2">Te contamos los detalles y te enviamos el pago mensual con tarjeta.</p></div>
+        <div class="reveal"><b>03</b><h3>Recibe tu acceso</h3><p>Te damos usuario y contraseña del <a href="#area">Área de usuarios</a>, donde recibirás todo tu material.</p></div>
+      </div>
+      <div class="sec-head reveal" style="margin-top:80px"><span class="eyebrow">Preguntas</span><h2 class="disp">Preguntas <span class="mint">frecuentes</span></h2></div>
+      <div class="pl-faq">
+        <details><summary>¿Cómo recibo los análisis?</summary><p>En el Área de usuarios de esta web, con tu usuario y contraseña: vídeos, informes en PDF, enlaces y notas, ordenados por tipo.</p></details>
+        <details><summary>¿Necesito instalar algo?</summary><p>No. Todo funciona en el navegador del móvil o del ordenador. Si quieres, puedes instalar la app y la pizarra en la pantalla de inicio.</p></details>
+        <details><summary>¿Puedo cambiar de plan?</summary><p>Sí. Escríbenos y lo ajustamos para el mes siguiente.</p></details>
+        <details><summary>¿Hacéis servicios sueltos?</summary><p>Sí: un videoanálisis, una sesión de consultoría o una capacitación concreta. Mira <a href="#servicios">Servicios</a> o escríbenos.</p></details>
+        <details><summary>¿Cómo se paga?</summary><p>Con tarjeta, de forma mensual. Te enviamos el enlace de pago cuando hablemos.</p></details>
+      </div>
+    </div>
+  </section>
+  <section class="band mint cta-band" style="padding-block:0">
+    <div class="wrap"><h2 class="disp">¿Dudas con qué plan elegir?</h2><a class="btn dark" href="#contacto" data-subject="Planes">Te ayudamos</a></div>
+  </section>
+<script>
+addEventListener('DOMContentLoaded', () => {
+  const C = window.GP_PLANES || {}, eur = n => new Intl.NumberFormat('es-ES', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }).format(n);
+  let anyPay = false;
+  ['basico', 'pro', 'premium'].forEach(k => {
+    const c = C[k] || {}, pr = document.querySelector('[data-price="' + k + '"]'), a = document.querySelector('[data-cta="' + k + '"]');
+    if (typeof c.precio === 'number') pr.innerHTML = '<b>' + eur(c.precio) + ' € <small>/ mes</small></b>';
+    if (c.pago && /^https:\/\/(buy|checkout)\.stripe\.com\//.test(c.pago)) { anyPay = true; a.href = c.pago; a.target = '_blank'; a.rel = 'noopener'; a.removeAttribute('data-subject'); a.textContent = 'Pagar con tarjeta'; }
+  });
+  if (anyPay) { document.getElementById('pl-note').textContent = 'El pago es mensual con tarjeta, a través de Stripe. Después te enviamos tu usuario y contraseña.'; document.getElementById('pl-step2').textContent = 'Pagas con tarjeta de forma segura con Stripe, mes a mes.'; }
+});
+</script>
 </div>
 
 <!-- ================= CUADERNOS ================= -->
@@ -1330,7 +1444,7 @@ label.ar-seg:has(input:focus-visible) { outline: 2px solid var(--mint); outline-
             <div class="field"><label for="f-club">Club o equipo</label><input id="f-club" name="club" autocomplete="organization"></div>
           </div>
           <div class="field"><label for="f-topic">Me interesa</label>
-            <select id="f-topic" name="topic"><option>Videoanálisis</option><option>Consultoría</option><option>Capacitación</option><option>Libro: Entrenador, déjame jugar</option><option>Otra cosa</option></select></div>
+            <select id="f-topic" name="topic"><option>Videoanálisis</option><option>Consultoría</option><option>Capacitación</option><option>Plan Básico</option><option>Plan Pro</option><option>Plan Premium</option><option>Planes</option><option>Libro: Entrenador, déjame jugar</option><option>Otra cosa</option></select></div>
           <div class="field"><label for="f-msg">Mensaje</label><textarea id="f-msg" name="msg" placeholder="Categoría, nivel, qué te gustaría trabajar…" required></textarea></div>
           <button class="btn solid" type="submit">Copiar mensaje</button>
           <p class="ok" id="f-ok" aria-live="polite"></p>
@@ -1368,8 +1482,9 @@ label.ar-seg:has(input:focus-visible) { outline: 2px solid var(--mint); outline-
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="app.js?v=13"></script>
-<script src="area-config.js?v=13"></script>
-<script src="area.js?v=13"></script>
+<script src="app.js?v=14"></script>
+<script src="planes-config.js?v=14"></script>
+<script src="area-config.js?v=14"></script>
+<script src="area.js?v=14"></script>
 
 </body></html>
