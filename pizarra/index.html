@@ -935,9 +935,42 @@ function drawPitch(c, V, dpr) {
   if (LOGO.complete && LOGO.naturalWidth && type !== 'blank') {
     screenTx(c, dpr);
     const [cx, cy] = w2s(V, 52.5, 34), sz = (sala ? 6 * SALA.k : f7 ? 12 * F7.k : 18.3) * V.s;
-    c.save(); c.beginPath(); c.arc(cx, cy, sz / 2, 0, 7); c.clip();
-    c.globalAlpha = st.logo; c.drawImage(LOGO, cx - sz / 2, cy - sz / 2, sz, sz); c.restore(); c.globalAlpha = 1;
+    const sil = logoSil(st.line), d = sz * .9;
+    if (sil) { c.save(); c.globalAlpha = Math.min(1, st.logo * 1.15); c.drawImage(sil, cx - d / 2, cy - d / 2, d, d); c.restore(); }
+    else { c.save(); c.beginPath(); c.arc(cx, cy, sz / 2, 0, 7); c.clip(); c.globalAlpha = st.logo; c.drawImage(LOGO, cx - sz / 2, cy - sz / 2, sz, sz); c.restore(); }
+    c.globalAlpha = 1;
   }
+}
+// Escudo del círculo central: solo la silueta del logo, del color de las líneas del campo y difuminada en los bordes
+const SIL = { mask: null, byColor: {} };
+function logoSil(color) {
+  if (SIL.byColor[color]) return SIL.byColor[color];
+  if (!SIL.mask) {
+    try {
+      const N = 512, a = document.createElement('canvas'); a.width = a.height = N; const g = a.getContext('2d');
+      g.drawImage(LOGO, 0, 0, N, N);
+      const im = g.getImageData(0, 0, N, N), px = im.data;
+      for (let i = 0; i < px.length; i += 4) {
+        const l = (.2126 * px[i] + .7152 * px[i + 1] + .0722 * px[i + 2]) / 255;
+        const k = Math.max(0, Math.min(1, (.5 - l) / .28)) * (px[i + 3] / 255);
+        px[i] = px[i + 1] = px[i + 2] = 255; px[i + 3] = k * 255;
+      }
+      g.putImageData(im, 0, 0);
+      // Suavizado: se reduce y se vuelve a ampliar para que los bordes queden borrosos
+      const sm = document.createElement('canvas'); sm.width = sm.height = 150; const gs = sm.getContext('2d');
+      gs.imageSmoothingQuality = 'high'; gs.drawImage(a, 0, 0, 150, 150);
+      const m = document.createElement('canvas'); m.width = m.height = N; const gm = m.getContext('2d');
+      gm.imageSmoothingQuality = 'high'; gm.drawImage(sm, 0, 0, N, N); gm.globalAlpha = .55; gm.drawImage(a, 0, 0); gm.globalAlpha = 1;
+      // Se funde hacia el borde del círculo
+      const rg = gm.createRadialGradient(N / 2, N / 2, N * .22, N / 2, N / 2, N * .5);
+      rg.addColorStop(0, 'rgba(0,0,0,1)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+      gm.globalCompositeOperation = 'destination-in'; gm.fillStyle = rg; gm.fillRect(0, 0, N, N);
+      SIL.mask = m;
+    } catch (e) { return null; }
+  }
+  const o = document.createElement('canvas'); o.width = o.height = SIL.mask.width; const go = o.getContext('2d');
+  go.drawImage(SIL.mask, 0, 0); go.globalCompositeOperation = 'source-in'; go.fillStyle = color; go.fillRect(0, 0, o.width, o.height);
+  return (SIL.byColor[color] = o);
 }
 function arrowHead(c, a, b, size, color) {
   const th = Math.atan2(b[1] - a[1], b[0] - a[0]);
