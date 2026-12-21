@@ -41,7 +41,7 @@
     contacto: { t: 'Escribir a GoalProject', h: '#contacto' }
   };
   const ROLES = {
-    direccion: { one: 'Dirección', many: 'Dirección', todos: 'toda la dirección', c: '#ffd166', icon: '<path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/>', intro: 'Informes del club, planificación y seguimiento del trabajo de los equipos.', links: ['servicios', 'app', 'contacto'] },
+    direccion: { one: 'Dirección', many: 'Dirección', todos: 'toda la dirección', c: '#ffd166', icon: '<path d="M3 21h18M5 21V9l7-5 7 5v12"/><path d="M9 21v-6h6v6"/>', intro: 'Informes del club, planificación y seguimiento del trabajo de los equipos.', links: ['servicios', 'app', 'contacto'], pizarra: true },
     entrenador: { one: 'Entrenador', many: 'Entrenadores', todos: 'todos los entrenadores', c: '#02ff8d', icon: '<path d="M4 4h16v12H4z"/><path d="M8 20h8M12 16v4M8 8l3 3 5-4"/>', intro: 'Análisis de rivales, vídeos y tareas para preparar cada semana.', links: ['pizarra', 'app', 'cuadernos'] },
     profesor: { one: 'Profesor', many: 'Profesores', todos: 'todos los profesores', c: '#7cc4ff', icon: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/>', intro: 'Material de formación y recursos para tus clases.', links: ['cuadernos', 'pizarra', 'contenido'] },
     alumno: { one: 'Alumno', many: 'Alumnos', todos: 'todos los alumnos', c: '#c3a6ff', icon: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13"/>', intro: 'Los temas, los apuntes y los vídeos de tu curso.', links: ['cuadernos', 'contenido', 'pizarra'] },
@@ -56,6 +56,28 @@
   const $ = s => root.querySelector(s);
   const $$ = s => [...root.querySelectorAll(s)];
   const R = k => ROLES[k] || ROLES.usuario;
+
+  // ---------- Pizarra táctica 3D dentro de la web (herramienta de dirección) ----------
+  const PIZ = /github\.io$/.test(location.hostname) || /^(localhost|127\.)/.test(location.hostname) ? new URL('../pizarra/', location.href).href : 'https://jaaron101718-crypto.github.io/https-claude.ai-artifact-2Msx5Xd5GcXspEPTun86e8-historia/pizarra/';
+  const pizCard = () => `<section class="ar-pizcard" aria-label="Pizarra táctica 3D">
+      <div class="ar-pizart" aria-hidden="true"><svg viewBox="0 0 160 100"><defs><linearGradient id="pzg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0b6e"/><stop offset="1" stop-color="#00003f"/></linearGradient></defs><path d="M28 18h104l22 72H6z" fill="url(#pzg)" stroke="#02ff8d" stroke-width="1.6"/><path d="M80 18v72M44 18l-8 72M116 18l8 72" stroke="#02ff8d" stroke-opacity=".35"/><ellipse cx="80" cy="52" rx="16" ry="8" fill="none" stroke="#02ff8d" stroke-width="1.4"/><g><ellipse cx="56" cy="64" rx="7" ry="3.4" fill="#02ff8d"/><ellipse cx="96" cy="40" rx="6" ry="3" fill="#7c7cff"/><ellipse cx="108" cy="66" rx="7" ry="3.4" fill="#7c7cff"/><ellipse cx="70" cy="38" rx="6" ry="3" fill="#02ff8d"/></g><path d="M58 62q20-22 36-20" fill="none" stroke="#f2fff8" stroke-width="1.4" stroke-dasharray="3 2.5"/></svg></div>
+      <div><p class="kicker">Herramienta de análisis</p><h3>Pizarra táctica 3D</h3><p>Dibuja jugadas, mueve a los jugadores paso a paso, reprodúcelas y míralas en 3D desde la tribuna o la portería. Tus jugadas se guardan en este dispositivo.</p>
+      <div class="ar-row"><button class="btn solid ar-sm" type="button" data-piz="2d">Abrir pizarra</button><button class="chip-btn" type="button" data-piz="3d">Abrir en 3D</button></div></div></section>`;
+  let pizLast = null;
+  function openPizarra(view, quien) {
+    if (document.getElementById('ar-piz')) return;
+    pizLast = document.activeElement;
+    const q = new URLSearchParams({ embed: '1', u: quien.usuario || 'admin', n: quien.nombre || 'Dirección', c: quien.club || '' });
+    if (view === '3d') q.set('view', '3d');
+    const ov = document.createElement('div'); ov.id = 'ar-piz'; ov.className = 'ar-piz'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Pizarra táctica');
+    ov.innerHTML = `<div class="ar-pizbar"><b>Pizarra <span>GoalProject</span></b><span class="ar-pizwho">${esc(quien.nombre || '')}</span><a class="chip-btn" href="${esc(PIZ)}" target="_blank" rel="noopener">Abrir aparte</a><button class="chip-btn" type="button" id="ar-pizx">Volver al área</button></div><iframe src="${esc(PIZ + '?' + q)}" title="Pizarra táctica GoalProject" allow="fullscreen; clipboard-write" allowfullscreen></iframe>`;
+    document.body.append(ov); document.documentElement.classList.add('ar-pizopen');
+    const close = () => { ov.remove(); document.documentElement.classList.remove('ar-pizopen'); removeEventListener('keydown', esc_); pizLast && pizLast.focus && pizLast.focus(); };
+    const esc_ = e => { if (e.key === 'Escape' && document.activeElement && !ov.querySelector('iframe').contains(document.activeElement) && document.activeElement.tagName !== 'IFRAME') close(); };
+    addEventListener('keydown', esc_);
+    ov.querySelector('#ar-pizx').onclick = close; ov.querySelector('#ar-pizx').focus();
+  }
+  const bindPiz = quien => $$('[data-piz]').forEach(b => b.onclick = () => openPizarra(b.dataset.piz, quien));
   const fecha = d => { try { return new Date(d).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } };
   const iniciales = n => String(n || '?').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase();
   const slug = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '.').replace(/^\.+|\.+$/g, '').slice(0, 24);
@@ -263,10 +285,11 @@
         ${rolTag(cliente.rol)}<h2>Hola, ${esc(cliente.nombre.split(' ')[0])}</h2><p class="ar-sub">${[cliente.club, cliente.servicio].filter(Boolean).map(esc).join(' · ') || esc(rol.intro)}</p></div></div>
       <div class="ar-row"><button class="chip-btn" type="button" id="ar-cp">Cambiar contraseña</button><button class="chip-btn" type="button" id="ar-out">Salir</button></div></div>
       <p class="ar-intro">${esc(rol.intro)}</p>${links ? `<div class="ar-qlinks">${links}</div>` : ''}</div>
+      ${rol.pizarra ? pizCard() : ''}
       ${cliente.mensaje ? `<div class="ar-note">${ico(P.nota)}<div><b>Mensaje de GoalProject</b><p>${esc(cliente.mensaje)}</p></div></div>` : ''}
       <div class="ar-tabs" role="tablist" aria-label="Tipo de material">${tab('todo', 'Todo')}${['video', 'pdf', 'enlace', 'nota'].map(k => tab(k, TIPOS[k].many)).join('')}</div>
       <div class="ar-grid" id="ar-items">${items.length ? items.map(i => card(i, urls)).join('') : `<div class="ar-empty">${ico(P.video)}<b>Todavía no hay material</b><span>En cuanto subamos tu primer análisis aparecerá aquí.</span></div>`}</div>`);
-    $('#ar-out').onclick = salir;
+    $('#ar-out').onclick = salir; bindPiz(cliente);
     $('#ar-cp').onclick = () => { show(passForm('ar-np', 'Cambiar la contraseña', 'Elige una contraseña nueva de al menos 8 caracteres.', 'Guardar') + `<p class="ar-center"><button type="button" class="ar-link" id="ar-back">Volver</button></p>`); $('#ar-back').onclick = renderClient; bindPass('ar-np', (u, out) => { msg(out, 'Contraseña cambiada.', false); setTimeout(renderClient, 1200); }); };
     $$('.ar-tab').forEach(t => t.onclick = () => { filtro = t.dataset.f; $$('.ar-tab').forEach(x => x.setAttribute('aria-selected', x === t)); applyFilter(); });
     applyFilter(); bindPlayers();
@@ -320,12 +343,13 @@
     const n = k => usuarios.filter(u => (u.rol || 'usuario') === k).length;
     const chip = (k, l, c) => `<button type="button" class="ar-tab" role="tab" aria-selected="${rolFiltro === k}" data-r="${k}">${l}<span>${c}</span></button>`;
     show(`<div class="ar-top"><div class="ar-who"><span class="ar-av ar-adm" aria-hidden="true">GP</span><div><p class="kicker">Panel de GoalProject</p><h2>Cuentas</h2><p class="ar-sub">${esc(me.email || '')}</p></div></div>
-      <div class="ar-row"><button class="btn solid ar-sm" type="button" id="ar-new">Nueva cuenta</button><button class="chip-btn" type="button" id="ar-out">Salir</button></div></div>
+      <div class="ar-row"><button class="btn solid ar-sm" type="button" id="ar-new">Nueva cuenta</button><button class="chip-btn" type="button" data-piz="3d">Pizarra 3D</button><button class="chip-btn" type="button" id="ar-out">Salir</button></div></div>
       <div class="ar-tabs" role="tablist" aria-label="Filtrar por rol">${chip('todos', 'Todas', usuarios.length)}${ROL_KEYS.map(k => chip(k, R(k).many, n(k))).join('')}</div>
       <div id="ar-rolbox"></div>
       <div class="ar-tools"><div class="field"><label for="ar-q">Buscar</label><input id="ar-q" type="search" placeholder="Nombre, usuario o club" value="${esc(busca)}" autocomplete="off"></div>
       <p class="ar-count" id="ar-n"></p></div>
       <div class="ar-list" id="ar-list"></div>`);
+    bindPiz({ usuario: 'goalproject', nombre: 'GoalProject', club: 'GoalProject' });
     $('#ar-out').onclick = salir;
     $('#ar-new').onclick = () => renderNew(rolFiltro !== 'todos' ? rolFiltro : 'jugador');
     $('#ar-q').oninput = e => { busca = e.target.value; paintList(); };

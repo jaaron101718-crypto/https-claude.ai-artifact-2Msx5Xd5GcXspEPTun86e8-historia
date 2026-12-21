@@ -1153,6 +1153,20 @@ footer .legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-con
 .ar-av { width: 58px; height: 58px; flex: none; border-radius: 50%; display: grid; place-items: center; font: 400 22px var(--f-display); letter-spacing: .04em; color: var(--navy); background: linear-gradient(135deg, var(--rc, var(--mint)), color-mix(in srgb, var(--rc, var(--mint)) 55%, #fff)); }
 .ar-av .ar-ico { width: 26px; height: 26px; }
 .ar-av.ar-adm { background: var(--ink); }
+.ar-pizcard { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 26px; align-items: center; padding: 24px 26px; border-radius: 20px; margin-bottom: 24px; background: radial-gradient(ellipse at 0% 50%, rgba(255,209,102,.14), transparent 60%), var(--deep); border: 1px solid rgba(255,209,102,.45); }
+.ar-pizcard h3 { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: 32px; line-height: 1.16; margin-top: 4px; }
+.ar-pizcard p:not(.kicker) { color: var(--dim); margin: 8px 0 16px; max-width: 60ch; }
+.ar-pizart svg { width: 100%; height: auto; display: block; }
+.ar-piz { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; background: var(--night); animation: arPiz 220ms var(--ease-out); }
+.ar-pizbar { display: flex; align-items: center; gap: 12px; padding: 10px max(16px, env(safe-area-inset-right)) 10px max(16px, env(safe-area-inset-left)); padding-top: max(10px, env(safe-area-inset-top)); border-bottom: 1px solid var(--line-2); }
+.ar-pizbar b { font-family: var(--f-display); font-weight: 400; text-transform: uppercase; font-size: 22px; }
+.ar-pizbar b span { color: var(--mint); }
+.ar-pizwho { flex: 1; color: var(--dim); font-weight: 600; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ar-piz iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+html.ar-pizopen, html.ar-pizopen body { overflow: hidden; }
+@keyframes arPiz { from { opacity: 0; transform: scale(.98); } }
+@media (max-width: 620px) { .ar-pizcard { grid-template-columns: 1fr; } .ar-pizart { max-width: 220px; } .ar-pizbar a.chip-btn { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ar-piz { animation: none; } }
 .ar-note { display: flex; gap: 14px; padding: 18px 20px; border-radius: 16px; background: rgba(2,255,141,.08); border: 1px solid rgba(2,255,141,.3); margin-bottom: 24px; }
 .ar-note .ar-ico { color: var(--mint); margin-top: 2px; }
 .ar-note p { color: var(--ink); margin-top: 4px; line-height: 1.5; white-space: pre-wrap; }
@@ -1354,8 +1368,8 @@ label.ar-seg:has(input:focus-visible) { outline: 2px solid var(--mint); outline-
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="app.js?v=12"></script>
-<script src="area-config.js?v=12"></script>
-<script src="area.js?v=12"></script>
+<script src="app.js?v=13"></script>
+<script src="area-config.js?v=13"></script>
+<script src="area.js?v=13"></script>
 
 </body></html>

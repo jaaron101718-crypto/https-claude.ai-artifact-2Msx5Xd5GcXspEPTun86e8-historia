@@ -2926,6 +2926,18 @@ const VERSION = '11';
     }
     localStorage.setItem('gpz:demo-seeded', '1');
   } catch (e) {}
+  // Dentro de la web (Área de usuarios): entra directo con la cuenta de la web, sin pantalla de acceso
+  const QS = new URLSearchParams(location.search);
+  if (QS.get('embed') === '1') {
+    document.documentElement.classList.add('embed');
+    const u = (QS.get('u') || '').replace(/[^a-z0-9._-]/gi, '').slice(0, 40), nm = (QS.get('n') || 'Dirección').slice(0, 60);
+    let id = null;
+    if (u) { const L2 = loadProfiles(); id = 'web-' + u; let pr = L2.find(x => x.id === id); if (!pr) { pr = { id, name: nm, user: 'web-' + u, club: QS.get('c') || '', role: 'Dirección', color: '#ffd166', photo: '' }; L2.push(pr); saveProfiles(L2); } else if (pr.name !== nm) { pr.name = nm; saveProfiles(L2); } }
+    $('access').hidden = true; introDone = true;
+    enterProfile(id);
+    if (QS.get('view') === '3d') setTimeout(() => set3D(true), 300);
+    return;
+  }
   showAccess(true);
 })();
 document.fonts && document.fonts.ready.then(dirty);
