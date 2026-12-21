@@ -527,6 +527,7 @@ footer .legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-con
       <a href="#servicios" data-route="servicios">Servicios</a>
       <a href="#cuadernos" data-route="cuadernos">Cuadernos</a>
       <a href="#contenido" data-route="contenido">Contenido</a>
+      <a href="#libro" data-route="libro">Libro</a>
       <a href="#area" data-route="area" class="nav-area">Área de usuarios</a>
       <a class="btn solid" href="#contacto" data-route="contacto">Contacto</a>
     </nav>
@@ -607,6 +608,24 @@ footer .legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-con
         <div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></div><h3>Élite en etapa juvenil</h3><p>Experiencia con jugadores de élite, como el Málaga CF campeón de España juvenil.</p></div>
         <div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14M3 10h3v4H3M21 10h-3v4h3"/></svg></div><h3>Fútbol senior</h3><p>Banquillo en 3.ª división y en clubes de fútbol base de Málaga.</p></div>
         <div class="pillar"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/></svg></div><h3>Divulgación</h3><p>Libros, artículos y cuadernos de análisis para entrenadores.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap hb-new">
+      <div class="lb-stage reveal"><div class="lb-book" aria-label="Portada de Entrenador, déjame jugar" role="img"><div class="lb-front">
+  <svg class="lb-board" viewBox="0 0 100 140" aria-hidden="true"><rect x="2" y="2" width="96" height="136" rx="3" fill="#eef1f4"/><g fill="none" stroke="#b9c2cc" stroke-width="1"><rect x="10" y="10" width="80" height="120"/><path d="M10 70h80"/><circle cx="50" cy="70" r="12"/><rect x="30" y="10" width="40" height="18"/><rect x="30" y="112" width="40" height="18"/></g><g><circle cx="34" cy="40" r="4" fill="#2f74c0"/><circle cx="66" cy="44" r="4" fill="#d2462f"/><circle cx="50" cy="58" r="4" fill="#2f74c0"/><circle cx="30" cy="88" r="4" fill="#d2462f"/><circle cx="70" cy="96" r="4" fill="#2f74c0"/></g></svg>
+  <div class="lb-t">Entrenador,<br>déjame<br><b>jugar</b></div><i class="lb-rule"></i>
+  <p class="lb-s">Una conversación con el fútbol sobre todo aquello que intentamos controlar</p>
+  <p class="lb-a">Diego Gaona Cabello<br>Fco Javier Meléndez Moyano<br>Víctor José Borrego Jiménez</p>
+  <img class="lb-logo" src="media/logo.png" alt="" width="60" height="60">
+</div><span class="lb-spine" aria-hidden="true"></span></div></div>
+      <div class="reveal">
+        <span class="lb-soon">Próximamente · Nuevo libro</span>
+        <h2 class="disp" style="margin-top:18px;font-size:clamp(40px,5.2vw,70px)">Entrenador, déjame <span class="mint">jugar</span></h2>
+        <p class="lead" style="margin-top:18px">Una conversación con el fútbol sobre todo aquello que intentamos controlar. Escrito a seis manos por Diego Gaona, Javi Meléndez y Víctor Borrego.</p>
+        <div class="actions"><a class="btn solid" href="#libro">Descubrir el libro</a></div>
       </div>
     </div>
   </section>
@@ -939,6 +958,153 @@ footer .legal { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-con
   </section>
 </div>
 
+<!-- ================= LIBRO ================= -->
+<div class="page" data-page="libro" hidden>
+<style>
+.lb-hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:56px;align-items:center}
+.lb-hero h1{font-size:clamp(44px,6.4vw,92px)}
+.lb-soon{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--navy);background:var(--mint);padding:7px 14px;border-radius:99px;justify-self:start}
+.lb-soon::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--navy)}
+.lb-stage{display:grid;place-items:center;perspective:1200px;padding:20px 0}
+.lb-book{--t:26px;position:relative;width:min(330px,74vw);aspect-ratio:2/3;transform-style:preserve-3d;transform:rotateY(var(--ry,-24deg)) rotateX(var(--rx,4deg));transition:transform 500ms var(--ease-out);container-type:inline-size}
+.lb-front{position:absolute;inset:0;overflow:hidden;border-radius:3px 6px 6px 3px;transform:translateZ(calc(var(--t)/2));background:radial-gradient(ellipse at 70% 40%,#1d3b24 0%,#0d1a12 55%,#050a07 100%);box-shadow:30px 36px 60px -18px rgba(0,0,0,.8);padding:9% 8%;display:flex;flex-direction:column;gap:5%;color:#f4f4f2}
+.lb-front::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;background:linear-gradient(180deg,transparent,#183a1c 70%,#1f4a22);pointer-events:none}
+.lb-board{position:absolute;right:-12%;top:8%;width:46%;opacity:.9;transform:rotate(-4deg)}
+.lb-t{position:relative;z-index:1;font-family:var(--f-display);text-transform:uppercase;font-size:11cqw;line-height:1.02;letter-spacing:.01em}
+.lb-t b{font-weight:400;color:#6cc04a;font-size:1.55em;line-height:1}
+.lb-rule{position:relative;z-index:1;display:block;width:34%;height:3px;background:#6cc04a}
+.lb-s{position:relative;z-index:1;font-size:4.5cqw;line-height:1.35;max-width:62%;color:#e6e8e4}
+.lb-a{position:relative;z-index:2;margin-top:auto;font-size:3.7cqw;font-weight:700;line-height:1.5}
+.lb-logo{position:absolute;z-index:2;right:7%;bottom:5%;width:19%;height:auto;border-radius:50%;background:#b8f36a;padding:2%}
+.lb-spine{position:absolute;top:0;left:0;width:var(--t);height:100%;transform-origin:left center;transform:translateZ(calc(var(--t)/-2)) rotateY(-90deg);background:linear-gradient(90deg,#08130b,#163220);filter:brightness(.85)}
+.lb-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.lb-tab{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 18px 6px 6px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 16px var(--f-body);cursor:pointer;transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease}
+.lb-tab img{width:44px;height:44px;border-radius:50%;object-fit:cover}
+.lb-tab[aria-selected="true"]{background:var(--mint);border-color:var(--mint);color:var(--navy)}
+.lb-panel{margin-top:26px;padding:32px;border-radius:20px;background:var(--deep);border:1px solid var(--line-2);display:grid;grid-template-columns:120px minmax(0,1fr);gap:28px;align-items:center;animation:lbIn 260ms var(--ease-out)}
+.lb-panel img{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid var(--mint)}
+.lb-panel h3{font-size:24px;font-weight:800}
+.lb-panel .r{color:var(--mint);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;margin-top:4px}
+.lb-panel p{color:var(--dim);margin-top:12px;font-size:16.5px;max-width:62ch}
+@keyframes lbIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.lb-game{display:grid;gap:12px;margin-top:34px}
+.lb-q{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 18px 16px 22px;border-radius:16px;background:var(--deep);border:1px solid var(--line-2);transition:border-color 150ms ease}
+.lb-q p{font-weight:700;font-size:17px}
+.lb-q .o{display:flex;gap:8px}
+.lb-q button{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:700 14.5px var(--f-body);cursor:pointer;transition:background-color 150ms ease,color 150ms ease,border-color 150ms ease,transform 140ms var(--ease-out)}
+.lb-q button:active{transform:scale(.97)}
+.lb-q button[aria-pressed="true"]{background:var(--mint);border-color:var(--mint);color:var(--navy)}
+.lb-q button.no[aria-pressed="true"]{background:#ff6b5a;border-color:#ff6b5a;color:#1a0300}
+.lb-res{margin-top:22px;padding:26px 28px;border-radius:18px;border:2px solid var(--mint);background:rgba(2,255,141,.06);display:grid;gap:10px}
+.lb-res b{font-family:var(--f-display);font-weight:400;font-size:44px;line-height:1;color:var(--mint)}
+.lb-res p{color:var(--dim);font-size:16.5px;max-width:64ch}
+.lb-meter{height:10px;border-radius:99px;background:rgba(255,107,90,.55);overflow:hidden}
+.lb-meter i{display:block;height:100%;width:0;background:var(--mint);border-radius:99px;transition:transform 400ms var(--ease-out);transform-origin:left}
+.lb-cta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center}
+.hb-new{display:grid;grid-template-columns:auto minmax(0,1fr);gap:50px;align-items:center}
+.hb-new .lb-book{width:min(220px,52vw)}
+@media (hover:hover) and (pointer:fine){.lb-tab:hover{border-color:var(--mint)}.lb-q button:hover{border-color:var(--mint)}}
+@media (max-width:900px){.lb-hero,.hb-new{grid-template-columns:1fr;gap:30px}.lb-cta{grid-template-columns:1fr}.hb-new .lb-stage{order:-1}}
+@media (max-width:620px){.lb-q{grid-template-columns:1fr}.lb-q .o button{flex:1}.lb-panel{grid-template-columns:1fr;padding:24px}.lb-panel img{width:88px;height:88px}}
+@media (prefers-reduced-motion:reduce){.lb-book{transition:none}.lb-panel{animation:none}.lb-meter i{transition:none}.lb-q button{transition:none}}
+</style>
+  <header class="page-head">
+    <div class="wrap lb-hero">
+      <div style="display:grid;gap:18px">
+        <nav class="crumbs" aria-label="Ruta"><a href="#inicio">Inicio</a> / Libro</nav>
+        <span class="lb-soon">Próximamente</span>
+        <h1 class="disp">Entrenador, déjame <span class="mint">jugar</span></h1>
+        <p class="lead">Una conversación con el fútbol sobre todo aquello que intentamos controlar. El nuevo libro de Diego Gaona, Javi Meléndez y Víctor Borrego: tres entrenadores, tres miradas.</p>
+        <div class="actions" style="margin-top:6px"><a class="btn solid" href="#contacto" data-subject="Libro: Entrenador, déjame jugar">Avísame cuando salga</a><a class="btn ghost" href="#lb-juego">¿Qué puedes controlar?</a></div>
+      </div>
+      <div class="lb-stage" id="lb-stage"><div class="lb-book" aria-label="Portada de Entrenador, déjame jugar" role="img"><div class="lb-front">
+  <svg class="lb-board" viewBox="0 0 100 140" aria-hidden="true"><rect x="2" y="2" width="96" height="136" rx="3" fill="#eef1f4"/><g fill="none" stroke="#b9c2cc" stroke-width="1"><rect x="10" y="10" width="80" height="120"/><path d="M10 70h80"/><circle cx="50" cy="70" r="12"/><rect x="30" y="10" width="40" height="18"/><rect x="30" y="112" width="40" height="18"/></g><g><circle cx="34" cy="40" r="4" fill="#2f74c0"/><circle cx="66" cy="44" r="4" fill="#d2462f"/><circle cx="50" cy="58" r="4" fill="#2f74c0"/><circle cx="30" cy="88" r="4" fill="#d2462f"/><circle cx="70" cy="96" r="4" fill="#2f74c0"/></g></svg>
+  <div class="lb-t">Entrenador,<br>déjame<br><b>jugar</b></div><i class="lb-rule"></i>
+  <p class="lb-s">Una conversación con el fútbol sobre todo aquello que intentamos controlar</p>
+  <p class="lb-a">Diego Gaona Cabello<br>Fco Javier Meléndez Moyano<br>Víctor José Borrego Jiménez</p>
+  <img class="lb-logo" src="media/logo.png" alt="" width="60" height="60">
+</div><span class="lb-spine" aria-hidden="true"></span></div></div>
+    </div>
+  </header>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="eyebrow">Tres autores</span><h2 class="disp">Tres <span class="mint">miradas</span></h2>
+        <p class="lead">Un mismo juego visto desde tres banquillos distintos. Elige un autor.</p></div>
+      <div class="lb-tabs" role="tablist" aria-label="Autores">
+        <button class="lb-tab" role="tab" id="lbt-0" aria-controls="lb-panel" aria-selected="true" data-i="0"><img src="media/diego-gaona.jpg" alt="" width="44" height="44">Diego</button>
+        <button class="lb-tab" role="tab" id="lbt-1" aria-controls="lb-panel" aria-selected="false" tabindex="-1" data-i="1"><img src="media/javi-melendez.jpg" alt="" width="44" height="44">Javi</button>
+        <button class="lb-tab" role="tab" id="lbt-2" aria-controls="lb-panel" aria-selected="false" tabindex="-1" data-i="2"><img src="media/victor-borrego.jpg" alt="" width="44" height="44">Víctor</button>
+      </div>
+      <div class="lb-panel" id="lb-panel" role="tabpanel" aria-labelledby="lbt-0" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="band alt" id="lb-juego">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="eyebrow">Juega</span><h2 class="disp">¿Qué puedes <span class="mint">controlar?</span></h2>
+        <p class="lead">Ocho situaciones de cualquier fin de semana. Marca cuáles dependen de ti como entrenador. No hay respuestas correctas: es la pregunta de la que parte el libro.</p></div>
+      <div class="lb-game" id="lb-game"></div>
+      <div class="lb-res" id="lb-res" hidden aria-live="polite"><b id="lb-n"></b><div class="lb-meter"><i id="lb-bar"></i></div><p id="lb-txt"></p><div class="actions" style="margin-top:4px"><button class="btn ghost" type="button" id="lb-again">Volver a empezar</button></div></div>
+    </div>
+  </section>
+
+  <section class="band mint cta-band" style="padding-block:0">
+    <div class="wrap"><h2 class="disp">¿Te avisamos cuando salga?</h2><a class="btn dark" href="#contacto" data-subject="Libro: Entrenador, déjame jugar">Avísame</a></div>
+  </section>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Portada 3D: sigue al ratón en ordenadores; en móvil se queda inclinada
+  if (!REDUCE && matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.lb-stage').forEach(st => {
+      const b = st.querySelector('.lb-book');
+      st.addEventListener('pointermove', e => { const r = st.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; b.style.setProperty('--ry', (-24 + x * 34).toFixed(1) + 'deg'); b.style.setProperty('--rx', (4 - y * 14).toFixed(1) + 'deg'); });
+      st.addEventListener('pointerleave', () => { b.style.removeProperty('--ry'); b.style.removeProperty('--rx'); });
+    });
+  }
+  // Tres miradas (solo datos públicos de su trayectoria)
+  const A = [
+    { n: 'Diego Gaona Cabello', img: 'media/diego-gaona.jpg', r: 'Entrenador UEFA Pro · Fútbol base', t: 'Llega al libro desde el día a día del fútbol base, donde entrena desde 2009, y desde la 3.ª división con el CD Rincón (2018/19). Formado también en la Barça Coach Academy (2021).' },
+    { n: 'Fco Javier Meléndez Moyano', img: 'media/javi-melendez.jpg', r: 'Entrenador UEFA Pro · Análisis', t: 'Llega al libro desde el banquillo del CD Rincón en 3.ª división (2018/19), el scouting para la RFAF entre 2017 y 2020 y la coordinación en el CDF Romeral.' },
+    { n: 'Víctor José Borrego Jiménez', img: 'media/victor-borrego.jpg', r: 'Entrenador UEFA Pro · Cantera', t: 'Llega al libro desde diez temporadas en el Málaga CF, donde fue campeón de España juvenil en 2003, y desde la selección andaluza sub-18.' }
+  ];
+  const tabs = [...document.querySelectorAll('.lb-tab')], panel = $('lb-panel');
+  const pick = (i, focus) => {
+    tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; });
+    if (focus) tabs[i].focus();
+    const a = A[i]; panel.setAttribute('aria-labelledby', 'lbt-' + i);
+    panel.innerHTML = '<img src="' + a.img + '" alt="' + a.n + '" width="120" height="120"><div><h3>' + a.n + '</h3><p class="r">' + a.r + '</p><p>' + a.t + '</p></div>';
+    panel.style.animation = 'none'; panel.offsetHeight; panel.style.animation = '';
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => pick(i));
+    t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); pick((i + d + 3) % 3, true); } });
+  });
+  pick(0);
+  // ¿Qué puedes controlar?
+  const Q = ['Cómo preparas la sesión del martes', 'El resultado del domingo', 'Lo que decide un jugador con el balón en los pies', 'Cómo le hablas a un jugador después de un error', 'Una decisión dudosa del árbitro', 'Tu reacción en la banda tras un gol en contra', 'Lo que se dice en la grada', 'El estado del campo el día del partido'];
+  const ans = Array(Q.length).fill(null), game = $('lb-game');
+  game.innerHTML = Q.map((q, i) => '<div class="lb-q" role="group" aria-label="' + q + '"><p>' + q + '</p><div class="o"><button type="button" class="si" data-i="' + i + '" data-v="1" aria-pressed="false">Lo controlo</button><button type="button" class="no" data-i="' + i + '" data-v="0" aria-pressed="false">No depende de mí</button></div></div>').join('');
+  const res = () => {
+    const done = ans.filter(v => v !== null).length; if (done < Q.length) { $('lb-res').hidden = true; return; }
+    const yes = ans.filter(v => v === 1).length;
+    $('lb-res').hidden = false; $('lb-n').textContent = yes + ' de ' + Q.length;
+    $('lb-bar').style.width = '100%'; $('lb-bar').style.transform = 'scaleX(' + (yes / Q.length) + ')';
+    $('lb-txt').textContent = 'Has marcado ' + yes + ' situaciones como controlables y ' + (Q.length - yes) + ' como fuera de tu alcance. Dónde pone cada entrenador esa frontera, y qué pasa cuando intenta controlar lo que le toca decidir al jugador, es la conversación de «Entrenador, déjame jugar».';
+  };
+  game.addEventListener('click', e => {
+    const b = e.target.closest('button[data-i]'); if (!b) return;
+    const i = +b.dataset.i; ans[i] = +b.dataset.v;
+    b.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+    res();
+  });
+  $('lb-again').addEventListener('click', () => { ans.fill(null); game.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', 'false')); res(); game.querySelector('button').focus(); });
+})();
+</script>
+</div>
+
 <!-- ================= ÁREA DE USUARIOS ================= -->
 <div class="page" data-page="area" hidden>
 <style>
@@ -1150,7 +1316,7 @@ label.ar-seg:has(input:focus-visible) { outline: 2px solid var(--mint); outline-
             <div class="field"><label for="f-club">Club o equipo</label><input id="f-club" name="club" autocomplete="organization"></div>
           </div>
           <div class="field"><label for="f-topic">Me interesa</label>
-            <select id="f-topic" name="topic"><option>Videoanálisis</option><option>Consultoría</option><option>Capacitación</option><option>Otra cosa</option></select></div>
+            <select id="f-topic" name="topic"><option>Videoanálisis</option><option>Consultoría</option><option>Capacitación</option><option>Libro: Entrenador, déjame jugar</option><option>Otra cosa</option></select></div>
           <div class="field"><label for="f-msg">Mensaje</label><textarea id="f-msg" name="msg" placeholder="Categoría, nivel, qué te gustaría trabajar…" required></textarea></div>
           <button class="btn solid" type="submit">Copiar mensaje</button>
           <p class="ok" id="f-ok" aria-live="polite"></p>
@@ -1188,8 +1354,8 @@ label.ar-seg:has(input:focus-visible) { outline: 2px solid var(--mint); outline-
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="app.js?v=10"></script>
-<script src="area-config.js?v=10"></script>
-<script src="area.js?v=10"></script>
-</body>
-</html>
+<script src="app.js?v=11"></script>
+<script src="area-config.js?v=11"></script>
+<script src="area.js?v=11"></script>
+
+</body></html>
